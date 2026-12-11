@@ -22,11 +22,11 @@ As imagens do Zack e do Rick servem só como referência de estilo e composiçã
 
 | Traço | Como é de verdade (frames em resolução cheia) | O que errei antes |
 |---|---|---|
-| Cabeça | grande, levemente oval, branca, **com sombreado cinza suave do lado oposto à luz da cena** | branca chapada, sem luz |
-| Contorno | grosso, preto-amarronzado, de nanquim, com espessura irregular | vetor uniforme |
+| Cabeça | grande, levemente oval, **≈1,3× mais larga que o tronco**, quase branco puro (p5 do brilho = 225); o cinza aparece só junto ao contorno, no lado da sombra | branca chapada, sem luz |
+| Contorno | **grosso** (na cabeça, ~2× o que o ChatGPT fez na v1), preto-amarronzado, de nanquim, irregular | vetor uniforme |
 | Rosto | sem nariz e sem orelha; sobrancelhas grossas, olhos em traço ou olhos brancos redondos com pupila; boca preta, às vezes com fileira de dentes brancos; gota de suor azul | olhos de ponto, boca de linha |
 | Cabelo | **pintado, com textura de mechas** e volume | inexistente ou chapado |
-| Corpo | **cápsula/feijão comprida** que é a própria roupa, com textura leve, sombra e detalhes (botões, bandeira, crachá) | retângulo de roupa |
+| Corpo | **cápsula lisa e limpa**, uma cor base com sombra suave, no máximo 2–3 detalhes pequenos (botão, bandeira, crachá); sem bolsos nem cintos | retângulo de roupa |
 | Braços | traço preto fino com **mão em bolinha escura** | — |
 | Pernas | traço preto fino, **compridas (~metade da altura)**, sem sapato | com sapatos |
 | Luz | recebe a luz da cena (luz azul de contorno à noite, sol de dia) e **projeta sombra no chão 3D** | sem luz e sem sombra |
@@ -199,3 +199,10 @@ Variação C18b (mesma conversa): "same image, but his eyes are now closed as ca
 
 - **Igual (feito por mim no código)**: a câmera nunca para, os chicotes com motion blur a cada 0,4–1 s, avanços e panorâmicas nas velocidades medidas, legenda branca de 2 a 4 palavras a 78% da altura, recuo dos disparos e cor por cena.
 - **Limite de imagem parada**: no Zack e no Rick **nenhum frame se repete**, porque os personagens se mexem o tempo todo. Com imagens do ChatGPT, o boneco só se mexe quando trocamos de variação (C10b, C18b). Para o boneco se mexer de verdade em cada frame, cada imagem precisa passar por um gerador de imagem-para-vídeo (Kling, Veo ou Runway). Isso é uma decisão sua: dá para montar a primeira versão só com imagens paradas e decidir depois.
+
+---
+
+## Revisões
+
+### Folha de personagens v1 (ChatGPT) — 2026-12-11 — reprovada
+Arquivo: `chatgpt/P0_folha_personagens_v1.png`. Certo: cabeça branca, cabelo pintado, corpo em cápsula, mão em bolinha, pernas sem sapato, sombra no chão. Errado: cabeça da largura do tronco (deveria ser ~1,3×), tronco com bolsos, cinto e camuflagem de pixel, contorno fino, rosto pequeno, cabeça cinza demais (erro do meu prompt) e bigode igual no soldado 2 e no oficial. A correção foi enviada ao dono para usar na mesma conversa.
