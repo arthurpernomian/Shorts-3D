@@ -6,7 +6,8 @@ Status: rascunho. Nasceu de: desmontagem do Zack D Films (cenário, câmera, rit
 2. **Referências** — `../../biblioteca-visual/frames-chave/sheet_zack_*.jpg` (cenário e câmera) e `sheet_rick_*.jpg` (bonecos).
 3. **Imagem**
    - Cenário 100% 3D realista: luz do dia suave, sombras macias, texturas reais e profundidade de campo leve.
-   - Personagens 100% bonecos 2D próprios: cabeça redonda branca (cerca de 1/3 da altura do boneco), contorno preto de 4 a 6 px em 1080p, olhos e boca simples, roupa como bloco de cor chapada que mostra o papel (jaleco, farda, macacão), braços e pernas como traço preto. Gota de suor, olhos arregalados e boca aberta servem de emoção.
+   - Personagens 100% bonecos 2D próprios, no traço medido nos frames do Rick Clips em resolução cheia: cabeça grande, levemente oval, branca, **com sombreado cinza suave do lado oposto à luz**; contorno grosso preto-amarronzado de nanquim, com espessura irregular; sem nariz e sem orelha; sobrancelhas grossas, olhos em traço ou brancos com pupila, boca preta às vezes com dentes; **cabelo pintado com textura**; **corpo em cápsula comprida** que é a roupa, com textura e sombra leves; braços de traço com **mão em bolinha escura**; **pernas compridas de traço, sem sapato**. Recebem a luz da cena (inclusive luz de contorno colorida). Gota de suor azul, olhos arregalados e boca aberta servem de emoção.
+   - Animação de referência: nenhum frame repetido. O corpo balança e as expressões trocam em 1 a 3 frames.
    - O boneco fica de pé no chão do cenário e **projeta sombra**. Escala humana coerente com o cenário.
    - Close de objetos e processos (bala, ferida, alça) é 3D realista, sem boneco.
    - Proibido: humanos realistas, personagens copiados do Rick Clips, marcas d'água ou nomes de canais.
