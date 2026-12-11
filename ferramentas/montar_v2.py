@@ -13,6 +13,7 @@ ease = lambda u: u * u * (3 - 2 * u)
 TAU = 2 * math.pi
 
 # ---------- bonecos ----------
+COICE = next((fx["t"] for s in shots if s["id"] == "C11" for fx in s.get("fx", []) if fx["tipo"] == "tremor"), 11.28)
 TIROS = sorted(fx["t"] for s in shots for fx in s.get("fx", []) if fx["tipo"] == "clarao")
 
 class Img:
@@ -95,7 +96,7 @@ def pose(est, t, k):
         r = recuo(t)
         p.update(th=0.25 * S(TAU * 0.6 * t) - 1.2 * r, s=0.006 * S(TAU * 0.9 * t), al=1.0 * S(TAU * 0.8 * t), tx=-14 * r, ty=-8 * r)
     elif est == "coice":
-        d = math.exp(-max(t - 11.28, 0) / 0.35) if t >= 11.28 else 0.0
+        d = math.exp(-max(t - COICE, 0) / 0.35) if t >= COICE else 0.0
         p.update(th=1.2 * S(TAU * 0.6 * t) + 3.0 * d * S(TAU * 9 * t), s=0.012 * S(TAU * 1.0 * t),
                  al=2.5 * S(TAU * 0.8 * t) + 4.5 * d * S(TAU * 6 * t + 1), ty=-10 * d)
     elif est == "assustado":
