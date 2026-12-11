@@ -1,0 +1,34 @@
+# Identidade visual — nome provisório "Boneco no Mundo Real"
+
+Status: rascunho. Nasceu de: desmontagem do Zack D Films (cenário, câmera, ritmo, legenda) + Rick Clips (personagens), em 2026-12-11. Outros nomes possíveis: "Traço no Real", "Cabeça Branca".
+
+1. **Essência** — bonecos 2D de traço vivendo dentro de um mundo 3D quase fotorrealista. Rápido, claro, divertido.
+2. **Referências** — `../../biblioteca-visual/frames-chave/sheet_zack_*.jpg` (cenário e câmera) e `sheet_rick_*.jpg` (bonecos).
+3. **Imagem**
+   - Cenário 100% 3D realista: luz do dia suave, sombras macias, texturas reais e profundidade de campo leve.
+   - Personagens 100% bonecos 2D próprios: cabeça redonda branca (cerca de 1/3 da altura do boneco), contorno preto de 4 a 6 px em 1080p, olhos e boca simples, roupa como bloco de cor chapada que mostra o papel (jaleco, farda, macacão), braços e pernas como traço preto. Gota de suor, olhos arregalados e boca aberta servem de emoção.
+   - O boneco fica de pé no chão do cenário e **projeta sombra**. Escala humana coerente com o cenário.
+   - Close de objetos e processos (bala, ferida, alça) é 3D realista, sem boneco.
+   - Proibido: humanos realistas, personagens copiados do Rick Clips, marcas d'água ou nomes de canais.
+4. **Cor e textura** — uma cor dominante por vídeo, escolhida pelo tema (deserto claro, azul-noite, neon). Os bonecos mantêm branco e preto puros para saltar do fundo. Sem grão, sem vinheta forte.
+5. **Legenda** — 2 a 4 palavras por vez, branca, sem serifa extra-negrito arredondada, contorno preto de cerca de 3 px e sombra leve. Centralizada horizontalmente, com o centro a 78% da altura (y ≈ 1500 em 1920). Troca seca no ritmo da fala, sem animação.
+6. **Montagem e ritmo**
+   - A câmera nunca fica parada: no máximo 10% dos frames estáticos e velocidade típica de 150 a 300 px/s.
+   - Troca de plano a cada 0,7 a 0,9 s (mediana) por **chicote com motion blur**: acelera em curva suave até 1.800–2.800 px/s, troca o cenário no pico e desacelera em cerca de 0,5 s. Lateral na maioria (~65%), avanço e recuo no resto.
+   - Corte seco quase não aparece. Plano único contínuo só em vídeo de "processo".
+   - Balão de pensamento de borda rasgada para lembrança ou imaginação.
+7. **Som** — narração em primeiro plano, loudness final de -10 a -12 LUFS. Efeitos curtos nos chicotes (whoosh) e nas ações. Trilha baixa ou nenhuma.
+8. **Prompts de geração**
+   - Cenário: "photorealistic 3D render, Unreal Engine style, soft daylight, gentle shadows, shallow depth of field, vertical 9:16, [lugar], empty of people".
+   - Boneco: "flat 2D cartoon stick figure, big round white head with thick black outline, simple expressive face, [roupa] as flat color block, thin black line arms and legs, transparent background, full body".
+   - Composição: boneco recortado em camada sobre o render, com sombra de contato e leve inclinação de perspectiva.
+9. **Checklist**
+   - A câmera se move em mais de 90% dos frames?
+   - Toda troca de lugar é por chicote borrado, e não por corte seco?
+   - O plano mediano fica entre 0,6 e 1,2 s?
+   - Todo personagem é boneco 2D próprio com sombra no chão?
+   - O cenário é 3D realista, sem traço de desenho?
+   - A legenda tem 2 a 4 palavras, branca com contorno, a cerca de 78% da altura?
+   - Há uma cor dominante por vídeo?
+   - Há algum nome ou marca de outro canal? (deve ser não)
+10. **Diferença** — o Zack usa humanos 3D realistas e o Rick usa mundo 3D de brinquedo. Aqui o mundo é realista e as pessoas são de traço.
