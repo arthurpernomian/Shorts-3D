@@ -1,4 +1,4 @@
-# Identidade de conteúdo — nome provisório "Fato em 30 Segundos"
+# Identidade de conteúdo — "Choque e Porquê"
 
 Status: rascunho. Nasceu de: desmontagem dos 4 vídeos do Zack D Films (2026-12-11). Outros nomes possíveis: "Choque e Porquê", "Verdade Escondida".
 

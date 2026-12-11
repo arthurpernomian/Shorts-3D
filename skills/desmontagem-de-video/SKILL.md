@@ -18,6 +18,9 @@ Antes de começar, use `cerebro-do-projeto` para ler o contexto do canal.
 - Descrever "papel envelhecido" sem ver que havia trechos de código, arcos de mira, faixas pretas, rasgo com papel por baixo. **Todo elemento visível em cada camada entra na ficha.**
 - Ler um gráfico sem perceber que os eixos têm dados reais (ex.: escala de intensidade do telescópio). **Todo texto, número e rótulo na tela é transcrito.**
 
+- Escrever prompt de personagem (ou gerar imagem) depois de ver o personagem só em miniatura de 1 frame por segundo. **Proibido.** Antes de qualquer prompt: ver o personagem em resolução cheia, em pelo menos 24 frames seguidos e em 3 situações de luz diferentes, e preencher a tabela "traço | como é | o que o prompt diz" (cabeça, contorno, rosto, cabelo, corpo, braços, mãos, pernas, pés, luz, sombra, animação). Erro real de 2026-12-11: a folha de personagens saiu vetor chapado porque o boneco de referência (sombreado, cabelo pintado, corpo-cápsula, pernas sem pé) não foi visto de perto.
+- Gerar imagem, vídeo ou áudio pago sem permissão explícita do dono para aquela geração. **Proibido.** Entregar primeiro os prompts e o custo e esperar o "pode gerar".
+
 ## Regra de honestidade
 
 Eu vejo frames extraídos e meço números; não assisto como uma pessoa. Toda afirmação vem de medida ou de frame visto. Interpretação é marcada como "interpretação:". O que não dá para saber é marcado "não verificável".

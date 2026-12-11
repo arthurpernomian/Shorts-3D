@@ -1,4 +1,4 @@
-# Identidade visual — nome provisório "Boneco no Mundo Real"
+# Identidade visual — "Boneco no Mundo Real"
 
 Status: rascunho. Nasceu de: desmontagem do Zack D Films (cenário, câmera, ritmo, legenda) + Rick Clips (personagens), em 2026-12-11. Outros nomes possíveis: "Traço no Real", "Cabeça Branca".
 
