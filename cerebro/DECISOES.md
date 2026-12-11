@@ -1,5 +1,11 @@
 # Decisões
 
+## 2026-12-11 — Voz Jarnathan expressivo, câmera na velocidade do Zack, ações por código, testes de 20 s
+- Voz do narrador: Jarnathan (c6SfcYrb2t09NHXiT80T), modelo eleven_v4, stability 0.35, style 0.55, speaker boost, velocidade normal.
+- Câmera: mesma velocidade do Zack (v3: mediana de 169 px/s contra 183, p90 de 868 contra 925).
+- Ações dos bonecos: feitas por código, copiando o movimento de cada plano do Zack. Nada de OpenArt nem de imagem-para-vídeo. O método (peças, braços redesenhados, LaMa) está em `ferramentas/acoes.py`.
+- Testes: mandar só 20 s de vídeo.
+
 ## 2026-12-11 — Pelotão v2: câmera rápida, bonecos animados, som profissional
 - Decisão: a v2 usa as 21 imagens novas do ChatGPT (`entrega/pelotao/chatgpt/v2`). A câmera ficou cerca de 2x mais rápida (mediana de 295 px/s contra 183 do Zack). Os bonecos são animados por código: cada um é recortado com SAM (`ferramentas/recortar_bonecos.py`, `rig_v2.json`) e ganha balanço do corpo, respiração, cabeça, coice e mão apontando. Em C18 os olhos fecham (troca para C18b).
 - Som: o áudio do Zack foi desmontado frame a frame em faixas (`cerebro/desmontagens/AUDIO.md`). Os efeitos reais do Mixkit entram sincronizados com as ações e nos níveis medidos. A trilha fica baixa e o final a -9,3 LUFS. As bibliotecas estão em `cerebro/BIBLIOTECA_SOM.md`.
