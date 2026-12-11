@@ -2,6 +2,24 @@
 
 Status: rascunho. Nasceu de: desmontagem do Zack D Films (cenário, câmera, ritmo, legenda) + Rick Clips (personagens), em 2026-12-11. Outros nomes possíveis: "Traço no Real", "Cabeça Branca".
 
+## PADRÃO DE IMAGEM APROVADO (2026-12-11) — seguir à risca
+
+O dono aprovou as imagens do ChatGPT em `entrega/pelotao/chatgpt/` como **padrão oficial**. Toda produção nova segue esse padrão. Só pode mudar para melhor, nunca para pior.
+
+Referências canônicas (anexar em todo prompt novo):
+- `P0_folha_personagens_APROVADA.png` (elenco e traço)
+- `C10_mirando.png` (bonecos no cenário de dia, sombras longas)
+- `C14_duvida_rifle.png` (close com expressão e gota de suor)
+- `C18_cama.png` (noite, luz azul)
+- `C09_festim_vs_bala.png` (objeto 3D realista sem boneco)
+
+O que define o padrão, como aparece nessas imagens:
+- **Cenário**: render 3D fotorrealista, luz do sol forte com sombras longas e nítidas, materiais com textura real (madeira gasta, metal, areia com pedrinhas), céu azul limpo, profundidade de campo nos closes.
+- **Bonecos**: cabeça branca grande com contorno escuro grosso, cabelo pintado com textura de pelos, corpo em cápsula com tecido texturizado (camuflagem digital, bolsos, cinto com bolsas). Braços e pernas são tubos escuros com volume, as mãos são bolas escuras e os pés são pequenos. Os bonecos têm volume 3D leve, recebem luz de contorno e projetam sombra.
+- **Rostos**: olhos grandes brancos com pupila ou em traço, sobrancelhas grossas, boca pequena e expressiva, gota de suor azul.
+- **Formato**: vertical 1024x1536, sem texto, logotipo ou marca d'água.
+- O que o dono disse: "Mesmo que esteja um pouco diferente [da referência do Rick]. Mantenha assim."
+
 1. **Essência** — bonecos 2D de traço vivendo dentro de um mundo 3D quase fotorrealista. Rápido, claro, divertido.
 2. **Referências** — `../../biblioteca-visual/frames-chave/sheet_zack_*.jpg` (cenário e câmera) e `sheet_rick_*.jpg` (bonecos).
 3. **Imagem**

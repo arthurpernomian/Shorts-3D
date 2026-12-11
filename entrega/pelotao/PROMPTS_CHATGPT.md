@@ -206,3 +206,15 @@ Variação C18b (mesma conversa): "same image, but his eyes are now closed as ca
 
 ### Folha de personagens v1 (ChatGPT) — 2026-12-11 — reprovada
 Arquivo: `chatgpt/P0_folha_personagens_v1.png`. Certo: cabeça branca, cabelo pintado, corpo em cápsula, mão em bolinha, pernas sem sapato, sombra no chão. Errado: cabeça da largura do tronco (deveria ser ~1,3×), tronco com bolsos, cinto e camuflagem de pixel, contorno fino, rosto pequeno, cabeça cinza demais (erro do meu prompt) e bigode igual no soldado 2 e no oficial. A correção foi enviada ao dono para usar na mesma conversa.
+
+---
+
+## Padrão aprovado e cenas que faltam (2026-12-11)
+
+O dono aprovou o padrão das imagens recebidas. Em toda cena nova, anexe `P0_folha_personagens_APROVADA.png` e `C14_duvida_rifle.png` e comece o prompt com:
+
+> Same exact style, characters, rendering quality and lighting as the attached approved images. Do not change the character design.
+
+**Faltam**: C07, C11, C12, C13 (na v1 estão como recortes provisórios), mais as variações C10b e C18b.
+
+**Erro de história em 4 imagens aprovadas** (o estilo está certo, o conteúdo não): em C01, C02 e C10 o **prisioneiro (de venda) e o oficial aparecem na fila segurando rifles**, como se fossem atiradores. Em C08 o prisioneiro aparece armado ao fundo. Se quiser corrigir, mande na mesma conversa da imagem: "same image, but replace the blindfolded prisoner and the officer in the line with two more soldiers identical to the first two (camo uniform and cap, different faces). Nothing else changes."

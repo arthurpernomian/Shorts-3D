@@ -1,5 +1,10 @@
 # Decisões
 
+## 2026-12-11 — Padrão de imagem do ChatGPT aprovado como oficial
+- Decisão: as 15 imagens do pelotão (folha de personagens + 14 cenas) viram o padrão obrigatório de qualidade e estilo. As produções seguintes seguem à risca e só podem melhorar.
+- Detalhe: substitui as correções que pedi na folha v1 (cabeça maior, tronco limpo etc.). O dono preferiu manter como está.
+- Afeta: Boneco no Mundo Real (seção "Padrão de imagem aprovado").
+
 Próximo passo: o dono gera no ChatGPT a folha de personagens (prompt 0) e as cenas C01–C18 de `entrega/pelotao/PROMPTS_CHATGPT.md`, sobe no Drive e eu monto o vídeo (câmera, chicotes, legenda, som). Decidir depois se as imagens passam por imagem-para-vídeo.
 
 ## 2026-12-11 — Nada é gerado sem permissão
