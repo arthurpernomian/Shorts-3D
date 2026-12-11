@@ -1,0 +1,9 @@
+{
+ "_doc": "Rig de partes para animar ações (px da imagem). rifle: coronha->cano e mãos de repouso; bracos: ponto no meio de cada braço (perto=braço do lado da câmera). Ordem: fundo->frente.",
+ "C02": [
+  {"id":"D","coronha":[780,710],"cano":[965,900],"maos":[[835,785],[900,840]],"bracos":[[770,790],[880,800]],"pescoco":690,"pivo":[820,1060]},
+  {"id":"C","coronha":[575,705],"cano":[775,920],"maos":[[630,790],[708,855]],"bracos":[[575,790],[695,800]],"pescoco":700,"pivo":[620,1100]},
+  {"id":"B","coronha":[348,705],"cano":[575,930],"maos":[[420,800],[500,868]],"bracos":[[365,790],[490,820]],"pescoco":690,"pivo":[420,1150]},
+  {"id":"A","coronha":[88,705],"cano":[358,955],"maos":[[180,805],[268,885]],"bracos":[[100,790],[250,820]],"pescoco":690,"pivo":[150,1190]}
+ ]
+}
