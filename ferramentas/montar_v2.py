@@ -105,8 +105,14 @@ def pose(est, t, k):
     return p
 
 imgs = {}
+RA = json.load(open(P["rig_acoes"])) if P.get("rig_acoes") else {}
 def img(n):
-    if n not in imgs: imgs[n] = Img(n)
+    if n not in imgs:
+        key = n.rsplit(".", 1)[0]
+        if key in RA:
+            sys.path.insert(0, __file__.rsplit("/", 1)[0]); from acoes import AcaoImg
+            imgs[n] = AcaoImg(f"{BASE}/{n}", key, RA, P["partes_dir"])
+        else: imgs[n] = Img(n)
     return imgs[n]
 
 def view(s, t):
