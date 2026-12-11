@@ -139,7 +139,7 @@ def render(s, t, c, z, dx=0.0, dz=1.0):
     M = np.float32([[sc, 0, W / 2 - cx * sc + dx], [0, sc, H / 2 - cy * sc]])
     return cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
-WA, WB, D = 0.17, 0.20, 260.0
+WA, WB, D = 0.17, 0.20, float(P.get("chicote_px", 260))
 def whip_offset(k, t):
     s = shots[k]; dx, dz = 0.0, 1.0
     out = s.get("out"); inn = shots[k - 1].get("out") if k > 0 else None
