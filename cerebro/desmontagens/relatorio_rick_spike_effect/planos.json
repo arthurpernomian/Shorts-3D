@@ -1,0 +1,1625 @@
+{
+ "ritmo": {
+  "planos": 22,
+  "duracao_media_s": 2.74,
+  "mediana_s": 1.32,
+  "menor_s": 0.1,
+  "maior_s": 11.28,
+  "cortes_por_minuto": 21.9,
+  "cortes_nos_primeiros_3s": 2
+ },
+ "planos": [
+  {
+   "plano": "Z01",
+   "frames": [
+    0,
+    27
+   ],
+   "inicio": 0.0,
+   "fim": 0.934,
+   "duracao_s": 0.934,
+   "n_frames": 28,
+   "narracao": "If every car had",
+   "camera": {
+    "desloc_x_px": 451.4,
+    "desloc_y_px": -346.2,
+    "caminho_px": 857.1,
+    "zoom_total_pct": -44.85,
+    "roll_total_graus": 25.27,
+    "vel_media_px_s": 951.4,
+    "vel_mediana_px_s": 153.7,
+    "vel_pico_px_s": 3032.1,
+    "pico_em_pct_do_plano": 67.9,
+    "confianca_inliers": 0.41,
+    "tipo": [
+     "chicote (whip)",
+     "pull-out / afasta",
+     "pan/travelling para a esquerda",
+     "tilt/pedestal para baixo",
+     "roll (gira)"
+    ],
+    "curva": "ease-in forte (dispara no fim)",
+    "curva_erro": 0.095
+   },
+   "imagem": {
+    "nitidez_media": 1463.2,
+    "nitidez_min": 1163.7,
+    "lum": 48.5,
+    "contraste": 22.9,
+    "sat": 32.9,
+    "temp": -9.5
+   },
+   "horizonte_y": 0.421,
+   "horizonte_inclinacao": 37.6,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 89.3,
+   "personagem_pos_inicio": [
+    0.384,
+    0.358
+   ],
+   "personagem_pos_fim": [
+    0.282,
+    0.461
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z02",
+   "frames": [
+    28,
+    65
+   ],
+   "inicio": 0.934,
+   "fim": 2.202,
+   "duracao_s": 1.268,
+   "n_frames": 38,
+   "narracao": "had a spike on the steering wheel,",
+   "camera": {
+    "desloc_x_px": 22.7,
+    "desloc_y_px": 76.8,
+    "caminho_px": 89.0,
+    "zoom_total_pct": -0.82,
+    "roll_total_graus": 4.0,
+    "vel_media_px_s": 72.1,
+    "vel_mediana_px_s": 27.4,
+    "vel_pico_px_s": 1088.3,
+    "pico_em_pct_do_plano": 97.4,
+    "confianca_inliers": 0.63,
+    "tipo": [
+     "tilt/pedestal para cima",
+     "roll (gira)"
+    ],
+    "curva": "ease-in (acelera)",
+    "curva_erro": 0.175
+   },
+   "imagem": {
+    "nitidez_media": 1811.9,
+    "nitidez_min": 1509.1,
+    "lum": 30.9,
+    "contraste": 24.6,
+    "sat": 32.8,
+    "temp": -11.5
+   },
+   "horizonte_y": 0.526,
+   "horizonte_inclinacao": 4.8,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 92.1,
+   "personagem_pos_inicio": [
+    0.886,
+    0.413
+   ],
+   "personagem_pos_fim": [
+    0.359,
+    0.718
+   ],
+   "rostos_frames_pct": 10.5,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.993
+    ],
+    [
+     "browInnerUp",
+     0.893
+    ],
+    [
+     "eyeLookDownLeft",
+     0.862
+    ],
+    [
+     "eyeLookDownRight",
+     0.836
+    ],
+    [
+     "browOuterUpLeft",
+     0.721
+    ],
+    [
+     "mouthDimpleLeft",
+     0.679
+    ]
+   ],
+   "cabeca_yaw": [
+    -11.3,
+    -6.3
+   ],
+   "cabeca_pitch": [
+    -23.7,
+    -17.1
+   ]
+  },
+  {
+   "plano": "Z03",
+   "frames": [
+    66,
+    280
+   ],
+   "inicio": 2.202,
+   "fim": 9.376,
+   "duracao_s": 7.174,
+   "n_frames": 215,
+   "narracao": "wheel, fewer people would die. You see, this city has the worst drivers in the country, and their traffic chief had tried everything. He made",
+   "camera": {
+    "desloc_x_px": -335.3,
+    "desloc_y_px": 986.8,
+    "caminho_px": 3559.0,
+    "zoom_total_pct": 1564.46,
+    "roll_total_graus": -28.62,
+    "vel_media_px_s": 498.4,
+    "vel_mediana_px_s": 355.5,
+    "vel_pico_px_s": 2682.4,
+    "pico_em_pct_do_plano": 7.0,
+    "confianca_inliers": 0.63,
+    "tipo": [
+     "chicote (whip)",
+     "push-in / zoom para dentro",
+     "pan/travelling para a direita",
+     "tilt/pedestal para cima",
+     "roll (gira)"
+    ],
+    "curva": "linear (velocidade constante)",
+    "curva_erro": 0.104
+   },
+   "imagem": {
+    "nitidez_media": 2292.4,
+    "nitidez_min": 1030.1,
+    "lum": 59.3,
+    "contraste": 20.1,
+    "sat": 25.4,
+    "temp": -6.1
+   },
+   "horizonte_y": 0.509,
+   "horizonte_inclinacao": -2.7,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 74.9,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": [
+    0.315,
+    0.47
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z04",
+   "frames": [
+    281,
+    319
+   ],
+   "inicio": 9.376,
+   "fim": 10.677,
+   "duracao_s": 1.301,
+   "n_frames": 39,
+   "narracao": "everyone buckle up, and",
+   "camera": {
+    "desloc_x_px": -3.5,
+    "desloc_y_px": 2.7,
+    "caminho_px": 7.5,
+    "zoom_total_pct": 4.78,
+    "roll_total_graus": 0.11,
+    "vel_media_px_s": 5.9,
+    "vel_mediana_px_s": 4.0,
+    "vel_pico_px_s": 17.6,
+    "pico_em_pct_do_plano": 2.6,
+    "confianca_inliers": 0.94,
+    "tipo": [
+     "push-in / zoom para dentro"
+    ]
+   },
+   "imagem": {
+    "nitidez_media": 1474.5,
+    "nitidez_min": 1206.3,
+    "lum": 34.3,
+    "contraste": 27.1,
+    "sat": 43.0,
+    "temp": -15.3
+   },
+   "horizonte_y": 0.216,
+   "horizonte_inclinacao": 12.4,
+   "angulo": "câmera alta, olhando para baixo (plongée)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 3,
+   "frames_com_corpo_pct": 79.5,
+   "personagem_pos_inicio": [
+    0.669,
+    0.717
+   ],
+   "personagem_pos_fim": [
+    0.855,
+    0.521
+   ],
+   "rostos_frames_pct": 28.2,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.998
+    ],
+    [
+     "eyeLookDownLeft",
+     0.866
+    ],
+    [
+     "mouthShrugLower",
+     0.852
+    ],
+    [
+     "eyeLookDownRight",
+     0.765
+    ],
+    [
+     "browInnerUp",
+     0.762
+    ],
+    [
+     "eyeLookOutLeft",
+     0.73
+    ]
+   ],
+   "cabeca_yaw": [
+    3.9,
+    11.2
+   ],
+   "cabeca_pitch": [
+    -19.2,
+    -10.6
+   ]
+  },
+  {
+   "plano": "Z05",
+   "frames": [
+    320,
+    434
+   ],
+   "inicio": 10.677,
+   "fim": 14.514,
+   "duracao_s": 3.837,
+   "n_frames": 115,
+   "narracao": "somehow, the crashes didn't budge. So, he gave every taxi in the city",
+   "camera": {
+    "desloc_x_px": 167.8,
+    "desloc_y_px": 203.8,
+    "caminho_px": 572.9,
+    "zoom_total_pct": 19.95,
+    "roll_total_graus": -9.12,
+    "vel_media_px_s": 150.6,
+    "vel_mediana_px_s": 78.7,
+    "vel_pico_px_s": 784.0,
+    "pico_em_pct_do_plano": 7.0,
+    "confianca_inliers": 0.82,
+    "tipo": [
+     "push-in / zoom para dentro",
+     "pan/travelling para a esquerda",
+     "tilt/pedestal para cima",
+     "roll (gira)"
+    ],
+    "curva": "ease-out (freia)",
+    "curva_erro": 0.135
+   },
+   "imagem": {
+    "nitidez_media": 1985.3,
+    "nitidez_min": 1090.3,
+    "lum": 54.7,
+    "contraste": 21.9,
+    "sat": 29.3,
+    "temp": -10.4
+   },
+   "horizonte_y": 0.491,
+   "horizonte_inclinacao": -11.9,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "geral (corpo inteiro pequeno)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 5,
+   "frames_com_corpo_pct": 60.0,
+   "personagem_pos_inicio": [
+    0.272,
+    0.623
+   ],
+   "personagem_pos_fim": [
+    0.697,
+    0.557
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z06",
+   "frames": [
+    435,
+    607
+   ],
+   "inicio": 14.514,
+   "fim": 20.287,
+   "duracao_s": 5.772,
+   "n_frames": 173,
+   "narracao": "brand-new brakes, and those taxis crashed just as much as before. So one night, he goes through the city car by car",
+   "camera": {
+    "desloc_x_px": 419.1,
+    "desloc_y_px": -227.7,
+    "caminho_px": 1325.9,
+    "zoom_total_pct": -27.6,
+    "roll_total_graus": -0.41,
+    "vel_media_px_s": 231.0,
+    "vel_mediana_px_s": 234.3,
+    "vel_pico_px_s": 690.5,
+    "pico_em_pct_do_plano": 2.9,
+    "confianca_inliers": 0.71,
+    "tipo": [
+     "pull-out / afasta",
+     "pan/travelling para a esquerda",
+     "tilt/pedestal para baixo"
+    ],
+    "curva": "linear (velocidade constante)",
+    "curva_erro": 0.046
+   },
+   "imagem": {
+    "nitidez_media": 1715.7,
+    "nitidez_min": 651.0,
+    "lum": 39.5,
+    "contraste": 21.7,
+    "sat": 37.6,
+    "temp": -11.8
+   },
+   "horizonte_y": 0.39,
+   "horizonte_inclinacao": 1.4,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 5,
+   "frames_com_corpo_pct": 67.6,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 2.3,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.909
+    ],
+    [
+     "eyeLookOutLeft",
+     0.727
+    ],
+    [
+     "eyeLookInRight",
+     0.719
+    ],
+    [
+     "browInnerUp",
+     0.642
+    ],
+    [
+     "browOuterUpRight",
+     0.634
+    ],
+    [
+     "eyeSquintLeft",
+     0.555
+    ]
+   ],
+   "cabeca_yaw": [
+    -11.5,
+    1.3
+   ],
+   "cabeca_pitch": [
+    -16.9,
+    -9.4
+   ]
+  },
+  {
+   "plano": "Z07",
+   "frames": [
+    608,
+    774
+   ],
+   "inicio": 20.287,
+   "fim": 25.859,
+   "duracao_s": 5.572,
+   "n_frames": 167,
+   "narracao": "car and bolts a long steel spike to the middle of every steering wheel, pointing right at the driver's chest.",
+   "camera": {
+    "desloc_x_px": -174.8,
+    "desloc_y_px": 89.8,
+    "caminho_px": 864.9,
+    "zoom_total_pct": -28.63,
+    "roll_total_graus": -9.35,
+    "vel_media_px_s": 156.2,
+    "vel_mediana_px_s": 71.5,
+    "vel_pico_px_s": 725.0,
+    "pico_em_pct_do_plano": 67.1,
+    "confianca_inliers": 0.83,
+    "tipo": [
+     "pull-out / afasta",
+     "pan/travelling para a direita",
+     "tilt/pedestal para cima",
+     "roll (gira)"
+    ],
+    "curva": "ease-in-out (acelera e freia)",
+    "curva_erro": 0.073
+   },
+   "imagem": {
+    "nitidez_media": 1188.2,
+    "nitidez_min": 701.9,
+    "lum": 24.5,
+    "contraste": 18.5,
+    "sat": 30.4,
+    "temp": -7.3
+   },
+   "horizonte_y": 0.447,
+   "horizonte_inclinacao": 7.5,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 73.7,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": [
+    0.3,
+    0.398
+   ],
+   "rostos_frames_pct": 3.0,
+   "expressoes_top": [
+    [
+     "mouthShrugLower",
+     0.91
+    ],
+    [
+     "eyeBlinkLeft",
+     0.805
+    ],
+    [
+     "eyeBlinkRight",
+     0.764
+    ],
+    [
+     "mouthPucker",
+     0.764
+    ],
+    [
+     "eyeLookDownRight",
+     0.656
+    ],
+    [
+     "mouthSmileLeft",
+     0.653
+    ]
+   ],
+   "cabeca_yaw": [
+    -5.7,
+    6.1
+   ],
+   "cabeca_pitch": [
+    -20.5,
+    -5.2
+   ]
+  },
+  {
+   "plano": "Z08",
+   "frames": [
+    775,
+    809
+   ],
+   "inicio": 25.859,
+   "fim": 27.027,
+   "duracao_s": 1.168,
+   "n_frames": 35,
+   "narracao": "By morning, there's a crowd",
+   "camera": {
+    "desloc_x_px": 1.4,
+    "desloc_y_px": -2.2,
+    "caminho_px": 9.5,
+    "zoom_total_pct": 9.22,
+    "roll_total_graus": 0.31,
+    "vel_media_px_s": 8.3,
+    "vel_mediana_px_s": 7.3,
+    "vel_pico_px_s": 17.8,
+    "pico_em_pct_do_plano": 82.9,
+    "confianca_inliers": 0.93,
+    "tipo": [
+     "push-in / zoom para dentro"
+    ]
+   },
+   "imagem": {
+    "nitidez_media": 1782.1,
+    "nitidez_min": 1037.6,
+    "lum": 42.8,
+    "contraste": 27.0,
+    "sat": 37.3,
+    "temp": 4.2
+   },
+   "horizonte_y": null,
+   "horizonte_inclinacao": null,
+   "angulo": "sem horizonte visível",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "geral (corpo inteiro pequeno)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 2,
+   "frames_com_corpo_pct": 48.6,
+   "personagem_pos_inicio": [
+    0.425,
+    0.395
+   ],
+   "personagem_pos_fim": [
+    0.488,
+    0.594
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z09",
+   "frames": [
+    810,
+    838
+   ],
+   "inicio": 27.027,
+   "fim": 27.995,
+   "duracao_s": 0.968,
+   "n_frames": 29,
+   "narracao": "crowd outside his office.",
+   "camera": {
+    "desloc_x_px": 0.8,
+    "desloc_y_px": 12.4,
+    "caminho_px": 12.9,
+    "zoom_total_pct": 21.23,
+    "roll_total_graus": -0.35,
+    "vel_media_px_s": 13.8,
+    "vel_mediana_px_s": 5.2,
+    "vel_pico_px_s": 46.6,
+    "pico_em_pct_do_plano": 31.0,
+    "confianca_inliers": 0.96,
+    "tipo": [
+     "push-in / zoom para dentro"
+    ]
+   },
+   "imagem": {
+    "nitidez_media": 4042.6,
+    "nitidez_min": 3274.3,
+    "lum": 30.7,
+    "contraste": 20.7,
+    "sat": 29.9,
+    "temp": -13.6
+   },
+   "horizonte_y": 0.992,
+   "horizonte_inclinacao": 4.4,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "sem pessoa detectada"
+   },
+   "corpos_detectados_max": 0,
+   "frames_com_corpo_pct": 0.0,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z10",
+   "frames": [
+    839,
+    873
+   ],
+   "inicio": 27.995,
+   "fim": 29.162,
+   "duracao_s": 1.168,
+   "n_frames": 35,
+   "narracao": "\"Are you insane?\" And",
+   "camera": {
+    "desloc_x_px": -6.4,
+    "desloc_y_px": 13.9,
+    "caminho_px": 19.5,
+    "zoom_total_pct": 2.31,
+    "roll_total_graus": -0.1,
+    "vel_media_px_s": 17.2,
+    "vel_mediana_px_s": 18.0,
+    "vel_pico_px_s": 37.6,
+    "pico_em_pct_do_plano": 68.6,
+    "confianca_inliers": 0.88,
+    "tipo": [
+     "quase parada (só micro-movimento)"
+    ]
+   },
+   "imagem": {
+    "nitidez_media": 2064.6,
+    "nitidez_min": 1813.0,
+    "lum": 64.9,
+    "contraste": 23.0,
+    "sat": 34.3,
+    "temp": 8.8
+   },
+   "horizonte_y": 0.575,
+   "horizonte_inclinacao": -27.9,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": null,
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 82.9,
+   "personagem_pos_inicio": [
+    0.591,
+    0.506
+   ],
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 25.7,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.998
+    ],
+    [
+     "eyeLookDownRight",
+     0.916
+    ],
+    [
+     "jawLeft",
+     0.827
+    ],
+    [
+     "eyeBlinkRight",
+     0.779
+    ],
+    [
+     "eyeLookDownLeft",
+     0.722
+    ],
+    [
+     "mouthUpperUpRight",
+     0.668
+    ]
+   ],
+   "cabeca_yaw": [
+    1.8,
+    21.6
+   ],
+   "cabeca_pitch": [
+    -28.2,
+    -4.0
+   ]
+  },
+  {
+   "plano": "Z11",
+   "frames": [
+    874,
+    968
+   ],
+   "inicio": 29.162,
+   "fim": 32.332,
+   "duracao_s": 3.17,
+   "n_frames": 95,
+   "narracao": "And he just says, \"Give it a month.\" But right above that crowd, there's a sign",
+   "camera": {
+    "desloc_x_px": -675.4,
+    "desloc_y_px": -98.5,
+    "caminho_px": 1348.8,
+    "zoom_total_pct": -86.14,
+    "roll_total_graus": 11.71,
+    "vel_media_px_s": 430.0,
+    "vel_mediana_px_s": 203.4,
+    "vel_pico_px_s": 1540.1,
+    "pico_em_pct_do_plano": 86.3,
+    "confianca_inliers": 0.65,
+    "tipo": [
+     "chicote (whip)",
+     "pull-out / afasta",
+     "pan/travelling para a direita",
+     "tilt/pedestal para baixo",
+     "roll (gira)"
+    ],
+    "curva": "ease-in (acelera)",
+    "curva_erro": 0.058
+   },
+   "imagem": {
+    "nitidez_media": 2531.3,
+    "nitidez_min": 1556.8,
+    "lum": 48.7,
+    "contraste": 26.6,
+    "sat": 46.4,
+    "temp": 6.7
+   },
+   "horizonte_y": 0.341,
+   "horizonte_inclinacao": 26.3,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "primeiro plano (peito para cima)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 81.1,
+   "personagem_pos_inicio": [
+    0.51,
+    0.701
+   ],
+   "personagem_pos_fim": [
+    0.22,
+    0.98
+   ],
+   "rostos_frames_pct": 1.1,
+   "expressoes_top": [
+    [
+     "eyeLookUpLeft",
+     0.638
+    ],
+    [
+     "eyeBlinkRight",
+     0.457
+    ],
+    [
+     "eyeBlinkLeft",
+     0.41
+    ],
+    [
+     "eyeLookUpRight",
+     0.336
+    ],
+    [
+     "mouthStretchLeft",
+     0.333
+    ],
+    [
+     "mouthLeft",
+     0.28
+    ]
+   ],
+   "cabeca_yaw": [
+    1.2,
+    1.2
+   ],
+   "cabeca_pitch": [
+    -12.4,
+    -12.4
+   ]
+  },
+  {
+   "plano": "Z12",
+   "frames": [
+    969,
+    1306
+   ],
+   "inicio": 32.332,
+   "fim": 43.61,
+   "duracao_s": 11.278,
+   "n_frames": 338,
+   "narracao": "sign that counts the days since the last crash, and for 20 years, it said zero. Now, it starts ticking up. One, then two, then 30. You see, every safety feature makes you feel a little safer, so you",
+   "camera": {
+    "desloc_x_px": -990.8,
+    "desloc_y_px": -924.1,
+    "caminho_px": 2651.3,
+    "zoom_total_pct": -9.59,
+    "roll_total_graus": 22.8,
+    "vel_media_px_s": 235.8,
+    "vel_mediana_px_s": 60.7,
+    "vel_pico_px_s": 1716.3,
+    "pico_em_pct_do_plano": 63.3,
+    "confianca_inliers": 0.81,
+    "tipo": [
+     "chicote (whip)",
+     "pull-out / afasta",
+     "pan/travelling para a direita",
+     "tilt/pedestal para baixo",
+     "roll (gira)"
+    ],
+    "curva": "linear (velocidade constante)",
+    "curva_erro": 0.138
+   },
+   "imagem": {
+    "nitidez_media": 2170.0,
+    "nitidez_min": 1257.7,
+    "lum": 51.0,
+    "contraste": 28.7,
+    "sat": 29.7,
+    "temp": 4.5
+   },
+   "horizonte_y": 0.598,
+   "horizonte_inclinacao": -21.2,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": "plano americano (até o joelho)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 6,
+   "frames_com_corpo_pct": 64.5,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": [
+    0.424,
+    0.824
+   ],
+   "rostos_frames_pct": 16.3,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.993
+    ],
+    [
+     "eyeLookDownRight",
+     0.97
+    ],
+    [
+     "mouthShrugLower",
+     0.967
+    ],
+    [
+     "browInnerUp",
+     0.965
+    ],
+    [
+     "eyeLookDownLeft",
+     0.94
+    ],
+    [
+     "browOuterUpLeft",
+     0.934
+    ]
+   ],
+   "cabeca_yaw": [
+    -12.2,
+    24.9
+   ],
+   "cabeca_pitch": [
+    -36.5,
+    2.0
+   ]
+  },
+  {
+   "plano": "Z13",
+   "frames": [
+    1307,
+    1309
+   ],
+   "inicio": 43.61,
+   "fim": 43.71,
+   "duracao_s": 0.1,
+   "n_frames": 3,
+   "narracao": "drive",
+   "camera": {
+    "desloc_x_px": 1.1,
+    "desloc_y_px": -0.1,
+    "caminho_px": 1.2,
+    "zoom_total_pct": -0.1,
+    "roll_total_graus": -0.01,
+    "vel_media_px_s": 17.9,
+    "vel_mediana_px_s": 17.9,
+    "vel_pico_px_s": 20.0,
+    "pico_em_pct_do_plano": 66.7,
+    "confianca_inliers": 0.73,
+    "tipo": [
+     "parada"
+    ]
+   },
+   "imagem": {
+    "nitidez_media": 1062.3,
+    "nitidez_min": 872.5,
+    "lum": 55.3,
+    "contraste": 15.4,
+    "sat": 19.3,
+    "temp": -16.5
+   },
+   "horizonte_y": 0.57,
+   "horizonte_inclinacao": -19.0,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "geral (corpo inteiro pequeno)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 1,
+   "frames_com_corpo_pct": 66.7,
+   "personagem_pos_inicio": [
+    0.684,
+    0.605
+   ],
+   "personagem_pos_fim": [
+    0.327,
+    0.482
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z14",
+   "frames": [
+    1310,
+    1338
+   ],
+   "inicio": 43.71,
+   "fim": 44.678,
+   "duracao_s": 0.968,
+   "n_frames": 29,
+   "narracao": "drive a little worse. Those",
+   "camera": {
+    "desloc_x_px": 272.6,
+    "desloc_y_px": -68.5,
+    "caminho_px": 298.6,
+    "zoom_total_pct": 6.74,
+    "roll_total_graus": -1.89,
+    "vel_media_px_s": 319.6,
+    "vel_mediana_px_s": 117.3,
+    "vel_pico_px_s": 749.3,
+    "pico_em_pct_do_plano": 31.0,
+    "confianca_inliers": 0.68,
+    "tipo": [
+     "push-in / zoom para dentro",
+     "pan/travelling para a esquerda",
+     "tilt/pedestal para baixo"
+    ],
+    "curva": "ease-out (freia)",
+    "curva_erro": 0.065
+   },
+   "imagem": {
+    "nitidez_media": 1095.4,
+    "nitidez_min": 796.3,
+    "lum": 59.7,
+    "contraste": 16.5,
+    "sat": 30.2,
+    "temp": -17.9
+   },
+   "horizonte_y": 0.449,
+   "horizonte_inclinacao": -22.2,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "geral (corpo inteiro pequeno)",
+    "fim": null,
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 82.8,
+   "personagem_pos_inicio": [
+    0.374,
+    0.47
+   ],
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z15",
+   "frames": [
+    1339,
+    1364
+   ],
+   "inicio": 44.678,
+   "fim": 45.546,
+   "duracao_s": 0.868,
+   "n_frames": 26,
+   "narracao": "Those seat belts made",
+   "camera": {
+    "desloc_x_px": -0.6,
+    "desloc_y_px": 25.8,
+    "caminho_px": 25.9,
+    "zoom_total_pct": 4.22,
+    "roll_total_graus": -0.49,
+    "vel_media_px_s": 31.0,
+    "vel_mediana_px_s": 33.6,
+    "vel_pico_px_s": 46.6,
+    "pico_em_pct_do_plano": 69.2,
+    "confianca_inliers": 0.96,
+    "tipo": [
+     "push-in / zoom para dentro"
+    ],
+    "curva": "ease-in-out (acelera e freia)",
+    "curva_erro": 0.033
+   },
+   "imagem": {
+    "nitidez_media": 1654.8,
+    "nitidez_min": 775.6,
+    "lum": 40.9,
+    "contraste": 24.1,
+    "sat": 26.1,
+    "temp": -13.0
+   },
+   "horizonte_y": 0.718,
+   "horizonte_inclinacao": -17.4,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 3,
+   "frames_com_corpo_pct": 69.2,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": [
+    0.444,
+    0.642
+   ],
+   "rostos_frames_pct": 7.7,
+   "expressoes_top": [
+    [
+     "mouthShrugLower",
+     0.835
+    ],
+    [
+     "eyeLookDownRight",
+     0.754
+    ],
+    [
+     "mouthLeft",
+     0.658
+    ],
+    [
+     "eyeBlinkLeft",
+     0.604
+    ],
+    [
+     "eyeBlinkRight",
+     0.58
+    ],
+    [
+     "mouthSmileLeft",
+     0.432
+    ]
+   ],
+   "cabeca_yaw": [
+    4.1,
+    15.1
+   ],
+   "cabeca_pitch": [
+    -16.7,
+    -12.4
+   ]
+  },
+  {
+   "plano": "Z16",
+   "frames": [
+    1365,
+    1395
+   ],
+   "inicio": 45.546,
+   "fim": 46.58,
+   "duracao_s": 1.034,
+   "n_frames": 31,
+   "narracao": "people speed, and the",
+   "camera": {
+    "desloc_x_px": 233.9,
+    "desloc_y_px": -58.9,
+    "caminho_px": 248.0,
+    "zoom_total_pct": 0.64,
+    "roll_total_graus": -1.75,
+    "vel_media_px_s": 247.8,
+    "vel_mediana_px_s": 18.2,
+    "vel_pico_px_s": 901.1,
+    "pico_em_pct_do_plano": 71.0,
+    "confianca_inliers": 0.77,
+    "tipo": [
+     "pan/travelling para a esquerda"
+    ],
+    "curva": "ease-in (acelera)",
+    "curva_erro": 0.119
+   },
+   "imagem": {
+    "nitidez_media": 2187.2,
+    "nitidez_min": 1245.4,
+    "lum": 60.4,
+    "contraste": 22.0,
+    "sat": 30.9,
+    "temp": -14.7
+   },
+   "horizonte_y": 0.445,
+   "horizonte_inclinacao": 2.2,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 5,
+   "frames_com_corpo_pct": 100.0,
+   "personagem_pos_inicio": [
+    0.26,
+    0.572
+   ],
+   "personagem_pos_fim": [
+    0.464,
+    0.458
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z17",
+   "frames": [
+    1396,
+    1476
+   ],
+   "inicio": 46.58,
+   "fim": 49.283,
+   "duracao_s": 2.703,
+   "n_frames": 81,
+   "narracao": "taxis with better brakes just slammed on them later. But with a",
+   "camera": {
+    "desloc_x_px": 570.5,
+    "desloc_y_px": -257.1,
+    "caminho_px": 2173.0,
+    "zoom_total_pct": 14.73,
+    "roll_total_graus": -7.6,
+    "vel_media_px_s": 814.1,
+    "vel_mediana_px_s": 921.3,
+    "vel_pico_px_s": 1836.4,
+    "pico_em_pct_do_plano": 76.5,
+    "confianca_inliers": 0.69,
+    "tipo": [
+     "chicote (whip)",
+     "push-in / zoom para dentro",
+     "pan/travelling para a esquerda",
+     "tilt/pedestal para baixo",
+     "roll (gira)"
+    ],
+    "curva": "linear (velocidade constante)",
+    "curva_erro": 0.099
+   },
+   "imagem": {
+    "nitidez_media": 2023.9,
+    "nitidez_min": 854.0,
+    "lum": 57.7,
+    "contraste": 20.4,
+    "sat": 34.7,
+    "temp": 4.6
+   },
+   "horizonte_y": 0.419,
+   "horizonte_inclinacao": -11.7,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 6,
+   "frames_com_corpo_pct": 75.3,
+   "personagem_pos_inicio": [
+    0.648,
+    0.484
+   ],
+   "personagem_pos_fim": [
+    0.64,
+    0.66
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z18",
+   "frames": [
+    1477,
+    1521
+   ],
+   "inicio": 49.283,
+   "fim": 50.784,
+   "duracao_s": 1.502,
+   "n_frames": 45,
+   "narracao": "a spike pointed at your chest,",
+   "camera": {
+    "desloc_x_px": -103.7,
+    "desloc_y_px": 34.5,
+    "caminho_px": 112.3,
+    "zoom_total_pct": 9.68,
+    "roll_total_graus": -15.4,
+    "vel_media_px_s": 76.5,
+    "vel_mediana_px_s": 90.2,
+    "vel_pico_px_s": 127.8,
+    "pico_em_pct_do_plano": 64.4,
+    "confianca_inliers": 0.73,
+    "tipo": [
+     "push-in / zoom para dentro",
+     "pan/travelling para a direita",
+     "roll (gira)"
+    ],
+    "curva": "linear (velocidade constante)",
+    "curva_erro": 0.028
+   },
+   "imagem": {
+    "nitidez_media": 1688.3,
+    "nitidez_min": 1144.3,
+    "lum": 33.3,
+    "contraste": 26.1,
+    "sat": 34.4,
+    "temp": -4.4
+   },
+   "horizonte_y": 0.108,
+   "horizonte_inclinacao": 36.0,
+   "angulo": "câmera alta, olhando para baixo (plongée)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 84.4,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": [
+    0.667,
+    0.69
+   ],
+   "rostos_frames_pct": 13.3,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.948
+    ],
+    [
+     "browOuterUpLeft",
+     0.817
+    ],
+    [
+     "browInnerUp",
+     0.815
+    ],
+    [
+     "eyeLookDownRight",
+     0.704
+    ],
+    [
+     "eyeLookDownLeft",
+     0.679
+    ],
+    [
+     "mouthDimpleRight",
+     0.668
+    ]
+   ],
+   "cabeca_yaw": [
+    9.7,
+    23.7
+   ],
+   "cabeca_pitch": [
+    -14.8,
+    -8.7
+   ]
+  },
+  {
+   "plano": "Z19",
+   "frames": [
+    1522,
+    1524
+   ],
+   "inicio": 50.784,
+   "fim": 50.884,
+   "duracao_s": 0.1,
+   "n_frames": 3,
+   "narracao": "",
+   "camera": {
+    "desloc_x_px": -0.1,
+    "desloc_y_px": -0.6,
+    "caminho_px": 1.0,
+    "zoom_total_pct": -0.06,
+    "roll_total_graus": 0.24,
+    "vel_media_px_s": 15.3,
+    "vel_mediana_px_s": 15.3,
+    "vel_pico_px_s": 22.9,
+    "pico_em_pct_do_plano": 66.7,
+    "confianca_inliers": 0.62,
+    "tipo": [
+     "parada"
+    ]
+   },
+   "imagem": {
+    "nitidez_media": 1091.8,
+    "nitidez_min": 1039.3,
+    "lum": 46.1,
+    "contraste": 19.8,
+    "sat": 28.0,
+    "temp": 4.7
+   },
+   "horizonte_y": 0.295,
+   "horizonte_inclinacao": -20.1,
+   "angulo": "câmera alta, olhando para baixo (plongée)",
+   "enquadramento": {
+    "inicio": "geral (corpo inteiro pequeno)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 1,
+   "frames_com_corpo_pct": 100.0,
+   "personagem_pos_inicio": [
+    0.464,
+    0.701
+   ],
+   "personagem_pos_fim": [
+    0.759,
+    0.473
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z20",
+   "frames": [
+    1525,
+    1638
+   ],
+   "inicio": 50.884,
+   "fim": 54.688,
+   "duracao_s": 3.804,
+   "n_frames": 114,
+   "narracao": "nobody tailgates. People stop at yellow lights like they're red, and the guy who's texted",
+   "camera": {
+    "desloc_x_px": 351.6,
+    "desloc_y_px": 121.0,
+    "caminho_px": 719.0,
+    "zoom_total_pct": -33.41,
+    "roll_total_graus": -7.82,
+    "vel_media_px_s": 190.7,
+    "vel_mediana_px_s": 25.5,
+    "vel_pico_px_s": 1150.4,
+    "pico_em_pct_do_plano": 97.4,
+    "confianca_inliers": 0.76,
+    "tipo": [
+     "pull-out / afasta",
+     "pan/travelling para a esquerda",
+     "tilt/pedestal para cima",
+     "roll (gira)"
+    ],
+    "curva": "ease-in (acelera)",
+    "curva_erro": 0.192
+   },
+   "imagem": {
+    "nitidez_media": 1432.2,
+    "nitidez_min": 724.8,
+    "lum": 53.2,
+    "contraste": 20.8,
+    "sat": 24.6,
+    "temp": -6.0
+   },
+   "horizonte_y": 0.534,
+   "horizonte_inclinacao": 5.3,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 5,
+   "frames_com_corpo_pct": 84.2,
+   "personagem_pos_inicio": [
+    0.762,
+    0.381
+   ],
+   "personagem_pos_fim": [
+    0.556,
+    0.733
+   ],
+   "rostos_frames_pct": 6.1,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.958
+    ],
+    [
+     "browInnerUp",
+     0.842
+    ],
+    [
+     "browOuterUpRight",
+     0.795
+    ],
+    [
+     "browOuterUpLeft",
+     0.772
+    ],
+    [
+     "eyeSquintLeft",
+     0.694
+    ],
+    [
+     "jawLeft",
+     0.693
+    ]
+   ],
+   "cabeca_yaw": [
+    -6.3,
+    12.1
+   ],
+   "cabeca_pitch": [
+    -23.4,
+    -5.3
+   ]
+  },
+  {
+   "plano": "Z21",
+   "frames": [
+    1639,
+    1678
+   ],
+   "inicio": 54.688,
+   "fim": 56.023,
+   "duracao_s": 1.335,
+   "n_frames": 40,
+   "narracao": "texted behind the wheel for 10 years",
+   "camera": {
+    "desloc_x_px": -25.3,
+    "desloc_y_px": -113.1,
+    "caminho_px": 442.1,
+    "zoom_total_pct": 1.42,
+    "roll_total_graus": -1.32,
+    "vel_media_px_s": 339.7,
+    "vel_mediana_px_s": 149.6,
+    "vel_pico_px_s": 1757.2,
+    "pico_em_pct_do_plano": 85.0,
+    "confianca_inliers": 0.57,
+    "tipo": [
+     "chicote (whip)",
+     "tilt/pedestal para baixo"
+    ],
+    "curva": "ease-in (acelera)",
+    "curva_erro": 0.143
+   },
+   "imagem": {
+    "nitidez_media": 1455.2,
+    "nitidez_min": 864.3,
+    "lum": 45.0,
+    "contraste": 30.0,
+    "sat": 33.0,
+    "temp": -20.8
+   },
+   "horizonte_y": 0.876,
+   "horizonte_inclinacao": -38.5,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 3,
+   "frames_com_corpo_pct": 65.0,
+   "personagem_pos_inicio": [
+    0.551,
+    0.719
+   ],
+   "personagem_pos_fim": [
+    0.824,
+    0.88
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z22",
+   "frames": [
+    1679,
+    1804
+   ],
+   "inicio": 56.023,
+   "fim": 60.227,
+   "duracao_s": 4.204,
+   "n_frames": 126,
+   "narracao": "years is driving with both hands at 10 and 2 and his seat pushed all the way back.",
+   "camera": {
+    "desloc_x_px": -226.9,
+    "desloc_y_px": 185.4,
+    "caminho_px": 706.0,
+    "zoom_total_pct": -59.52,
+    "roll_total_graus": -2.47,
+    "vel_media_px_s": 169.3,
+    "vel_mediana_px_s": 61.7,
+    "vel_pico_px_s": 821.1,
+    "pico_em_pct_do_plano": 2.4,
+    "confianca_inliers": 0.78,
+    "tipo": [
+     "pull-out / afasta",
+     "pan/travelling para a direita",
+     "tilt/pedestal para cima",
+     "roll (gira)"
+    ],
+    "curva": "ease-out (freia)",
+    "curva_erro": 0.154
+   },
+   "imagem": {
+    "nitidez_media": 1785.7,
+    "nitidez_min": 1631.4,
+    "lum": 37.7,
+    "contraste": 24.3,
+    "sat": 36.0,
+    "temp": -15.4
+   },
+   "horizonte_y": 0.333,
+   "horizonte_inclinacao": -32.2,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 78.6,
+   "personagem_pos_inicio": [
+    0.508,
+    0.414
+   ],
+   "personagem_pos_fim": [
+    0.259,
+    0.649
+   ],
+   "rostos_frames_pct": 34.1,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.992
+    ],
+    [
+     "eyeLookOutRight",
+     0.991
+    ],
+    [
+     "eyeLookOutLeft",
+     0.978
+    ],
+    [
+     "eyeLookUpLeft",
+     0.975
+    ],
+    [
+     "eyeLookUpRight",
+     0.972
+    ],
+    [
+     "mouthDimpleRight",
+     0.852
+    ]
+   ],
+   "cabeca_yaw": [
+    -10.8,
+    13.2
+   ],
+   "cabeca_pitch": [
+    -31.5,
+    2.0
+   ]
+  }
+ ]
+}
