@@ -1,6 +1,0 @@
-zack_blank_round: trocas=18 plano medio=1.41s mediana=0.73s | picos movimento=16 in=3 out=2 lateral=11 | pico max 1943px/s
-zack_car_trunk: trocas=13 plano medio=1.86s mediana=0.90s | picos movimento=13 in=1 out=4 lateral=8 | pico max 2803px/s
-zack_stitches: trocas=0 plano medio=31.03s mediana=31.03s | picos movimento=0 in=0 out=0 lateral=0 | pico max 477px/s
-zack_teenage_band: trocas=31 plano medio=1.27s mediana=0.83s | picos movimento=35 in=6 out=12 lateral=17 | pico max 2555px/s
-rick_flush_space: trocas=34 plano medio=1.75s mediana=1.13s | picos movimento=31 in=9 out=5 lateral=17 | pico max 2707px/s
-rick_spike_effect: trocas=37 plano medio=1.58s mediana=1.23s | picos movimento=35 in=10 out=7 lateral=18 | pico max 3033px/s
