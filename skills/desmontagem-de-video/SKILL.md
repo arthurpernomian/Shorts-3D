@@ -5,6 +5,8 @@ description: Use quando o usuário mandar um vídeo de referência (arquivo, lin
 
 # Desmontagem de vídeo
 
+**REGRA DE VOCABULÁRIO (permanente, vale para respostas no chat, arquivos, relatórios e commits):** escreva sempre **"frame a frame"** e **"frame"**. Nunca "quadro a quadro" nem "quadro" no sentido de frame. O dono já pediu isso mais de 10 vezes; errar de novo é falha grave.
+
 **Objetivo: que a recriação saia igual ao original.** Mesmo tipo de imagem, mesma luz, mesmas sombras, mesmos movimentos, mesmos efeitos, mesmo ritmo. Só o conteúdo de terceiros (imagens com direitos, rosto de pessoas reais, texto copiado) é trocado por equivalente próprio **no mesmo estilo**.
 
 Antes de começar, use `cerebro-do-projeto` para ler o contexto do canal.

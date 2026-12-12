@@ -5,6 +5,8 @@ description: Use para criar, documentar, comparar ou aplicar uma identidade visu
 
 # Identidade visual
 
+**REGRA DE VOCABULÁRIO (permanente, vale para respostas no chat, arquivos, relatórios e commits):** escreva sempre **"frame a frame"** e **"frame"**. Nunca "quadro a quadro" nem "quadro" no sentido de frame. O dono já pediu isso mais de 10 vezes; errar de novo é falha grave.
+
 Uma identidade visual é um conjunto de **regras verificáveis** que fazem qualquer vídeo parecer do mesmo autor, seja qual for o assunto. Ela não fala do que o vídeo diz, só de como ele aparece e soa.
 
 Antes de começar, use `cerebro-do-projeto` para ler as identidades que já existem e evitar duplicar uma delas.

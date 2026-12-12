@@ -5,6 +5,8 @@ description: Use no início e no fim de toda sessão de um projeto de canal ou d
 
 # Cérebro do projeto
 
+**REGRA DE VOCABULÁRIO (permanente, vale para respostas no chat, arquivos, relatórios e commits):** escreva sempre **"frame a frame"** e **"frame"**. Nunca "quadro a quadro" nem "quadro" no sentido de frame. O dono já pediu isso mais de 10 vezes; errar de novo é falha grave.
+
 Cada projeto tem memória própria, guardada em arquivos dentro do repositório. Nenhuma sessão começa do zero e nenhuma decisão fica só na conversa.
 
 ## Estrutura obrigatória
