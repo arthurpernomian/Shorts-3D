@@ -9,5 +9,5 @@ V="[0:v]trim=end_frame=469,setpts=PTS-STARTPTS,scale=540:960,drawtext=fontfile=$
 ffmpeg -y -v error -i _videos/rick_samurai_thunder.mp4 -framerate 30 -i $F/%05d.jpg -filter_complex "$V" -map '[v]' -map 0:a -t 15.633 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k $M/passo1.mp4
 ffmpeg -y -v error -i _videos/rick_samurai_thunder.mp4 -framerate 30 -i $F/%05d.jpg -i _trab/audio/recriacao/mix.wav -filter_complex "$V" -map '[v]' -map 2:a -t 15.633 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k $M/passo2.mp4
 printf "file 'passo1.mp4'\nfile 'passo2.mp4'\n" > $M/lista.txt
-ffmpeg -y -v error -f concat -safe 0 -i $M/lista.txt -c copy $S/samurai15_v3_lado_a_lado.mp4
+ffmpeg -y -v error -i $M/passo1.mp4 -i $M/passo2.mp4 -filter_complex "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k $S/samurai15_v3_lado_a_lado.mp4
 ls -la $S/samurai15_v3*.mp4
