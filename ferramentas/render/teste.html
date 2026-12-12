@@ -1,0 +1,11 @@
+<!doctype html><html><body style="margin:0"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(1080,1920); document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); s.background=new THREE.Color(0x223355);
+const c=new THREE.PerspectiveCamera(50,1080/1920,0.1,100); c.position.set(0,1,5);
+const m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xff8844})); s.add(m);
+s.add(new THREE.HemisphereLight(0xffffff,0x333333,2));
+window.frame=(i)=>{m.rotation.y=i*0.05; r.render(s,c); return r.domElement.toDataURL('image/jpeg',0.92);};
+window.ready=true;
+</script></body></html>

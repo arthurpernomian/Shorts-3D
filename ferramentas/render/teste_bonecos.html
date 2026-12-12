@@ -1,0 +1,9 @@
+<!doctype html><body style="margin:0;background:#3a4a6a"><canvas id=o width=3072 height=1024></canvas>
+<script type="module">
+import {desenhar,VISUAIS,CW,CH} from './bonecos.js';
+const o=document.getElementById('o').getContext('2d'); const tmp=document.createElement('canvas'); tmp.width=CW; tmp.height=CH; const t=tmp.getContext('2d');
+const casos=[['heroi',{rosto:'decidido',bracos:'rola',inclina:0.3}],['heroi',{rosto:'feliz',bracos:'segura'}],['heroi',{rosto:'preocupado',suor:true}],['heroi',{costas:true}],
+['capitao',{rosto:'bravo',boca:0.8,bracos:'braveja',bigode:true}],['capitao',{rosto:'susto',bigode:true}]];
+casos.forEach(([v,e],i)=>{desenhar(t,VISUAIS[v],e); o.drawImage(tmp,i*512,0);});
+window.ok=true;
+</script></body>
