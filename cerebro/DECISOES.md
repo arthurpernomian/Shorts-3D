@@ -1,5 +1,12 @@
 # Decisões
 
+## 2026-12-12 — PADRÃO: recriação exata, ação medida frame a frame (sem easing inventado)
+- Decisão: toda recriação segue o original frame a frame: mesmos planos, mesma câmera, mesmo tempo e o mesmo movimento de cada personagem. A curva de cada ação (por exemplo, o ângulo do rifle) é **medida no original em cada frame** e o boneco segue essa curva. Ela é suavizada só para tirar o ruído da medição (gaussiana de ~1 frame). É proibido inventar easing, estalo, antecipação ou "back-out".
+- Exemplo medido (pelotão, f0–f23): os rifles sobem devagar e de forma contínua durante ~0,7 s. Os soldados de trás já começam mais altos, e todos chegam na mira juntos (f21–f22). O da frente vai de 45° a 0° em 11 frames, acelerando só no fim. A câmera só sai da fila depois da mira.
+- Método: `ferramentas/extrair_tudo.py` e `camadas_movimento.py` (câmera, esqueleto, rosto, luz), relatório em `relatorio_frames.py`/`html_relatorio.py`, medição de objetos (rifles por retas de Hough, balas por cor) e montagem em camadas em `ferramentas/exato_5s.py` (SAM + LaMa + braços desenhados + borrão de 180°). As imagens vêm do ChatGPT, pedidas por plano exato do original (`entrega/pelotao/PROMPTS_5S_EXATO.md`).
+- Por quê: o dono rejeitou a subida rápida dos braços: "se ele levantou o braço devagar, eu quero devagar; isso vira o nosso padrão".
+- Afeta: Boneco no Mundo Real, Choque e Porquê, skill de desmontagem.
+
 ## 2026-12-11 — Voz Jarnathan expressivo, câmera na velocidade do Zack, ações por código, testes de 20 s
 - Voz do narrador: Jarnathan (c6SfcYrb2t09NHXiT80T), modelo eleven_v4, stability 0.35, style 0.55, speaker boost, velocidade normal.
 - Câmera: mesma velocidade do Zack (v3: mediana de 169 px/s contra 183, p90 de 868 contra 925).

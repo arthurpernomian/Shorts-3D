@@ -134,14 +134,29 @@ def braco(can, p0, p1, larg, curva):
 CORPO = [(322, 405, 230, 315), (642, 440, 175, 245), (903, 455, 135, 195), (1113, 470, 110, 160), (1297, 480, 95, 135)]
 PERNA = [11, 9, 7.5, 6.5, 5.5]
 # início da subida do rifle (o de trás primeiro, o da frente por último, como no Zack)
-SUBIDA = {4: 11.0, 3: 11.5, 2: 12.0, 1: 12.5, 0: 17.0}
-DUR_SUB = 5.0
+# Ângulo do rifle de cada soldado em cada frame, MEDIDO no Zack (retas do rifle por Hough, f0–f23; graus, + = cano para baixo).
+# Regra do padrão: nada de easing inventado. A ação segue a curva medida, suavizada só para tirar o ruído da medição.
+# O soldado 0 é o mais perto. Os de trás já começam mais altos, e todos chegam na mira juntos, perto de f21–f22.
+RIFLE_ZACK = {
+    0: [(0, 45), (11, 45), (12, 42), (13, 41.2), (14, 40.5), (15, 37.5), (16, 35.5), (17, 32.6), (18, 29.2), (19, 23.8), (20, 14.9), (21, 8), (22, 0), (23, -3)],
+    1: [(0, 40), (5, 40), (6, 37.5), (11, 36), (12, 33), (14, 32.5), (15, 31), (16, 28.4), (17, 25.5), (18, 21.4), (19, 16.5), (20, 8.5), (21, 3.2), (22, 0), (23, -3)],
+    2: [(0, 44.7), (1, 40.9), (2, 38.3), (3, 37), (7, 36.5), (8, 31), (9, 29.5), (10, 28.5), (11, 27.2), (12, 25.6), (13, 23.8), (14, 22.9), (15, 20.6), (16, 19.9), (17, 18.1), (18, 15.2), (19, 13.6), (20, 8.3), (21, 2), (22, 0), (23, -3)],
+    3: [(0, 35.9), (2, 33.5), (4, 31.6), (5, 29.8), (7, 22), (9, 19), (10, 16), (11, 14.5), (13, 12.5), (16, 10.5), (17, 7), (18, 4.7), (19, 2.6), (20, 1.5), (21, 0), (23, -3)],
+    4: [(0, 33), (5, 27), (9, 17), (13, 11), (17, 5), (20, 0), (23, -3)],
+}
+_ff = np.arange(-10, 40, 0.05)
+def _suave(keys):
+    v = np.interp(_ff, [k[0] for k in keys], [k[1] for k in keys])
+    g = np.exp(-0.5 * (np.arange(-60, 61) * 0.05 / 1.2) ** 2); g /= g.sum()  # gaussiana de 1,2 frame
+    return np.convolve(np.pad(v, 60, mode="edge"), g, mode="valid")
+RIFLE_CURVA = {i: _suave(k) for i, k in RIFLE_ZACK.items()}
+def ang_rifle(i, f): return float(np.interp(f, _ff, RIFLE_CURVA[i]))
 
 def cam_fila(f):
     """Câmera da fila medida no Zack: a fila anda para a direita do quadro e afasta (pull-out ~23%)."""
     s = kp(f, [(0, 1.75), (6, 1.62), (12, 1.47), (18, 1.38), (26, 1.38)], lambda u: u)
     # x de tela do soldado 1 (o da frente): entra pela esquerda em f3 e assenta em ~0,33 em f18
-    x1 = kp(f, [(0, -0.25), (6, 0.08), (12, 0.25), (18, 0.33)], ease_out) if f <= 18 else 0.33 + ease_in(min((f - 18) / 4.5, 1.0)) * 1.1
+    x1 = kp(f, [(0, -0.25), (6, 0.08), (12, 0.25), (18, 0.33)], ease_out) if f <= 18 else 0.33 + (f - 18) * 0.012 + ease_in(clamp((f - 20.5) / 3.0, 0, 1)) * 1.1
     y_lin = kp(f, [(0, 0.30), (18, 0.36), (26, 0.36)], ease_io)  # altura na tela da linha y=300 do E1
     return s, x1 * W, y_lin * H
 
@@ -162,21 +177,21 @@ def fila(f):
         Ms = M_sc(s, CORPO[0][0] - ox, 300 - oy, X1, Y)
         can = paste(can, sd["spr"], Ms)
         cx, top, bw, bh = CORPO[i]
-        u = clamp((f - SUBIDA[i]) / DUR_SUB, 0, 1); k = back_out(u, 0.9) if u > 0 else 0.0
-        # pose do rifle (coords E1): coronha e ângulo. Diagonal (cano para baixo à direita) → mira na horizontal
+        # pose do rifle (coords E1): o ângulo vem da curva do Zack; coronha e mãos acompanham na mesma proporção
         L = bh * 1.75
-        cor0 = np.array([cx - bw * 0.30, top + bh * 0.22]); ang0 = 36.0
-        cor1 = np.array([cx - bw * 0.05, top + bh * 0.06]); ang1 = -2.0
-        cor = cor0 + (cor1 - cor0) * k; ang = ang0 + (ang1 - ang0) * k
-        # antecipação: desce um pouco antes de subir
-        if 0 < u < 0.25: cor = cor + np.array([0, bh * 0.04 * math.sin(u / 0.25 * math.pi)])
+        a_ini, a_fim = RIFLE_CURVA[i][0], -3.0
+        ang = ang_rifle(i, f)
+        k = clamp((a_ini - ang) / (a_ini - a_fim), 0, 1)
+        cor0 = np.array([cx - bw * 0.30, top + bh * 0.22])
+        cor1 = np.array([cx - bw * 0.05, top + bh * 0.06])
+        cor = cor0 + (cor1 - cor0) * k
         d = np.array([math.cos(math.radians(ang)), math.sin(math.radians(ang))])
         mao_t = cor + d * L * 0.20; mao_f = cor + d * L * 0.50
         omb_l = np.array([cx + bw * 0.18, top + bh * 0.16]); omb_p = np.array([cx - bw * 0.22, top + bh * 0.14])
         def tela(p): return (X1 + (p[0] - CORPO[0][0]) * s, Y + (p[1] - 300) * s)
         lw = PERNA[i] * s
         # braço de trás, rifle, braço da frente
-        braco(can, tela(omb_l), tela(mao_t), lw, 14 * s * (1 if k < 0.5 else -1))
+        braco(can, tela(omb_l), tela(mao_t), lw, 14 * s * (1 - 2 * k))
         rs = L / RIFLE.shape[1]
         Mr = M_sc(rs * s, 0, RIFLE.shape[0] * 0.62, *tela(cor), ang=-ang)
         can = paste(can, RIFLE, Mr)
@@ -189,7 +204,7 @@ def pov(f, zoom=1.0, alvo=None):
     ax, ay = 922, 676  # prisioneiro no E3
     tx, ty = (0.88 * W, 0.44 * H) if alvo is None else alvo
     if f < 27:  # chegando do chicote: vem da esquerda e gira
-        u = clamp((f - 22) / 5, 0, 1); k = ease_out(u)
+        u = clamp((f - 22.4) / 4.6, 0, 1); k = ease_out(u)
         tx -= (1 - k) * 1100; ang = (1 - k) * -9
     else:
         ang = 0.0; tx += (f - 27) * -2.0; ty += (f - 27) * 1.5  # deriva mínima da mão
@@ -316,7 +331,7 @@ def ceu(f, dx=0.0, dy=0.0):
 def cena(f):
     if f < 19: return fila(f)
     if f < 27:  # chicote: a fila sai acelerando para a direita, o ponto de vista entra pela esquerda freando
-        a = clamp((f - 21.8) / 1.4, 0, 1)
+        a = clamp((f - 22.4) / 1.0, 0, 1)
         if a <= 0: return fila(f)
         if a >= 1: return pov(f)
         return fila(f) * (1 - a) + pov(f) * a
@@ -368,7 +383,7 @@ def frame(i):
         acc += cena(max(f, 0))
     acc /= n
     # chicotes: rastro contínuo na direção do movimento (tamanho do deslocamento em meio frame)
-    if 19 <= i <= 26: acc = borrao(acc, 150 * math.sin(math.pi * (i - 18.5) / 8.5), -4)
+    if 21 <= i <= 26: acc = borrao(acc, 150 * math.sin(math.pi * (i - 20.5) / 6.5), -4)
     if 62 <= i <= 71: acc = borrao(acc, 120 * math.sin(math.pi * (i - 61.5) / 10.5), 30)
     return acc
 

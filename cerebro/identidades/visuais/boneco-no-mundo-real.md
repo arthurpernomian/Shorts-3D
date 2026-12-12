@@ -51,3 +51,9 @@ O que define o padrão, como aparece nessas imagens:
    - Há uma cor dominante por vídeo?
    - Há algum nome ou marca de outro canal? (deve ser não)
 10. **Diferença** — o Zack usa humanos 3D realistas e o Rick usa mundo 3D de brinquedo. Aqui o mundo é realista e as pessoas são de traço.
+
+## Regra de movimento (padrão obrigatório, 2026-12-12)
+- Cada ação do boneco (levantar o rifle, virar a cabeça, andar) segue a **curva medida no original, frame a frame**. Exemplo: ângulo do rifle por frame, medido por retas no vídeo do Zack.
+- Suavização só para tirar o ruído da medição (~1 frame). Nada de easing, antecipação ou estalo inventados.
+- Se no original o movimento é lento e contínuo, no nosso também é. Se vários personagens chegam juntos à pose final, chegam juntos aqui.
+- A câmera só corta ou dá chicote no mesmo frame do original.

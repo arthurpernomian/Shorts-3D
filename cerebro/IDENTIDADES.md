@@ -17,6 +17,7 @@
 - Em uma frase: boneco de cabeça branca e membros de traço andando num mundo 3D realista.
 - Reconhece-se por: contraste traço × realismo; câmera nunca parada com chicotes borrados a cada ~0,8 s; legenda branca de 2 a 4 palavras a 78% da altura.
 - Nasceu de: Zack D Films (cenário/câmera) + Rick Clips (bonecos) — 2026-12-11
+- Regra de movimento (padrão, 2026-12-12): cada ação do boneco segue a curva medida no original frame a frame, sem easing inventado. Movimento lento fica lento e contínuo; a câmera e os cortes seguem o original.
 - Combina bem com: Choque e Porquê
 - Status: rascunho
 - Bíblia: identidades/visuais/boneco-no-mundo-real.md
