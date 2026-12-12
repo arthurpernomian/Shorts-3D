@@ -2,3 +2,4 @@ _trab/
 _videos/
 entrega/
 node_modules/
+__pycache__/
