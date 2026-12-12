@@ -1,10 +1,10 @@
 # Decisões
 
-## 2026-12-12 — Estilo visual muda para o do Rick Clips (cachorro-quente em diante)
-- Decisão: o dono rejeitou o teste de 5 s do cachorro-quente no visual do Zack. Agora a recriação segue **exatamente o estilo dos vídeos do Rick Clips**: mundo 3D estilizado de jogo (cores saturadas, materiais limpos, luz de dia forte), bonecos 2D chapados, legenda, cortes, câmera e ritmo medidos frame a frame nos vídeos do Rick (`_videos/rick_*.mp4`). Os personagens continuam sendo nossos, sem copiar os do Rick.
-- Substitui: "cenário 3D quase fotorrealista como no Zack" (Parte C do RELATORIO) para esta produção em diante.
-- Vocabulário obrigatório: dizer sempre **"frame a frame"**, nunca "quadro a quadro". O dono exigiu.
-- Afeta: Boneco no Mundo Real, prompts do ChatGPT e o renderizador.
+## 2026-12-12 — Identidades NOVAS no estilo do Rick Clips (cachorro-quente em diante)
+- Decisão: o dono rejeitou o teste de 5 s do cachorro-quente no visual do Zack e pediu para recriar a **identidade de conteúdo e a identidade visual do Rick Clips**, medidas frame a frame nos vídeos do Rick (`_videos/rick_*.mp4`). Os personagens são nossos, sem copiar os do Rick.
+- São **identidades novas**. "Choque e Porquê" e "Boneco no Mundo Real" continuam registradas e sem alteração; o dono proibiu sobrescrevê-las.
+- Vocabulário obrigatório: sempre **"frame a frame"**, nunca "quadro a quadro" (regra no `CLAUDE.md` e em todas as skills).
+- Afeta: o cachorro-quente e as produções que o dono indicar.
 
 ## 2026-12-12 — PADRÃO: recriação exata, ação medida frame a frame (sem easing inventado)
 - Decisão: toda recriação segue o original frame a frame: mesmos planos, mesma câmera, mesmo tempo e o mesmo movimento de cada personagem. A curva de cada ação (por exemplo, o ângulo do rifle) é **medida no original em cada frame** e o boneco segue essa curva. Ela é suavizada só para tirar o ruído da medição (gaussiana de ~1 frame). É proibido inventar easing, estalo, antecipação ou "back-out".
