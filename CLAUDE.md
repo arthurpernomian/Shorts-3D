@@ -24,3 +24,9 @@ Antes de qualquer trabalho, leia este arquivo e a `Biblia_de_Producao_Audiovisua
 4. **Referências complementares da Bíblia (S01 e S02, seção 5)** enriquecem a Bíblia, mas não são referência deste projeto.
 5. Vídeos e frames ficam fora do git (pastas `_videos/`, `_trab/`, `entrega/` estão no `.gitignore`).
 6. Commit e push no branch de trabalho depois de cada mudança.
+7. **Recriar é chegar no resultado igual ao original.** Quando o dono pedir uma recriação, o resultado tem que sair igual à referência, porque ele vai usar isso em outros projetos.
+   - Procure sempre o caminho que alcança esse resultado.
+   - Se o caminho for gerar imagens em outra IA, use. Se precisar de modelos 3D mais complexos do que dá para fazer em código, gere em outro lugar. Se nada disso der, busque outras maneiras.
+   - Registre o que aprendeu, para a próxima recriação sair melhor.
+   - **Nunca gaste créditos pagos** (APIs, geradores, conectores) sem permissão explícita do dono.
+   - As imagens no padrão aprovado (`assets/estilo/`) o dono gera no ChatGPT a partir dos prompts que eu entrego.
