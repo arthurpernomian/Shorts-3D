@@ -1,0 +1,1203 @@
+{
+ "ritmo": {
+  "planos": 17,
+  "duracao_media_s": 3.6,
+  "mediana_s": 2.13,
+  "menor_s": 0.17,
+  "maior_s": 11.95,
+  "cortes_por_minuto": 16.7,
+  "cortes_nos_primeiros_3s": 1
+ },
+ "planos": [
+  {
+   "plano": "Z01",
+   "frames": [
+    0,
+    34
+   ],
+   "inicio": 0.0,
+   "fim": 1.168,
+   "duracao_s": 1.168,
+   "n_frames": 35,
+   "narracao": "If you flush the toilet",
+   "camera": {
+    "desloc_x_px": 48.9,
+    "desloc_y_px": 41.5,
+    "caminho_px": 84.0,
+    "zoom_total_pct": -27.56,
+    "roll_total_graus": 0.56,
+    "vel_media_px_s": 74.1,
+    "vel_mediana_px_s": 11.5,
+    "vel_pico_px_s": 961.4,
+    "pico_em_pct_do_plano": 97.1,
+    "confianca_inliers": 0.88,
+    "tipo": [
+     "pull-out / afasta"
+    ],
+    "curva": "ease-in forte (dispara no fim)",
+    "curva_erro": 0.191
+   },
+   "imagem": {
+    "nitidez_media": 1688.0,
+    "nitidez_min": 1529.8,
+    "lum": 35.8,
+    "contraste": 35.0,
+    "sat": 37.2,
+    "temp": -6.2
+   },
+   "horizonte_y": 0.33,
+   "horizonte_inclinacao": 5.2,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 2,
+   "frames_com_corpo_pct": 54.3,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 25.7,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.983
+    ],
+    [
+     "mouthDimpleLeft",
+     0.851
+    ],
+    [
+     "eyeLookDownRight",
+     0.811
+    ],
+    [
+     "mouthShrugLower",
+     0.685
+    ],
+    [
+     "jawLeft",
+     0.669
+    ],
+    [
+     "eyeLookInRight",
+     0.596
+    ]
+   ],
+   "cabeca_yaw": [
+    -2.5,
+    6.1
+   ],
+   "cabeca_pitch": [
+    -27.0,
+    -22.3
+   ]
+  },
+  {
+   "plano": "Z02",
+   "frames": [
+    35,
+    263
+   ],
+   "inicio": 1.168,
+   "fim": 8.809,
+   "duracao_s": 7.641,
+   "n_frames": 229,
+   "narracao": "on a spaceship, you'll never make it back to Earth. You see, mission control tells astronauts exactly when they're allowed to flush. So, when tonight's",
+   "camera": {
+    "desloc_x_px": 405.9,
+    "desloc_y_px": 158.3,
+    "caminho_px": 2804.0,
+    "zoom_total_pct": -83.01,
+    "roll_total_graus": 1.78,
+    "vel_media_px_s": 368.6,
+    "vel_mediana_px_s": 151.7,
+    "vel_pico_px_s": 1876.7,
+    "pico_em_pct_do_plano": 44.5,
+    "confianca_inliers": 0.82,
+    "tipo": [
+     "chicote (whip)",
+     "pull-out / afasta",
+     "pan/travelling para a esquerda",
+     "tilt/pedestal para cima"
+    ],
+    "curva": "ease-out (freia)",
+    "curva_erro": 0.088
+   },
+   "imagem": {
+    "nitidez_media": 2043.7,
+    "nitidez_min": 661.2,
+    "lum": 30.3,
+    "contraste": 27.3,
+    "sat": 56.3,
+    "temp": -20.9
+   },
+   "horizonte_y": 0.998,
+   "horizonte_inclinacao": 0.0,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 5,
+   "frames_com_corpo_pct": 63.3,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z03",
+   "frames": [
+    264,
+    416
+   ],
+   "inicio": 8.809,
+   "fim": 13.914,
+   "duracao_s": 5.105,
+   "n_frames": 153,
+   "narracao": "order is no flushing, the new guy rolls his eyes. It's a toilet. What's it gonna do? That",
+   "camera": {
+    "desloc_x_px": -47.6,
+    "desloc_y_px": -1066.8,
+    "caminho_px": 1122.6,
+    "zoom_total_pct": -60.12,
+    "roll_total_graus": 0.14,
+    "vel_media_px_s": 221.4,
+    "vel_mediana_px_s": 11.7,
+    "vel_pico_px_s": 2473.5,
+    "pico_em_pct_do_plano": 22.2,
+    "confianca_inliers": 0.94,
+    "tipo": [
+     "chicote (whip)",
+     "pull-out / afasta",
+     "tilt/pedestal para baixo"
+    ],
+    "curva": "ease-out forte (chicote que freia)",
+    "curva_erro": 0.172
+   },
+   "imagem": {
+    "nitidez_media": 3801.8,
+    "nitidez_min": 1703.3,
+    "lum": 47.6,
+    "contraste": 28.0,
+    "sat": 34.0,
+    "temp": -7.8
+   },
+   "horizonte_y": 0.362,
+   "horizonte_inclinacao": 26.3,
+   "angulo": "altura do olhar (câmera quase nivelada)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 86.9,
+   "personagem_pos_inicio": [
+    0.522,
+    0.604
+   ],
+   "personagem_pos_fim": [
+    0.839,
+    0.501
+   ],
+   "rostos_frames_pct": 2.0,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.756
+    ],
+    [
+     "browInnerUp",
+     0.6
+    ],
+    [
+     "eyeLookDownLeft",
+     0.498
+    ],
+    [
+     "eyeLookDownRight",
+     0.487
+    ],
+    [
+     "eyeSquintLeft",
+     0.456
+    ],
+    [
+     "eyeBlinkRight",
+     0.42
+    ]
+   ],
+   "cabeca_yaw": [
+    -3.4,
+    4.6
+   ],
+   "cabeca_pitch": [
+    -8.7,
+    -2.9
+   ]
+  },
+  {
+   "plano": "Z04",
+   "frames": [
+    417,
+    496
+   ],
+   "inicio": 13.914,
+   "fim": 16.583,
+   "duracao_s": 2.669,
+   "n_frames": 80,
+   "narracao": "night, while everyone's asleep, he floats to the back",
+   "camera": {
+    "desloc_x_px": -1308.8,
+    "desloc_y_px": -272.9,
+    "caminho_px": 1374.2,
+    "zoom_total_pct": 9.1,
+    "roll_total_graus": 3.33,
+    "vel_media_px_s": 521.3,
+    "vel_mediana_px_s": 582.6,
+    "vel_pico_px_s": 906.0,
+    "pico_em_pct_do_plano": 22.5,
+    "confianca_inliers": 0.67,
+    "tipo": [
+     "push-in / zoom para dentro",
+     "pan/travelling para a direita",
+     "tilt/pedestal para baixo",
+     "roll (gira)"
+    ],
+    "curva": "linear (velocidade constante)",
+    "curva_erro": 0.071
+   },
+   "imagem": {
+    "nitidez_media": 1067.3,
+    "nitidez_min": 636.6,
+    "lum": 16.0,
+    "contraste": 21.5,
+    "sat": 77.4,
+    "temp": -35.9
+   },
+   "horizonte_y": 0.246,
+   "horizonte_inclinacao": 4.8,
+   "angulo": "câmera alta, olhando para baixo (plongée)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 76.2,
+   "personagem_pos_inicio": [
+    0.838,
+    0.536
+   ],
+   "personagem_pos_fim": [
+    0.665,
+    0.64
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z05",
+   "frames": [
+    497,
+    771
+   ],
+   "inicio": 16.583,
+   "fim": 25.759,
+   "duracao_s": 9.176,
+   "n_frames": 275,
+   "narracao": "and flushes. The next morning, the navigator looks out the window, and there are hundreds of new stars glittering right beside the ship, stars that aren't on any map. Then",
+   "camera": {
+    "desloc_x_px": 30.0,
+    "desloc_y_px": -1063.3,
+    "caminho_px": 1368.5,
+    "zoom_total_pct": -47.33,
+    "roll_total_graus": 9.82,
+    "vel_media_px_s": 149.7,
+    "vel_mediana_px_s": 26.9,
+    "vel_pico_px_s": 1963.8,
+    "pico_em_pct_do_plano": 16.4,
+    "confianca_inliers": 0.84,
+    "tipo": [
+     "chicote (whip)",
+     "pull-out / afasta",
+     "tilt/pedestal para baixo",
+     "roll (gira)"
+    ],
+    "curva": "ease-out (freia)",
+    "curva_erro": 0.137
+   },
+   "imagem": {
+    "nitidez_media": 1906.9,
+    "nitidez_min": 618.8,
+    "lum": 19.3,
+    "contraste": 20.8,
+    "sat": 51.9,
+    "temp": -15.1
+   },
+   "horizonte_y": 0.946,
+   "horizonte_inclinacao": -0.7,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 3,
+   "frames_com_corpo_pct": 49.1,
+   "personagem_pos_inicio": [
+    0.696,
+    0.383
+   ],
+   "personagem_pos_fim": [
+    0.783,
+    0.242
+   ],
+   "rostos_frames_pct": 16.4,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.997
+    ],
+    [
+     "mouthDimpleRight",
+     0.96
+    ],
+    [
+     "eyeLookDownRight",
+     0.947
+    ],
+    [
+     "mouthSmileRight",
+     0.933
+    ],
+    [
+     "mouthSmileLeft",
+     0.902
+    ],
+    [
+     "eyeLookInRight",
+     0.899
+    ]
+   ],
+   "cabeca_yaw": [
+    -17.1,
+    9.7
+   ],
+   "cabeca_pitch": [
+    -23.3,
+    4.8
+   ]
+  },
+  {
+   "plano": "Z06",
+   "frames": [
+    772,
+    802
+   ],
+   "inicio": 25.759,
+   "fim": 26.793,
+   "duracao_s": 1.034,
+   "n_frames": 31,
+   "narracao": "the radio crackles,",
+   "camera": {
+    "desloc_x_px": -4.2,
+    "desloc_y_px": -0.2,
+    "caminho_px": 5.9,
+    "zoom_total_pct": 8.22,
+    "roll_total_graus": -0.61,
+    "vel_media_px_s": 5.9,
+    "vel_mediana_px_s": 5.4,
+    "vel_pico_px_s": 14.4,
+    "pico_em_pct_do_plano": 41.9,
+    "confianca_inliers": 0.97,
+    "tipo": [
+     "push-in / zoom para dentro"
+    ]
+   },
+   "imagem": {
+    "nitidez_media": 1374.9,
+    "nitidez_min": 1227.4,
+    "lum": 14.8,
+    "contraste": 18.3,
+    "sat": 53.9,
+    "temp": -6.6
+   },
+   "horizonte_y": null,
+   "horizonte_inclinacao": null,
+   "angulo": "sem horizonte visível",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": null,
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 3,
+   "frames_com_corpo_pct": 51.6,
+   "personagem_pos_inicio": [
+    0.709,
+    0.165
+   ],
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z07",
+   "frames": [
+    803,
+    866
+   ],
+   "inicio": 26.793,
+   "fim": 28.929,
+   "duracao_s": 2.135,
+   "n_frames": 64,
+   "narracao": "\"You're drifting off course. Who flushed?\" And",
+   "camera": {
+    "desloc_x_px": 6.2,
+    "desloc_y_px": 12.2,
+    "caminho_px": 133.4,
+    "zoom_total_pct": 23.39,
+    "roll_total_graus": -1.1,
+    "vel_media_px_s": 63.5,
+    "vel_mediana_px_s": 54.9,
+    "vel_pico_px_s": 327.3,
+    "pico_em_pct_do_plano": 64.1,
+    "confianca_inliers": 0.9,
+    "tipo": [
+     "push-in / zoom para dentro"
+    ],
+    "curva": "ease-in-out (acelera e freia)",
+    "curva_erro": 0.071
+   },
+   "imagem": {
+    "nitidez_media": 3205.5,
+    "nitidez_min": 2809.5,
+    "lum": 33.4,
+    "contraste": 30.3,
+    "sat": 42.6,
+    "temp": -18.8
+   },
+   "horizonte_y": 0.998,
+   "horizonte_inclinacao": -6.6,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 53.1,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 57.8,
+   "expressoes_top": [
+    [
+     "mouthPucker",
+     0.998
+    ],
+    [
+     "mouthLowerDownLeft",
+     0.898
+    ],
+    [
+     "mouthLowerDownRight",
+     0.876
+    ],
+    [
+     "eyeLookDownLeft",
+     0.872
+    ],
+    [
+     "eyeLookDownRight",
+     0.871
+    ],
+    [
+     "mouthUpperUpRight",
+     0.839
+    ]
+   ],
+   "cabeca_yaw": [
+    -6.3,
+    5.2
+   ],
+   "cabeca_pitch": [
+    -32.6,
+    -12.7
+   ]
+  },
+  {
+   "plano": "Z08",
+   "frames": [
+    867,
+    1177
+   ],
+   "inicio": 28.929,
+   "fim": 39.306,
+   "duracao_s": 10.377,
+   "n_frames": 311,
+   "narracao": "And every hour they drift, they're another few thousand miles from home. But how do you get lost from one flush? Well, a spaceship toilet doesn't have pipes. It's just a hose that sprays",
+   "camera": {
+    "desloc_x_px": 2103.6,
+    "desloc_y_px": -301.9,
+    "caminho_px": 3992.7,
+    "zoom_total_pct": 436.5,
+    "roll_total_graus": 5.21,
+    "vel_media_px_s": 386.0,
+    "vel_mediana_px_s": 129.3,
+    "vel_pico_px_s": 2489.0,
+    "pico_em_pct_do_plano": 82.6,
+    "confianca_inliers": 0.71,
+    "tipo": [
+     "chicote (whip)",
+     "push-in / zoom para dentro",
+     "pan/travelling para a esquerda",
+     "tilt/pedestal para baixo",
+     "roll (gira)"
+    ],
+    "curva": "ease-in (acelera)",
+    "curva_erro": 0.13
+   },
+   "imagem": {
+    "nitidez_media": 1803.3,
+    "nitidez_min": 383.2,
+    "lum": 25.9,
+    "contraste": 27.0,
+    "sat": 45.3,
+    "temp": -6.6
+   },
+   "horizonte_y": 0.858,
+   "horizonte_inclinacao": 13.1,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 5,
+   "frames_com_corpo_pct": 64.3,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 1.6,
+   "expressoes_top": [
+    [
+     "mouthSmileLeft",
+     0.934
+    ],
+    [
+     "mouthPucker",
+     0.915
+    ],
+    [
+     "mouthShrugLower",
+     0.914
+    ],
+    [
+     "mouthSmileRight",
+     0.888
+    ],
+    [
+     "mouthUpperUpRight",
+     0.842
+    ],
+    [
+     "mouthUpperUpLeft",
+     0.826
+    ]
+   ],
+   "cabeca_yaw": [
+    -8.3,
+    5.6
+   ],
+   "cabeca_pitch": [
+    -23.0,
+    -17.1
+   ]
+  },
+  {
+   "plano": "Z09",
+   "frames": [
+    1178,
+    1184
+   ],
+   "inicio": 39.306,
+   "fim": 39.54,
+   "duracao_s": 0.234,
+   "n_frames": 7,
+   "narracao": "straight",
+   "camera": {
+    "desloc_x_px": 16.6,
+    "desloc_y_px": 145.7,
+    "caminho_px": 151.1,
+    "zoom_total_pct": 6.25,
+    "roll_total_graus": 7.41,
+    "vel_media_px_s": 754.6,
+    "vel_mediana_px_s": 5.2,
+    "vel_pico_px_s": 4385.9,
+    "pico_em_pct_do_plano": 71.4,
+    "confianca_inliers": 0.42,
+    "tipo": [
+     "chicote (whip)",
+     "push-in / zoom para dentro",
+     "tilt/pedestal para cima",
+     "roll (gira)"
+    ],
+    "curva": "ease-in forte (dispara no fim)",
+    "curva_erro": 0.216
+   },
+   "imagem": {
+    "nitidez_media": 1281.1,
+    "nitidez_min": 435.9,
+    "lum": 23.4,
+    "contraste": 20.2,
+    "sat": 46.8,
+    "temp": -6.2
+   },
+   "horizonte_y": 0.877,
+   "horizonte_inclinacao": -0.9,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "sem pessoa detectada"
+   },
+   "corpos_detectados_max": 0,
+   "frames_com_corpo_pct": 0.0,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z10",
+   "frames": [
+    1185,
+    1189
+   ],
+   "inicio": 39.54,
+   "fim": 39.706,
+   "duracao_s": 0.167,
+   "n_frames": 5,
+   "narracao": "straight",
+   "camera": {
+    "desloc_x_px": -45.2,
+    "desloc_y_px": -169.0,
+    "caminho_px": 233.5,
+    "zoom_total_pct": -9.39,
+    "roll_total_graus": 31.6,
+    "vel_media_px_s": 1749.5,
+    "vel_mediana_px_s": 1631.5,
+    "vel_pico_px_s": 3732.1,
+    "pico_em_pct_do_plano": 80.0,
+    "confianca_inliers": 0.32,
+    "tipo": [
+     "chicote (whip)",
+     "pull-out / afasta",
+     "tilt/pedestal para baixo",
+     "roll (gira)"
+    ],
+    "curva": "ease-in forte (dispara no fim)",
+    "curva_erro": 0.081
+   },
+   "imagem": {
+    "nitidez_media": 1277.8,
+    "nitidez_min": 867.6,
+    "lum": 23.3,
+    "contraste": 16.5,
+    "sat": 64.0,
+    "temp": -9.9
+   },
+   "horizonte_y": 0.881,
+   "horizonte_inclinacao": -8.3,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "sem pessoa detectada"
+   },
+   "corpos_detectados_max": 0,
+   "frames_com_corpo_pct": 0.0,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z11",
+   "frames": [
+    1190,
+    1202
+   ],
+   "inicio": 39.706,
+   "fim": 40.14,
+   "duracao_s": 0.434,
+   "n_frames": 13,
+   "narracao": "out into",
+   "camera": {
+    "desloc_x_px": -18.2,
+    "desloc_y_px": -11.4,
+    "caminho_px": 67.7,
+    "zoom_total_pct": 89.67,
+    "roll_total_graus": -1.52,
+    "vel_media_px_s": 169.1,
+    "vel_mediana_px_s": 65.9,
+    "vel_pico_px_s": 581.0,
+    "pico_em_pct_do_plano": 7.7,
+    "confianca_inliers": 0.38,
+    "tipo": [
+     "push-in / zoom para dentro"
+    ],
+    "curva": "ease-out (freia)",
+    "curva_erro": 0.062
+   },
+   "imagem": {
+    "nitidez_media": 345.3,
+    "nitidez_min": 133.9,
+    "lum": 18.8,
+    "contraste": 14.5,
+    "sat": 62.5,
+    "temp": -10.5
+   },
+   "horizonte_y": 0.813,
+   "horizonte_inclinacao": 1.0,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 1,
+   "frames_com_corpo_pct": 7.7,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z12",
+   "frames": [
+    1203,
+    1560
+   ],
+   "inicio": 40.14,
+   "fim": 52.085,
+   "duracao_s": 11.945,
+   "n_frames": 358,
+   "narracao": "space, and every flush kicks the ship sideways like a tiny rocket. The second that spray hits space, it boils and freezes into millions of tiny ice crystals that catch the sun and glitter right beside the ship,",
+   "camera": {
+    "desloc_x_px": 569.3,
+    "desloc_y_px": 2118.0,
+    "caminho_px": 4700.3,
+    "zoom_total_pct": -41.99,
+    "roll_total_graus": 26.12,
+    "vel_media_px_s": 394.6,
+    "vel_mediana_px_s": 206.8,
+    "vel_pico_px_s": 2118.1,
+    "pico_em_pct_do_plano": 79.3,
+    "confianca_inliers": 0.53,
+    "tipo": [
+     "chicote (whip)",
+     "pull-out / afasta",
+     "pan/travelling para a esquerda",
+     "tilt/pedestal para cima",
+     "roll (gira)"
+    ],
+    "curva": "ease-in-out (acelera e freia)",
+    "curva_erro": 0.045
+   },
+   "imagem": {
+    "nitidez_media": 1754.2,
+    "nitidez_min": 542.3,
+    "lum": 21.5,
+    "contraste": 23.1,
+    "sat": 54.8,
+    "temp": -13.1
+   },
+   "horizonte_y": 0.639,
+   "horizonte_inclinacao": 31.6,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 49.7,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 0.3,
+   "expressoes_top": [
+    [
+     "eyeSquintLeft",
+     0.704
+    ],
+    [
+     "mouthLowerDownRight",
+     0.235
+    ],
+    [
+     "eyeLookOutLeft",
+     0.208
+    ],
+    [
+     "eyeLookInRight",
+     0.201
+    ],
+    [
+     "browDownRight",
+     0.195
+    ],
+    [
+     "eyeLookUpLeft",
+     0.138
+    ]
+   ],
+   "cabeca_yaw": [
+    3.0,
+    3.0
+   ],
+   "cabeca_pitch": [
+    4.8,
+    4.8
+   ]
+  },
+  {
+   "plano": "Z13",
+   "frames": [
+    1561,
+    1671
+   ],
+   "inicio": 52.085,
+   "fim": 55.789,
+   "duracao_s": 3.704,
+   "n_frames": 111,
+   "narracao": "so much like stars that even astronauts can't tell which ones are real. And",
+   "camera": {
+    "desloc_x_px": -7.4,
+    "desloc_y_px": -15.0,
+    "caminho_px": 31.4,
+    "zoom_total_pct": 52.62,
+    "roll_total_graus": 0.11,
+    "vel_media_px_s": 8.6,
+    "vel_mediana_px_s": 7.9,
+    "vel_pico_px_s": 18.7,
+    "pico_em_pct_do_plano": 32.4,
+    "confianca_inliers": 0.96,
+    "tipo": [
+     "push-in / zoom para dentro"
+    ],
+    "curva": "ease-out (freia)",
+    "curva_erro": 0.065
+   },
+   "imagem": {
+    "nitidez_media": 2268.6,
+    "nitidez_min": 2066.3,
+    "lum": 24.6,
+    "contraste": 26.6,
+    "sat": 55.8,
+    "temp": -17.2
+   },
+   "horizonte_y": 0.78,
+   "horizonte_inclinacao": 8.2,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 2,
+   "frames_com_corpo_pct": 38.7,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 0.9,
+   "expressoes_top": [
+    [
+     "mouthShrugLower",
+     0.912
+    ],
+    [
+     "mouthShrugUpper",
+     0.81
+    ],
+    [
+     "mouthDimpleLeft",
+     0.642
+    ],
+    [
+     "eyeLookDownLeft",
+     0.631
+    ],
+    [
+     "eyeLookDownRight",
+     0.616
+    ],
+    [
+     "browDownLeft",
+     0.604
+    ]
+   ],
+   "cabeca_yaw": [
+    17.6,
+    17.6
+   ],
+   "cabeca_pitch": [
+    -12.1,
+    -12.1
+   ]
+  },
+  {
+   "plano": "Z14",
+   "frames": [
+    1672,
+    1736
+   ],
+   "inicio": 55.789,
+   "fim": 57.958,
+   "duracao_s": 2.169,
+   "n_frames": 65,
+   "narracao": "And because there's no GPS out here, the only",
+   "camera": {
+    "desloc_x_px": -14.2,
+    "desloc_y_px": 258.9,
+    "caminho_px": 284.9,
+    "zoom_total_pct": -10.34,
+    "roll_total_graus": 1.91,
+    "vel_media_px_s": 133.4,
+    "vel_mediana_px_s": 11.2,
+    "vel_pico_px_s": 1094.3,
+    "pico_em_pct_do_plano": 47.7,
+    "confianca_inliers": 0.85,
+    "tipo": [
+     "pull-out / afasta",
+     "tilt/pedestal para cima"
+    ],
+    "curva": "ease-in-out (acelera e freia)",
+    "curva_erro": 0.177
+   },
+   "imagem": {
+    "nitidez_media": 1792.6,
+    "nitidez_min": 975.0,
+    "lum": 30.4,
+    "contraste": 27.9,
+    "sat": 38.3,
+    "temp": -16.5
+   },
+   "horizonte_y": 0.783,
+   "horizonte_inclinacao": 8.8,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 5,
+   "frames_com_corpo_pct": 55.4,
+   "personagem_pos_inicio": [
+    0.744,
+    0.763
+   ],
+   "personagem_pos_fim": [
+    0.031,
+    0.859
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z15",
+   "frames": [
+    1737,
+    1781
+   ],
+   "inicio": 57.958,
+   "fim": 59.459,
+   "duracao_s": 1.502,
+   "n_frames": 45,
+   "narracao": "only way to find home is by",
+   "camera": {
+    "desloc_x_px": -30.0,
+    "desloc_y_px": 2.4,
+    "caminho_px": 35.8,
+    "zoom_total_pct": 14.86,
+    "roll_total_graus": -1.42,
+    "vel_media_px_s": 24.4,
+    "vel_mediana_px_s": 21.9,
+    "vel_pico_px_s": 110.0,
+    "pico_em_pct_do_plano": 46.7,
+    "confianca_inliers": 0.91,
+    "tipo": [
+     "push-in / zoom para dentro"
+    ],
+    "curva": "ease-in-out (acelera e freia)",
+    "curva_erro": 0.04
+   },
+   "imagem": {
+    "nitidez_media": 1447.4,
+    "nitidez_min": 1298.6,
+    "lum": 22.3,
+    "contraste": 22.4,
+    "sat": 59.0,
+    "temp": -19.2
+   },
+   "horizonte_y": 0.257,
+   "horizonte_inclinacao": 39.7,
+   "angulo": "câmera alta, olhando para baixo (plongée)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 2,
+   "frames_com_corpo_pct": 51.1,
+   "personagem_pos_inicio": [
+    0.172,
+    0.478
+   ],
+   "personagem_pos_fim": [
+    0.256,
+    0.45
+   ],
+   "rostos_frames_pct": 17.8,
+   "expressoes_top": [
+    [
+     "eyeLookUpLeft",
+     0.882
+    ],
+    [
+     "eyeLookInRight",
+     0.834
+    ],
+    [
+     "mouthDimpleRight",
+     0.797
+    ],
+    [
+     "eyeLookOutLeft",
+     0.771
+    ],
+    [
+     "browOuterUpLeft",
+     0.588
+    ],
+    [
+     "mouthPucker",
+     0.587
+    ]
+   ],
+   "cabeca_yaw": [
+    -32.9,
+    11.4
+   ],
+   "cabeca_pitch": [
+    -16.6,
+    3.6
+   ]
+  },
+  {
+   "plano": "Z16",
+   "frames": [
+    1782,
+    1803
+   ],
+   "inicio": 59.459,
+   "fim": 60.193,
+   "duracao_s": 0.734,
+   "n_frames": 22,
+   "narracao": "lining up the",
+   "camera": {
+    "desloc_x_px": 3.6,
+    "desloc_y_px": -3.5,
+    "caminho_px": 11.2,
+    "zoom_total_pct": -0.08,
+    "roll_total_graus": -0.05,
+    "vel_media_px_s": 16.0,
+    "vel_mediana_px_s": 15.0,
+    "vel_pico_px_s": 54.7,
+    "pico_em_pct_do_plano": 36.4,
+    "confianca_inliers": 0.99,
+    "tipo": [
+     "parada"
+    ]
+   },
+   "imagem": {
+    "nitidez_media": 843.9,
+    "nitidez_min": 818.1,
+    "lum": 23.7,
+    "contraste": 21.8,
+    "sat": 82.1,
+    "temp": 2.0
+   },
+   "horizonte_y": null,
+   "horizonte_inclinacao": null,
+   "angulo": "sem horizonte visível",
+   "enquadramento": {
+    "inicio": null,
+    "fim": null,
+    "mais_comum": "sem pessoa detectada"
+   },
+   "corpos_detectados_max": 0,
+   "frames_com_corpo_pct": 0.0,
+   "personagem_pos_inicio": null,
+   "personagem_pos_fim": null,
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  },
+  {
+   "plano": "Z17",
+   "frames": [
+    1804,
+    1835
+   ],
+   "inicio": 60.193,
+   "fim": 61.261,
+   "duracao_s": 1.068,
+   "n_frames": 32,
+   "narracao": "real stars.",
+   "camera": {
+    "desloc_x_px": 1.7,
+    "desloc_y_px": -5.1,
+    "caminho_px": 10.2,
+    "zoom_total_pct": -0.54,
+    "roll_total_graus": -0.05,
+    "vel_media_px_s": 9.9,
+    "vel_mediana_px_s": 7.9,
+    "vel_pico_px_s": 61.8,
+    "pico_em_pct_do_plano": 15.6,
+    "confianca_inliers": 0.96,
+    "tipo": [
+     "parada"
+    ]
+   },
+   "imagem": {
+    "nitidez_media": 1069.3,
+    "nitidez_min": 1025.8,
+    "lum": 8.6,
+    "contraste": 20.0,
+    "sat": 83.2,
+    "temp": -16.3
+   },
+   "horizonte_y": 0.843,
+   "horizonte_inclinacao": -49.8,
+   "angulo": "câmera baixa, olhando para cima (contra-plongée)",
+   "enquadramento": {
+    "inicio": "plano médio (até a cintura)",
+    "fim": "plano médio (até a cintura)",
+    "mais_comum": "plano médio (até a cintura)"
+   },
+   "corpos_detectados_max": 4,
+   "frames_com_corpo_pct": 90.6,
+   "personagem_pos_inicio": [
+    0.406,
+    0.554
+   ],
+   "personagem_pos_fim": [
+    0.513,
+    0.632
+   ],
+   "rostos_frames_pct": 0.0,
+   "expressoes_top": []
+  }
+ ]
+}
