@@ -16,14 +16,14 @@ Use esta Bíblia para analisar referências, planejar uma gravação ou animaç�
 | Estudo B · Direção de áudio | Como decidir e verificar cada som? | Em cada evento sonoro, transição e mixagem. |
 | Estudo C · Além da imagem e do som | O que separa o amador do altíssimo nível? Quais itens são fixos e quais variam por público, gênero, formato e meio? | Do roteiro à entrega, e sempre que a obra parecer “amadora” sem um defeito visível. |
 
-**Resposta curta à pergunta central.** Uma produção amadora costuma falhar menos na câmera e no microfone do que em quatro pontos invisíveis: a história não tem causa e consequência, as escolhas não foram tomadas de propósito, ninguém testou o resultado com olhos frescos antes de entregar e a obra não se mantém consistente do primeiro ao último quadro. Produções como *Vingadores* ou os filmes da Pixar investem anos em roteiro, pré-visualização, revisões e testes com público. A imagem e o som de alto nível são consequência desse processo. O Estudo C detalha cada um desses pontos e separa o que é obrigatório em qualquer obra do que muda conforme público, gênero, formato e meio.
+**Resposta curta à pergunta central.** Uma produção amadora costuma falhar menos na câmera e no microfone do que em quatro pontos invisíveis: a história não tem causa e consequência, as escolhas não foram tomadas de propósito, ninguém testou o resultado com olhos frescos antes de entregar e a obra não se mantém consistente do primeiro ao último frame. Produções como *Vingadores* ou os filmes da Pixar investem anos em roteiro, pré-visualização, revisões e testes com público. A imagem e o som de alto nível são consequência desse processo. O Estudo C detalha cada um desses pontos e separa o que é obrigatório em qualquer obra do que muda conforme público, gênero, formato e meio.
 
 ## 1. O que permanece em qualquer produção
 
 | Critério permanente | O que pode variar | Como conferir |
 |---|---|---|
 | Definir o que o público precisa compreender, sentir ou se perguntar | Emoção, ambiguidade e ordem das revelações | Ao fim do trecho, qual pergunta ficou na cabeça do espectador? É a pergunta pretendida? |
-| Dirigir a atenção pelo olhar e pela escuta | Foco, composição, contraste, voz, música, silêncio e som fora de quadro | Assista uma vez. O que você percebeu primeiro? O detalhe decisivo chegou a tempo? |
+| Dirigir a atenção pelo olhar e pela escuta | Foco, composição, contraste, voz, música, silêncio e som fora do frame | Assista uma vez. O que você percebeu primeiro? O detalhe decisivo chegou a tempo? |
 | Sustentar as regras do universo criado | Realismo, exagero, física, cor, acústica e deformação | Compare planos vizinhos. Uma ruptura tem causa perceptível ou produz a sensação pretendida? |
 | Controlar a passagem do tempo | Duração dos planos, pausas, antecipações, velocidade e elipses | Há tempo para reconhecer a pista, entender a piada ou sentir a reação? |
 | Relacionar imagem e som na mesma linha do tempo | Sincronia, antecipação, atraso, contraponto e ausência de música | Marque o instante de cada virada e qual elemento a anuncia. |
@@ -73,7 +73,7 @@ Preencha estes campos com o roteiro e as preferências do criador. Um campo em a
 | Terror · apreensão | A câmera permanece com quem segura a maçaneta. A porta abre alguns centímetros e encobre a origem de um movimento. | O ruído do corredor cessa antes do toque. Um segundo rangido vem do lado oposto ao da dobradiça. | O público percebe a anomalia e continua procurando sua origem? |
 | Mistério · descoberta de uma pista | Mostre a poeira intacta no puxador e uma marca recente junto ao batente. Retome a marca quando a personagem fizer a conexão. | Um leve atrito chama a atenção. Reduza a trilha enquanto a personagem examina a marca. | O público teve oportunidade de ver a pista antes da explicação? |
 | Documentário · compreensão | Localize a porta no lugar real. Sustente o detalhe que a pessoa entrevistada descreve. Identifique eventual reconstituição. | Preserve a voz e o ambiente registrado. Se acrescentar música, teste a compreensão das palavras decisivas. | É possível distinguir registro, explicação e ilustração? |
-| Ação · urgência com clareza | Plano geral com o perseguidor à esquerda e a porta à direita. Detalhe da mão que força a maçaneta travada. A porta cede no último instante e a câmera atravessa junto. | Passos do perseguidor crescem fora de quadro. Pulso musical acelera. No estalo da fechadura, a música cai por um instante e o impacto ocupa o primeiro plano. | Ao pausar no meio, dá para apontar quem persegue, quem foge e para onde? |
+| Ação · urgência com clareza | Plano geral com o perseguidor à esquerda e a porta à direita. Detalhe da mão que força a maçaneta travada. A porta cede no último instante e a câmera atravessa junto. | Passos do perseguidor crescem fora do frame. Pulso musical acelera. No estalo da fechadura, a música cai por um instante e o impacto ocupa o primeiro plano. | Ao pausar no meio, dá para apontar quem persegue, quem foge e para onde? |
 | Comédia · expectativa e quebra | Kromo prepara uma entrada heroica, recua e empurra com o ombro. A porta era de puxar. Plano inteiro e câmera fixa para mostrar o corpo todo, com um instante de espera na reação. | A música épica sobe e corta seco no baque. Silêncio curto. Depois, um rangido tímido quando ele puxa a porta. | A expectativa foi estabelecida antes da quebra? Sobra tempo para o riso antes da próxima ação? |
 
 O evento é o mesmo nas seis linhas. O que muda é a pergunta que o público deve fazer: “o que tem lá?”, “o que fez esse barulho?”, “quem passou por aqui?”, “isso aconteceu mesmo?”, “vai dar tempo?” e “o que vai dar errado?”. Defina essa pergunta antes de escolher lente, música ou duração.
@@ -82,19 +82,21 @@ O evento é o mesmo nas seis linhas. O que muda é a pergunta que o público dev
 
 > Ao analisar uma referência ou gerar um vídeo, percorra o estudo visual, o estudo de áudio e o estudo de história e processo completos. Extraia a maior quantidade possível de informações pertinentes, inclusive decisões discretas e relações entre som e imagem. Para cada técnica, identifique sua função, sua evidência e sua compatibilidade com público, gênero e intenção emocional. Na criação, aplique a seleção que melhor realize a cena. Avalie o resultado pelo que o público percebe.
 
-**Análise.** Identifique a finalidade da referência. Divida em planos e mudanças sonoras. Para cada evento relevante, anote o intervalo, a pista visual ou sonora, sua função, a confiança e o que pode ser transferido. Se o material só puder ser visto ou apenas ouvido, limite as conclusões à modalidade acessível.
+**Análise.** Identifique a finalidade da referência. Desmonte o vídeo frame a frame, todos os frames na taxa nativa, e o áudio no mesmo eixo de tempo, palavra a palavra e evento a evento. Só depois agrupe em planos e mudanças sonoras. Para cada evento relevante, anote o intervalo, a pista visual ou sonora, sua função, a confiança e o que pode ser transferido. Se o material só puder ser visto ou apenas ouvido, limite as conclusões à modalidade acessível.
 
 **Ordem de trabalho.** (1) Preencha o perfil da seção 2. (2) Confira os 40 invariantes do Estudo C, seção C3. Eles não são negociáveis. (3) Ajuste os controles variáveis conforme público, gênero, formato e meio, usando as fichas C5 a C8. (4) Se dois perfis entrarem em conflito, aplique a ordem de prioridade de C9. (5) Só então desça aos Estudos A e B para decidir plano a plano e som a som. (6) Revise em ciclos (C11) e só entregue quando o critério de pronto for atingido.
 
 **Análise de referência profissional.** Além de imagem e som, extraia da referência a premissa, a pergunta dramática, as preparações e recompensas, a curva de intensidade, o arco do personagem, as regras do mundo e a promessa feita pela embalagem. Muitas vezes é aí que está a diferença para uma obra amadora.
 
-**Criação.** Preencha o perfil. Em cada virada, determine quem guia o olhar e a escuta. Especifique quadro inicial e final, gesto, posição de câmera, entrada e saída dos sons e ligação com o plano seguinte. Na revisão, assista com som, confira a leitura visual isolada e escute a mixagem. Registre o trecho que precisa de ajuste e o resultado observável esperado.
+**Criação.** Preencha o perfil. Em cada virada, determine quem guia o olhar e a escuta. Especifique frame inicial e final, gesto, posição de câmera, entrada e saída dos sons e ligação com o plano seguinte. Na revisão, assista com som, confira a leitura visual isolada e escute a mixagem. Registre o trecho que precisa de ajuste e o resultado observável esperado.
 
 | Tempo ou marco | O que muda para o público | Imagem, gesto e câmera | Som prioritário e fundo | Como os dois se encontram | Evidência ou teste |
 |---|---|---|---|---|---|
 | [entrada → saída] | [descoberta ou virada] | [trajetória e ponto de atenção] | [voz, música, efeito ou pausa] | [antes, junto ou depois de qual ação] | [tempo na referência ou critério de revisão] |
 
 ## 5. Acervo de referências de qualidade sonora
+
+As referências desta seção complementam a Bíblia como repertório geral. Elas não são a referência de nenhum projeto específico. Cada projeto registra as próprias referências no seu `CLAUDE.md`. No projeto Shorts 3D, a referência é o canal Rick Clips.
 
 | Ref. | Arquivo indicado pelo criador | Estado e uso previsto |
 |---|---|---|
@@ -119,24 +121,24 @@ Este guia funciona sozinho ou em conjunto com o Guia de Áudio Cinematográfico 
 
 ### Ao analisar um vídeo de referência
 
-1. **Delimite o que está disponível.** Informe duração examinada, resolução, proporção e taxa de quadros quando verificáveis. Se for uma gravação de tela, diferencie o vídeo interno da interface, das bordas e da cadência da captura. Com imagens isoladas, limite a análise temporal aos estados visíveis.
+1. **Delimite o que está disponível.** Informe duração examinada, resolução, proporção e taxa de frames quando verificáveis. Se for uma gravação de tela, diferencie o vídeo interno da interface, das bordas e da cadência da captura. Com imagens isoladas, limite a análise temporal aos estados visíveis.
 2. **Veja a sequência inteira.** Faça uma passagem sem som para identificar o que a imagem comunica sozinha. Depois observe como falas, ruídos e música modificam a leitura. Identifique apresentação, viradas emocionais, revelação, clímax e consequência.
 3. **Divida por planos.** Um plano vai de um corte ao próximo. Dentro de um plano longo, marque também cada mudança de intenção, foco, gesto, luz ou velocidade. Registre tempos de entrada, saída e duração. Se parte do vídeo estiver inacessível, delimite o intervalo coberto.
-4. **Percorra os 30 fundamentos da seção 2.** Faça uma leitura global e outra por plano. Descreva primeiro o padrão recorrente e depois as variações. Localize o quadro ou intervalo que sustenta cada interpretação importante.
-5. **Inspecione quadro a quadro os trechos críticos.** Examine os instantes antes, durante e depois de cortes, contatos, mudanças de direção, rampas de velocidade, transições e efeitos. Se o usuário pedir análise quadro a quadro integral, cubra todo o intervalo solicitado e indique eventuais lacunas.
+4. **Percorra os 30 fundamentos da seção 2.** Faça uma leitura global e outra por plano. Descreva primeiro o padrão recorrente e depois as variações. Localize o frame ou intervalo que sustenta cada interpretação importante.
+5. **Desmonte o vídeo inteiro frame a frame.** Extraia todos os frames na taxa nativa, sem amostragem e sem agrupar por plano ou cena. Meça em cada frame a câmera, os personagens, a luz, a cor, o texto e os cortes. Dê atenção redobrada aos instantes antes, durante e depois de cortes, contatos, mudanças de direção, rampas de velocidade, transições e efeitos. Indique qualquer frame que não pôde ser examinado.
 6. **Classifique as afirmações.** Use “observado” para o visível, “medido” para o que foi calculado, “inferido” para uma hipótese explicada, “indeterminado” para dados inacessíveis e “proposto” para decisões criativas. Se um elemento couber em duas explicações, indique o indício que permitiria distingui-las.
 7. **Converta observações em instruções.** “A imagem é épica” descreve uma impressão. “Comece no rosto, recue até revelar o grupo e mantenha a figura central recortada contra o céu” permite executar uma tomada.
 8. **Se houver várias referências**, identifique de onde vem cada recurso e resolva conflitos de direção, paleta, escala ou ritmo antes de combiná-los.
 
 ### Ao criar ou gerar um vídeo
 
-1. Resuma a trajetória emocional em uma frase. Defina o que deve mudar visualmente entre o primeiro e o último quadro.
+1. Resuma a trajetória emocional em uma frase. Defina o que deve mudar visualmente entre o primeiro e o último frame.
 2. Prepare uma ficha de continuidade com identidade, proporções, roupas, objetos, cenário, escala, hora, clima, fontes de luz, paleta e direções de deslocamento. Distinga características permanentes de alterações previstas no roteiro.
 3. Esboce a geografia da cena. Marque personagens, caminhos, obstáculos, direção dos olhares e posição inicial e final de câmera. Em animação, use poses-chave, storyboard e uma montagem temporizada dos desenhos, o animatic, quando disponíveis.
-4. Distribua as ações no tempo. Para cada plano, defina quadro inicial, ação dominante, mudança visível, quadro final e conexão com o plano seguinte. Se a duração estiver em aberto, use marcos da ação.
+4. Distribua as ações no tempo. Para cada plano, defina frame inicial, ação dominante, mudança visível, frame final e conexão com o plano seguinte. Se a duração estiver em aberto, use marcos da ação.
 5. Planeje imagem e áudio na mesma linha do tempo. Escolha onde a imagem antecipa o som, onde reage a ele e onde os dois coincidem.
 6. Gere o vídeo quando solicitado e houver capacidade. Se a ferramenta produzir apenas texto ou imagens, entregue o plano de execução e os prompts correspondentes, indicando o que ainda exige renderização ou montagem.
-7. Revise o resultado em movimento, nos cortes e em quadros críticos. Corrija problemas localmente e confira novamente os planos vizinhos. Identifique quais verificações foram possíveis.
+7. Revise o resultado em movimento, nos cortes e em frames críticos. Corrija problemas localmente e confira novamente os planos vizinhos. Identifique quais verificações foram possíveis.
 
 ## 2. Os 30 fundamentos visuais
 
@@ -146,7 +148,7 @@ Avalie todos os fundamentos. Registre “não se aplica” quando a cena dispens
 
 | Nº | Fundamento | O que extrair ou decidir |
 |---|---|---|
-| 01 | Intenção dramática | O que o personagem quer? Que informação ou emoção muda? Qual quadro demonstra a virada? |
+| 01 | Intenção dramática | O que o personagem quer? Que informação ou emoção muda? Qual frame demonstra a virada? |
 | 02 | Ponto de vista | Quem conduz a experiência? O público descobre algo antes, junto ou depois do personagem? |
 | 03 | Ordem da revelação | O que fica oculto, o que dá a primeira pista e quanto tempo o público tem para reconhecer a descoberta? |
 | 04 | Encenação e marcação (blocking) | Onde cada pessoa começa, para onde caminha, quando para e como a distância entre os corpos expressa a relação? |
@@ -218,7 +220,7 @@ Um ângulo baixo pode sugerir força, vulnerabilidade de quem observa ou apenas 
 | Panorâmica horizontal (pan) | A câmera gira para os lados a partir de uma posição. | Acompanhar um olhar e revelar sua causa. |
 | Inclinação vertical (tilt) | O campo de visão sobe ou desce por rotação. | Revelar altura ou ligar um objeto ao rosto de quem o segura. |
 | Aproximação física (dolly in) | A câmera se aproxima e as relações de perspectiva mudam. | Isolar uma decisão. |
-| Recuo físico (dolly out) | O espaço ao redor cresce e novos elementos entram em quadro. | Revelar solidão ou a presença de aliados. |
+| Recuo físico (dolly out) | O espaço ao redor cresce e novos elementos entram no frame. | Revelar solidão ou a presença de aliados. |
 | Travelling lateral (truck) | A câmera se desloca de lado e os planos de profundidade deslizam de maneira diferente. | Acompanhar uma caminhada ou descobrir algo atrás de um obstáculo. |
 | Subida ou descida | A altura física da câmera muda e revela novas superfícies. | Passar de uma pessoa para a dimensão de uma multidão. |
 | Órbita | O ângulo em relação ao sujeito muda durante o percurso. | Revelar o entorno e transformar a relação entre figuras. |
@@ -232,11 +234,11 @@ Uma troca de foco, conhecida como rack focus, pode transferir a atenção sem de
 ### Medição de fluidez e gráficos de movimento
 
 1. Escolha pontos rastreáveis no rosto ou corpo, em um objeto próximo e no fundo. Normalize as posições em porcentagem da largura e altura da imagem útil. Use o canto superior esquerdo como origem. Exclua barras e interface.
-2. Registre tempo, posição horizontal e vertical, tamanho aparente, inclinação, foco e nitidez. Marque início, pico de velocidade, eventual inversão e parada. Em trechos rápidos, examine cada quadro disponível.
+2. Registre tempo, posição horizontal e vertical, tamanho aparente, inclinação, foco e nitidez. Marque início, pico de velocidade, eventual inversão e parada. Em trechos rápidos, examine cada frame disponível.
 3. Calcule a velocidade aparente dividindo o deslocamento pelo tempo transcorrido. Registre direção e unidade. O salto entre dois cortes pertence à montagem. Calcule as curvas de cada plano separadamente.
 4. Classifique o comportamento como constante, aceleração progressiva, desaceleração, aceleração seguida de frenagem, pausa, ultrapassagem do alvo ou retorno. Verifique se a mudança vem da câmera, do sujeito, da reprodução ou de uma combinação.
-5. Para reproduzir a fluidez, entregue uma tabela de quadros-chave com tempos, posições, escala e interpolação sugerida. Declare aproximações. Uma curva visual semelhante pode ser criada com parâmetros diferentes em cada editor.
-6. Verifique se a desaceleração conserva o peso da ação. Procure pés deslizando, mãos que atravessam objetos, halos, rastros duplicados e distorções em quadros interpolados.
+5. Para reproduzir a fluidez, entregue uma tabela de frames-chave com tempos, posições, escala e interpolação sugerida. Declare aproximações. Uma curva visual semelhante pode ser criada com parâmetros diferentes em cada editor.
+6. Verifique se a desaceleração conserva o peso da ação. Procure pés deslizando, mãos que atravessam objetos, halos, rastros duplicados e distorções em frames interpolados.
 
 **Exemplo proposto.** Em um movimento de 1 segundo, a posição horizontal do rosto passa por 30%, 33%, 45%, 57% e 60% nos instantes 0, 0,25, 0,50, 0,75 e 1 segundo. Os deslocamentos são 3, 12, 12 e 3 pontos percentuais. O movimento começa devagar, ganha velocidade no meio e termina suavemente. Esses valores descrevem a trajetória na tela. Para atribuí-la à câmera, examine o fundo e o deslocamento do personagem.
 
@@ -259,20 +261,20 @@ Ao mudar de plano, marque onde estava o olhar do público e onde surge a próxim
 
 | Sinal de execução pouco controlada | Ajuste a testar | Como conferir |
 |---|---|---|
-| O fundo chama mais atenção que o rosto na hora da decisão. | Reposicione a figura, simplifique o fundo ou reduza um contraste concorrente. | Veja o quadro pequeno por um instante e identifique onde o olho pousa. |
+| O fundo chama mais atenção que o rosto na hora da decisão. | Reposicione a figura, simplifique o fundo ou reduza um contraste concorrente. | Veja o frame pequeno por um instante e identifique onde o olho pousa. |
 | Uma cena inteira usa o mesmo enquadramento por hábito. | Escolha a distância em função do que muda, preservando o plano longo quando a ação interna bastar. | Identifique o que o novo enquadramento revela. |
 | A câmera flutua sem relação com os gestos. | Vincule o início e a parada a uma ação ou mantenha a câmera fixa. | Compare com uma versão imóvel. |
-| A cena de ação tem energia, mas o destino é confuso. | Mostre em um mesmo quadro a origem, o obstáculo e o destino. Preserve uma referência espacial nos planos curtos. | Pause no meio e aponte quem avança, de onde e para onde. |
+| A cena de ação tem energia, mas o destino é confuso. | Mostre em um mesmo frame a origem, o obstáculo e o destino. Preserve uma referência espacial nos planos curtos. | Pause no meio e aponte quem avança, de onde e para onde. |
 | A iluminação deixa todas as superfícies com o mesmo peso. | Escolha uma fonte dominante, controle o preenchimento e separe figura e fundo. | Confira se o gesto continua legível em escala de cinza. |
 | A imagem escura perde a expressão. | Preserve uma pequena diferença de luz no olhar, no contorno ou no gesto que importa. | Reproduza no celular com brilho habitual. |
 | A cor muda sem explicação a cada corte. | Iguale primeiro a exposição e os neutros dos planos vizinhos. Depois aplique a intenção de cor. | Compare um objeto recorrente sob a mesma luz. |
 | O cenário parece genérico. | Escolha poucos objetos com marcas de uso ligadas à história. | Pergunte o que o ambiente revela sobre quem vive ali. |
-| O movimento parece sem peso. | Ajuste preparação, apoio, deslocamento do quadril, contato e recuperação. | Avance quadro a quadro entre o apoio e a saída do pé. |
+| O movimento parece sem peso. | Ajuste preparação, apoio, deslocamento do quadril, contato e recuperação. | Avance frame a frame entre o apoio e a saída do pé. |
 | O personagem parece colado sobre o fundo. | Iguale perspectiva, direção da luz, sombra de contato, reflexos, bordas e desfoque. | Observe pés, cabelo, mãos e objetos próximos em movimento. |
 | O efeito luminoso parece uma camada sobreposta. | Faça a fonte afetar superfícies próximas e desaparecer gradualmente quando se afasta. | Compare o cenário antes, durante e depois do efeito. |
 | O corte elimina a emoção. | Experimente manter um instante da reação antes de mudar de assunto. | Compare duas versões em velocidade normal, primeiro sem música. |
-| A aparência do personagem muda entre clipes. | Use uma referência estável, a ficha de continuidade e o último quadro válido. | Compare o fim de cada plano com o começo do próximo. |
-| A imagem só funciona em um quadro parado. | Corrija o trecho instável e confira temporalmente rosto, roupa, cenário e sombras. | Assista em velocidade normal e inspecione os quadros suspeitos. |
+| A aparência do personagem muda entre clipes. | Use uma referência estável, a ficha de continuidade e o último frame válido. | Compare o fim de cada plano com o começo do próximo. |
+| A imagem só funciona em um frame parado. | Corrija o trecho instável e confira temporalmente rosto, roupa, cenário e sombras. | Assista em velocidade normal e inspecione os frames suspeitos. |
 
 ### Cuidados por formato
 
@@ -296,7 +298,7 @@ Uma imagem pronta raramente identifica com certeza câmera, sensor, lente em mil
 
 ### Exemplo de 30 segundos — o retorno do herói
 
-Proposta original sincronizada aos intervalos do guia de áudio. O herói ocupa inicialmente a esquerda do quadro, os amigos chegam por trás dele e o destino fica à direita. Um caminho e um portão dão referência de direção. O espaço vazio ao redor do herói representa isolamento e, em seguida, recebe os amigos. Cada linha marca um momento dramático. Várias linhas podem pertencer ao mesmo plano.
+Proposta original sincronizada aos intervalos do guia de áudio. O herói ocupa inicialmente a esquerda do frame, os amigos chegam por trás dele e o destino fica à direita. Um caminho e um portão dão referência de direção. O espaço vazio ao redor do herói representa isolamento e, em seguida, recebe os amigos. Cada linha marca um momento dramático. Várias linhas podem pertencer ao mesmo plano.
 
 | Tempo | Ação e enquadramento | Direção, movimento e luz | Ligação com o áudio |
 |---|---|---|---|
@@ -304,14 +306,14 @@ Proposta original sincronizada aos intervalos do guia de áudio. O herói ocupa 
 | 00:03–00:06 | Detalhe das mãos abertas. | Corte acompanhando o olhar. Os dedos tremem e a manga desliza levemente. | Tecido em destaque e fim da nota. |
 | 00:06–00:09 | Breve lembrança de uma mão amiga apoiada sobre o ombro. | A voz chega antes da lembrança. Um gesto familiar e uma luz mais quente distinguem o passado. | Voz em antecipação. |
 | 00:09–00:11 | Retorno ao rosto de perfil, olhos fechados. | Aproximação curta que desacelera com a inspiração. | Vento abafado. |
-| 00:11–00:12 | Os olhos se abrem e miram a direita. | Mantenha o quadro estável. Dê ao olhar o tempo da pausa. | Música suspensa. |
+| 00:11–00:12 | Os olhos se abrem e miram a direita. | Mantenha o frame estável. Dê ao olhar o tempo da pausa. | Música suspensa. |
 | 00:12–00:15 | O queixo se ergue. O rosto sai da sombra. | A câmera acompanha a elevação até revelar o olhar. A fonte lateral já existia no cenário. | Piano completa o tema e entram cordas. |
 | 00:15–00:18 | Repita o detalhe das mãos do segundo trecho. Agora os dedos se fecham e se firmam. | Repita ângulo e tamanho para destacar a mudança de atitude. | Atrito da roupa e crescendo. |
 | 00:18–00:21 | Plano médio. Uma mão toca o mesmo ombro da lembrança. | Os passos antecipam o toque. O olhar se desvia por um instante. Comece a recuar. | Passos e nova harmonia. |
 | 00:21–00:24 | O recuo revela os amigos preenchendo o espaço inicial. | Separe as silhuetas. Cada amigo para em um tempo ligeiramente diferente. | Metais e tambores assumem o tema. |
-| 00:24–00:26 | Plano aberto de três quartos por trás do grupo. O portão aparece à direita. | Mantenha caminho, grupo e destino juntos no quadro para orientar o avanço. | Grave distante. |
+| 00:24–00:26 | Plano aberto de três quartos por trás do grupo. O portão aparece à direita. | Mantenha caminho, grupo e destino juntos no frame para orientar o avanço. | Grave distante. |
 | 00:26–00:27 | Detalhe do primeiro pé apoiando no chão. | Corte no início do passo. Mostre a transferência de peso e o contato. | A música recua para revelar o passo. |
-| 00:27–00:30 | Plano lateral mais aberto. O grupo avança da esquerda para a direita. | Acompanhe na velocidade dos personagens. Um elemento próximo atravessa o quadro e dá profundidade. | A orquestra cresce no primeiro passo coletivo. |
+| 00:27–00:30 | Plano lateral mais aberto. O grupo avança da esquerda para a direita. | Acompanhe na velocidade dos personagens. Um elemento próximo atravessa o frame e dá profundidade. | A orquestra cresce no primeiro passo coletivo. |
 
 **Teste da sequência.** Desligue a música. O público percebe que ele recuperou a coragem antes de ver os amigos? O gesto no ombro conecta passado e presente? Fica claro para onde todos vão? Se o reencontro parecer súbito demais, antecipe uma sombra ou um passo. Se a decisão parecer vir exclusivamente dos amigos, prolongue o gesto de fechar a mão antes da chegada deles.
 
@@ -340,13 +342,13 @@ Use a ficha abaixo em cada plano. Preencha apenas com informações pertinentes.
 - **Plano e duração** — [tempo inicial, final e formato].
 - **Intenção** — [emoção inicial, informação nova e mudança desejada].
 - **Continuidade** — [referência de personagem, figurino, objetos, posição no espaço e luz].
-- **Primeiro quadro** — [tamanho do plano, altura, lado da tela, pose e fundo].
+- **Primeiro frame** — [tamanho do plano, altura, lado da tela, pose e fundo].
 - **Ação no tempo** — [preparação, gesto, contato, reação e pausa].
 - **Câmera e foco** — [trajetória, velocidade, aceleração, alvo e momento de parada].
 - **Fotografia e arte** — [fontes, contraste, paleta, materiais e atmosfera].
 - **Efeitos e física** — [apoio, sombras, reflexos, oclusões e movimentos secundários].
 - **Som e corte** — [evento de sincronização, momento da transição e ligação com o próximo plano].
-- **Último quadro** — [posição, olhar, gesto, estado dos objetos e direção de saída].
+- **Último frame** — [posição, olhar, gesto, estado dos objetos e direção de saída].
 - **Verificação** — [resultado observável que confirma que o plano cumpriu sua função].
 
 **Exemplo de instrução pronta para um gerador.** Plano contínuo de seis segundos. Comece em plano médio de perfil do herói, à esquerda, olhando para o portão à direita. Ao ouvir os passos, ele move apenas os olhos. No segundo 2, uma mão pousa em seu ombro. A partir do toque, recue suavemente até enquadrar os amigos que ocupam o espaço atrás dele. Desacelere no último segundo. Mantenha a fonte lateral, o desenho das roupas e as proporções dos personagens. Termine com as silhuetas separadas e o caminho livre à direita. O tema musical ganha harmonia no toque e os metais entram quando o grupo inteiro fica visível.
@@ -374,7 +376,7 @@ Use os estados “verificado”, “a corrigir”, “não aplicável” ou “n
 - [ ] Legendas, gráficos e detalhes essenciais são legíveis na tela de destino?
 - [ ] A imagem comunica sua parte da história quando assistida sem som?
 - [ ] A relação entre som e imagem reforça a intenção de cada virada?
-- [ ] A exportação final foi conferida quanto a enquadramento, cadência, cor, compressão, cintilação, quadros defeituosos e início e fim?
+- [ ] A exportação final foi conferida quanto a enquadramento, cadência, cor, compressão, cintilação, frames defeituosos e início e fim?
 
 **Critério de encerramento.** Reavalie o plano mais simples, a transição mais rápida e a virada emocional mais importante. Verifique se o público tem tempo de ver, compreender e reagir. Preserve as decisões que cumprem a intenção do projeto. Um plano fixo, uma paleta discreta ou uma montagem sem efeitos podem atender integralmente a esses critérios.
 
@@ -384,7 +386,7 @@ Use os estados “verificado”, “a corrigir”, “não aplicável” ou “n
 
 # Áudio cinematográfico — instruções para a IA que analisa ou gera vídeos
 
-**Ao analisar um vídeo de referência ou gerar um novo vídeo, percorra este guia inteiro. Extraia a maior quantidade possível de informações sonoras de cada cena e de cada transição. Na criação, converta todos os itens pertinentes em decisões concretas de áudio e sincronize-as com a imagem.** Avalie todos os recursos, inclusive os discretos, as pausas e os sons fora de quadro. Escolha o que o público deve ouvir em primeiro plano a cada instante. Preserve o silêncio quando ele contar melhor a história.
+**Ao analisar um vídeo de referência ou gerar um novo vídeo, percorra este guia inteiro. Extraia a maior quantidade possível de informações sonoras de cada cena e de cada transição. Na criação, converta todos os itens pertinentes em decisões concretas de áudio e sincronize-as com a imagem.** Avalie todos os recursos, inclusive os discretos, as pausas e os sons fora do frame. Escolha o que o público deve ouvir em primeiro plano a cada instante. Preserve o silêncio quando ele contar melhor a história.
 
 Atue como responsável pela direção de som, edição de diálogos, criação de efeitos, supervisão musical e mixagem. Use este guia em filmes, animações, documentários, vídeos narrados e vídeos curtos. Siga o formato, a duração, o público e a intenção definidos pelo usuário. O guia é autônomo e pode ser usado com um vídeo, roteiro, storyboard ou descrição de cena.
 
@@ -511,7 +513,7 @@ Na análise, descreva primeiro o resultado audível. Na criação, escolha os pr
 
 ### Exemplo de escuta por camadas — floresta à noite
 
-Procure narração, respiração, passos sobre folhas, roupa, objetos carregados, vento distante, folhas nas árvores, insetos próximos, animais distantes, galhos fora de quadro, água ao longe, atmosfera grave, música, tensão crescente e reflexões acústicas. Anote quais camadas coexistem e quais se alternam. Se um galho se partir atrás do herói, a música pode recuar, os passos cessar e a respiração ocupar o primeiro plano.
+Procure narração, respiração, passos sobre folhas, roupa, objetos carregados, vento distante, folhas nas árvores, insetos próximos, animais distantes, galhos fora do frame, água ao longe, atmosfera grave, música, tensão crescente e reflexões acústicas. Anote quais camadas coexistem e quais se alternam. Se um galho se partir atrás do herói, a música pode recuar, os passos cessar e a respiração ocupar o primeiro plano.
 
 ### Exemplo de direção sonora — o retorno do herói
 
@@ -591,7 +593,7 @@ Uma produção profissional é aquela em que **cada escolha foi feita de propós
 
 Na prática, o amador costuma pular quatro etapas:
 
-1. **História antes de produção.** Começa a filmar, animar ou gerar antes de saber o que muda entre o primeiro e o último quadro.
+1. **História antes de produção.** Começa a filmar, animar ou gerar antes de saber o que muda entre o primeiro e o último frame.
 2. **Versão barata antes da versão cara.** Não faz roteiro lido, storyboard ou animatic. Descobre os problemas quando já é caro corrigir.
 3. **Olhos frescos antes da entrega.** Revisa sozinho, conhecendo a intenção, e por isso “vê” o que não está na tela.
 4. **Consistência até o fim.** Personagem, luz, tom, volume e estilo mudam sem motivo entre planos ou episódios.
@@ -674,7 +676,7 @@ Estes itens aparecem em todas as produções de altíssima qualidade, seja açã
 |---|---|---|
 | I-25 | **Nomes e versões.** Arquivos com padrão de nome e número de versão (`ep03_p012_v004`). Nada é sobrescrito sem registro. | É possível voltar à versão aprovada de qualquer plano? |
 | I-26 | **Fonte única de verdade.** Um modelo, uma referência e um conjunto de parâmetros aprovados por personagem e cenário. Em IA generativa, guarde prompt, semente, modelo e imagem de referência. | Dois planos gerados em dias diferentes mostram o mesmo personagem? |
-| I-27 | **Margem de captura.** Tomadas extras, cobertura, quadros sobrando no início e no fim de cada plano, som do ambiente gravado à parte. | A montagem tem alternativas quando um plano não funciona? |
+| I-27 | **Margem de captura.** Tomadas extras, cobertura, frames sobrando no início e no fim de cada plano, som do ambiente gravado à parte. | A montagem tem alternativas quando um plano não funciona? |
 
 ### C3.7 Revisão e iteração
 
@@ -689,7 +691,7 @@ Estes itens aparecem em todas as produções de altíssima qualidade, seja açã
 
 | Nº | Invariante | Como verificar |
 |---|---|---|
-| I-32 | **Controle de qualidade técnico.** Cor uniforme, mixagem equilibrada, sincronia, legendas sem erro, sem quadros defeituosos, início e fim limpos. Ver checklists dos Estudos A e B. | Assista ao arquivo exportado, não ao projeto. |
+| I-32 | **Controle de qualidade técnico.** Cor uniforme, mixagem equilibrada, sincronia, legendas sem erro, sem frames defeituosos, início e fim limpos. Ver checklists dos Estudos A e B. | Assista ao arquivo exportado, não ao projeto. |
 | I-33 | **Teste no aparelho real.** Celular com brilho habitual, alto-falante do celular, fone, TV. | O detalhe decisivo e a fala decisiva sobrevivem em cada um? |
 | I-34 | **Masters e versões.** Versão final, versão sem textos, versão com legendas, faixas separadas de voz, música e efeitos, quando o projeto exigir. | Dá para traduzir ou recortar o vídeo sem refazer a mixagem? |
 
@@ -705,7 +707,7 @@ Estes itens aparecem em todas as produções de altíssima qualidade, seja açã
 
 | Nº | Invariante | Como verificar |
 |---|---|---|
-| I-38 | **Assinatura reconhecível.** Elementos recorrentes (tema musical, paleta, abertura, bordão, formato de título) que identificam a obra ou a série. | Um quadro ou três segundos de som bastam para reconhecer a série? |
+| I-38 | **Assinatura reconhecível.** Elementos recorrentes (tema musical, paleta, abertura, bordão, formato de título) que identificam a obra ou a série. | Um frame ou três segundos de som bastam para reconhecer a série? |
 | I-39 | **Promessa cumprida.** Título, miniatura, descrição e gancho prometem o que o vídeo entrega. | Liste a promessa da embalagem e o minuto em que ela é cumprida. |
 | I-40 | **Visão com responsável.** Uma pessoa decide quando as notas se contradizem e protege a intenção central. Em trabalho com IA, a intenção registrada no perfil cumpre esse papel. | Quando duas notas se contradizem, existe um critério escrito para decidir? |
 
@@ -742,7 +744,7 @@ Cada ficha indica a promessa do gênero e o ajuste de partida dos controles. Os 
 | Promessa ao público | Adrenalina, superação, competência em movimento. |
 | Motor narrativo | Objetivo físico claro e um relógio correndo. “Vai dar tempo?” |
 | Estrutura e ritmo | Escalada por fases, cada uma com obstáculo novo. Respiros curtos para reação e humor antes do próximo pico. V-01 alto, mas com planos de orientação. |
-| Imagem | Geografia sempre legível: origem, obstáculo e destino no mesmo quadro sempre que possível. Direção de movimento constante na tela. Câmera reage ao impacto, não o antecipa. |
+| Imagem | Geografia sempre legível: origem, obstáculo e destino no mesmo frame sempre que possível. Direção de movimento constante na tela. Câmera reage ao impacto, não o antecipa. |
 | Som | Impactos com ataque, corpo e cauda variados. Música com pulso. Silêncio curto antes do golpe decisivo para valorizá-lo. V-10 alto. |
 | Atuação | Esforço, cansaço e dor visíveis. Decisões rápidas e legíveis no rosto. |
 | Limites | Consequências do perigo precisam existir para haver tensão. A intensidade da violência segue a classificação. |
@@ -773,7 +775,7 @@ Cada ficha indica a promessa do gênero e o ajuste de partida dos controles. Os 
 | Motor narrativo | Ameaça cuja natureza é revelada aos poucos. “O que é isso? Onde está?” |
 | Estrutura e ritmo | Ondas de tensão crescentes. Falsos alívios. O medo vem mais da espera que do susto. V-01 baixo na construção, alto na explosão. |
 | Imagem | Espaço negativo, cantos escuros, enquadramentos que escondem. Mostrar menos que o necessário. A câmera demora onde o público não quer olhar. |
-| Som | Silêncio e ambiente como protagonistas. Sons fora de quadro, graves contínuos, ruídos que param de repente. V-10 máximo. Música usada com economia. |
+| Som | Silêncio e ambiente como protagonistas. Sons fora do frame, graves contínuos, ruídos que param de repente. V-10 máximo. Música usada com economia. |
 | Atuação | Reações contidas, respiração, hesitação. Personagens que agem de forma crível e ainda assim não escapam. |
 | Limites | Definir no perfil o tipo e o grau de horror (psicológico, sobrenatural, corporal) e o teto de explicitude. |
 | Recompensa | Revelação que confirma ou subverte o medo acumulado. |
@@ -801,7 +803,7 @@ Cada ficha indica a promessa do gênero e o ajuste de partida dos controles. Os 
 |---|---|
 | Promessa ao público | Riso, alívio, surpresa. |
 | Motor narrativo | Personagem com desejo forte e falha evidente, em situação que agrava a falha. |
-| Estrutura e ritmo | Preparação, expectativa e quebra. Regra de três. Repetição com variação (callback). O tempo da piada é medido em quadros. |
+| Estrutura e ritmo | Preparação, expectativa e quebra. Regra de três. Repetição com variação (callback). O tempo da piada é medido em frames. |
 | Imagem | Planos mais abertos e câmera mais estável para mostrar o corpo e a reação. Corte que revela o contraste entre expectativa e realidade. |
 | Som | Silêncio após a piada para o riso respirar. Efeitos sonoros exagerados ou propositalmente secos. Música que sobe e corta. |
 | Atuação | Personagem leva a situação a sério. Reação sustentada. |
@@ -886,9 +888,9 @@ As faixas abaixo são pontos de partida. Confirme com o perfil e com o teste de 
 | Meio | O que mais pesa para atingir nível profissional | Erros mais comuns |
 |---|---|---|
 | Filmagem com atores | Direção de atores, som direto limpo, luz motivada, cobertura suficiente, continuidade entre tomadas. | Som de ambiente ruim, luz chapada, atuação “lida”, falta de planos de reação. |
-| Animação 2D | Desenho de poses-chave, espaçamento, timing, consistência do modelo, legibilidade da silhueta. | Movimento sem peso, deformação inconsistente do personagem, quadros “parados” sem vida. |
+| Animação 2D | Desenho de poses-chave, espaçamento, timing, consistência do modelo, legibilidade da silhueta. | Movimento sem peso, deformação inconsistente do personagem, frames “parados” sem vida. |
 | Animação 3D | Rig com boa expressividade, animação com peso, lookdev, iluminação e renderização sem cintilação. | Movimento flutuante, olhar vazio, materiais todos com o mesmo brilho, câmera virtual livre demais. |
-| Vídeo gerado por IA | Fonte única de verdade (I-26), continuidade entre clipes, controle de movimento e de expressão, revisão quadro a quadro de anatomia e objetos, transparência quando exigida. | Personagem que muda entre planos, física impossível não intencional, olhar desfocado, mãos e textos deformados, clipes sem ligação entre si. |
+| Vídeo gerado por IA | Fonte única de verdade (I-26), continuidade entre clipes, controle de movimento e de expressão, revisão frame a frame de anatomia e objetos, transparência quando exigida. | Personagem que muda entre planos, física impossível não intencional, olhar desfocado, mãos e textos deformados, clipes sem ligação entre si. |
 | Arquivo e colagem | Fonte, data e contexto de cada material. Uniformização de cor e som. Direitos de uso. | Material sem licença, mistura de qualidades sem tratamento, descontextualização. |
 | Híbrido | Integração entre camadas (luz, sombra, perspectiva, grão). Ver fundamento 27 do Estudo A. | Elementos que parecem colados uns sobre os outros. |
 
@@ -903,7 +905,7 @@ As faixas abaixo são pontos de partida. Confirme com o perfil e com o teste de 
    4. A identidade da série.
    5. O estilo e a preferência estética da cena.
 
-   Exemplo: um “terror infantil” usa as ferramentas do terror (som fora de quadro, espera, revelação gradual), mas o limite do público infantil define o teto de intensidade e exige um alívio claro no final.
+   Exemplo: um “terror infantil” usa as ferramentas do terror (som fora do frame, espera, revelação gradual), mas o limite do público infantil define o teto de intensidade e exige um alívio claro no final.
 4. **Registre a decisão.** Anote no perfil qual controle foi ajustado, para que valor e por quê. Isso mantém a consistência nos próximos episódios.
 
 ## C10. Qualidade com poucos recursos
@@ -955,7 +957,7 @@ Estes exemplos ilustram invariantes em produções conhecidas. Use-os como reper
 | Mapa de preparações e recompensas | Cada setup com seu payoff e o tempo de cada um. | I-05 |
 | Curva de intensidade | Gráfico ou tabela de intensidade por cena, com picos e respiros. | I-06, I-18, I-19 |
 | Ficha de personagem e de mundo | Desejo, falha, silhueta, voz, regras do mundo, assinaturas. | I-09 a I-16, I-38 |
-| Storyboard ou lista de planos | Quadro inicial e final, ação, câmera, som de cada plano (Estudos A e B). | I-22, I-24 |
+| Storyboard ou lista de planos | Frame inicial e final, ação, câmera, som de cada plano (Estudos A e B). | I-22, I-24 |
 | Ficha de continuidade e fonte de verdade | Referências aprovadas, prompts, sementes, modelos e parâmetros. | I-21, I-26 |
 | Mapa sonoro | Ver Estudo B, seção 6. | I-07, I-17, I-32 |
 | Plano de entrega | Formatos, versões, legendas, embalagem, licenças, critério de pronto. | I-31 a I-39 |
