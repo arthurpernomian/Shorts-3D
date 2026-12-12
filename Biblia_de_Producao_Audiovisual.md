@@ -1,5 +1,5 @@
 # Bíblia de produção audiovisual
-**Edição 2.0 · História, processo, imagem e som para qualquer estilo**
+**Edição 2.1 · História, processo, imagem e som para qualquer estilo**
 
 Use esta Bíblia para analisar referências, planejar uma gravação ou animação e revisar o vídeo entregue. Comece pelo perfil da obra. Em seguida, use os três estudos completos ao final como repertório de decisões. Os exemplos de Kromo, do herói e dos grandes filmes ilustram escolhas locais.
 
@@ -82,7 +82,7 @@ O evento é o mesmo nas seis linhas. O que muda é a pergunta que o público dev
 
 > Ao analisar uma referência ou gerar um vídeo, percorra o estudo visual, o estudo de áudio e o estudo de história e processo completos. Extraia a maior quantidade possível de informações pertinentes, inclusive decisões discretas e relações entre som e imagem. Para cada técnica, identifique sua função, sua evidência e sua compatibilidade com público, gênero e intenção emocional. Na criação, aplique a seleção que melhor realize a cena. Avalie o resultado pelo que o público percebe.
 
-**Análise.** Identifique a finalidade da referência. Desmonte o vídeo frame a frame, todos os frames na taxa nativa, e o áudio no mesmo eixo de tempo, palavra a palavra e evento a evento. Só depois agrupe em planos e mudanças sonoras. Para cada evento relevante, anote o intervalo, a pista visual ou sonora, sua função, a confiança e o que pode ser transferido. Se o material só puder ser visto ou apenas ouvido, limite as conclusões à modalidade acessível.
+**Análise.** Identifique a finalidade da referência. Desmonte o vídeo frame a frame, todos os frames na taxa nativa, e o áudio no mesmo eixo de tempo, palavra a palavra e evento a evento. Só depois agrupe em planos e mudanças sonoras. Para cada evento relevante, anote o intervalo, a pista visual ou sonora, sua função, a confiança e o que pode ser transferido. Se o material só puder ser visto ou apenas ouvido, limite as conclusões à modalidade acessível. A medição de cada frame segue a ficha obrigatória de 9 itens do Estudo A, seção 1, passo 5.
 
 **Ordem de trabalho.** (1) Preencha o perfil da seção 2. (2) Confira os 40 invariantes do Estudo C, seção C3. Eles não são negociáveis. (3) Ajuste os controles variáveis conforme público, gênero, formato e meio, usando as fichas C5 a C8. (4) Se dois perfis entrarem em conflito, aplique a ordem de prioridade de C9. (5) Só então desça aos Estudos A e B para decidir plano a plano e som a som. (6) Revise em ciclos (C11) e só entregue quando o critério de pronto for atingido.
 
@@ -126,6 +126,18 @@ Este guia funciona sozinho ou em conjunto com o Guia de Áudio Cinematográfico 
 3. **Divida por planos.** Um plano vai de um corte ao próximo. Dentro de um plano longo, marque também cada mudança de intenção, foco, gesto, luz ou velocidade. Registre tempos de entrada, saída e duração. Se parte do vídeo estiver inacessível, delimite o intervalo coberto.
 4. **Percorra os 30 fundamentos da seção 2.** Faça uma leitura global e outra por plano. Descreva primeiro o padrão recorrente e depois as variações. Localize o frame ou intervalo que sustenta cada interpretação importante.
 5. **Desmonte o vídeo inteiro frame a frame.** Extraia todos os frames na taxa nativa, sem amostragem e sem agrupar por plano ou cena. Meça em cada frame a câmera, os personagens, a luz, a cor, o texto e os cortes. Dê atenção redobrada aos instantes antes, durante e depois de cortes, contatos, mudanças de direção, rampas de velocidade, transições e efeitos. Indique qualquer frame que não pôde ser examinado.
+
+   **Ficha obrigatória de medição frame a frame.** Sem estes 9 itens a recriação não sai igual ao original:
+
+   1. **Esqueleto em cada frame:** posição de ombros, cotovelos, mãos, quadril, joelhos e pés, além da direção do corpo e da cabeça.
+   2. **Rosto em cada frame:** sobrancelhas, olhos (incluindo os frames de piscada) e formato da boca em cada sílaba.
+   3. **Modelo dos personagens em medidas:** proporção entre cabeça, corpo e membros, espessura do contorno, tipo de material (fosco ou brilhante) e paleta exata.
+   4. **Luz em cada plano:** direção e cor da luz principal, de preenchimento e de recorte (lidas nas sombras e nos brilhos), dureza da sombra, força do brilho e exposição.
+   5. **Lente e acabamento:** campo de visão real de cada plano, profundidade de campo, desfoque de movimento, vinheta, grão e curva de cor.
+   6. **Câmera em 3D, não só na imagem:** trajetória, altura e orientação reais da câmera no espaço, e não apenas o deslocamento medido na imagem.
+   7. **Cenário inventariado:** cada objeto com tamanho, posição, cor e textura, e um mapa de profundidade em cada frame.
+   8. **Áudio separado em faixas desde o início:** voz, música e efeitos isolados; andamento, escala e grade de batidas em frames; nível relativo de cada faixa; lista de efeitos com frame de início e de fim.
+   9. **Tempo da animação:** antecipação, pausas e curvas de aceleração de cada gesto, contadas em frames.
 6. **Classifique as afirmações.** Use “observado” para o visível, “medido” para o que foi calculado, “inferido” para uma hipótese explicada, “indeterminado” para dados inacessíveis e “proposto” para decisões criativas. Se um elemento couber em duas explicações, indique o indício que permitiria distingui-las.
 7. **Converta observações em instruções.** “A imagem é épica” descreve uma impressão. “Comece no rosto, recue até revelar o grupo e mantenha a figura central recortada contra o céu” permite executar uma tomada.
 8. **Se houver várias referências**, identifique de onde vem cada recurso e resolva conflitos de direção, paleta, escala ou ritmo antes de combiná-los.
@@ -400,7 +412,8 @@ Atue como responsável pela direção de som, edição de diálogos, criação d
 4. Divida a linha do tempo a cada mudança sonora relevante, mesmo dentro do mesmo plano. Marque entradas, saídas, picos, pausas, sobreposições e sons que atravessam cortes. Use minutos e segundos, com frações apenas quando houver precisão suficiente.
 5. Para cada evento, descreva a fonte provável, a textura, a posição, a distância, a intensidade relativa, a evolução, a relação com a imagem e a função narrativa. Registre também o que perde destaque quando outro som assume o primeiro plano.
 6. Classifique os achados como **observado**, **inferido** ou **indeterminado**. Indique a evidência e o intervalo. Uma queda de volume da música durante a fala é observável. O uso de um compressor específico é uma hipótese. Em uma mixagem pronta, trate camadas isoladas, instrumentos e processos incertos como estimativas.
-7. Conclua com instruções de recriação. Para cada técnica relevante, explique o que fazer, quando, com que intensidade e como verificar o efeito. Se houver várias referências, identifique a origem de cada decisão.
+7. Antes de descrever, separe o áudio em faixas (voz, música e efeitos). Meça no eixo de frames o andamento, a escala e a grade de batidas da música, o nível relativo de cada faixa e uma lista de efeitos com frame de início e de fim (item 8 da ficha obrigatória do Estudo A).
+8. Conclua com instruções de recriação. Para cada técnica relevante, explique o que fazer, quando, com que intensidade e como verificar o efeito. Se houver várias referências, identifique a origem de cada decisão.
 
 ### Quando gerar um vídeo
 
@@ -1004,3 +1017,4 @@ Marque como verificado, a corrigir, não aplicável ou não verificável. Esta l
 |---|---|
 | 1.0 | Perfil da obra, Estudo A (direção visual) e Estudo B (direção de áudio). |
 | 2.0 | Mapa da Bíblia e resposta à pergunta “o que separa o amador do profissional”. Sete critérios permanentes novos na seção 1. Novos campos de perfil na seção 2. Ação e comédia na seção 3. Ordem de trabalho na seção 4. Estudo C completo: 40 invariantes, 15 controles variáveis, fichas por gênero, público, formato e meio, regra de prioridade, investimento com poucos recursos, ciclo de revisão, estudos de caso, pacote de produção e checklist integrado. |
+| 2.1 | Ficha obrigatória de medição frame a frame com 9 itens (esqueleto, rosto, modelo dos personagens, luz, lente e acabamento, câmera em 3D, cenário, áudio em faixas e tempo da animação) no Estudo A, seção 1, passo 5. Referência a ela na seção 4 e novo passo de separação de faixas no Estudo B. |

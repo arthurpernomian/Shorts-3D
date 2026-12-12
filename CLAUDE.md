@@ -9,6 +9,16 @@ Antes de qualquer trabalho, leia este arquivo e a `Biblia_de_Producao_Audiovisua
    - extraia **todos os frames**, na taxa nativa do vídeo (por exemplo, 30 fps = 30 frames por segundo), sem amostragem, sem pular frames e sem agrupar por plano ou por cena;
    - meça e registre cada frame: câmera (posição, escala, rotação, velocidade), personagens (posição, pose, expressão), luz e cor, cortes e transições, texto na tela;
    - desmonte o áudio no mesmo eixo de tempo (palavra a palavra e evento a evento), indicando em qual frame cada som começa e termina;
+   - a medição de cada frame inclui obrigatoriamente os 9 itens abaixo (sem eles a recriação não sai igual ao original):
+     1. **Esqueleto em cada frame:** posição de ombros, cotovelos, mãos, quadril, joelhos e pés, além da direção do corpo e da cabeça.
+     2. **Rosto em cada frame:** sobrancelhas, olhos (incluindo os frames de piscada) e formato da boca em cada sílaba.
+     3. **Modelo dos personagens em medidas:** proporção entre cabeça, corpo e membros, espessura do contorno, tipo de material (fosco ou brilhante) e paleta exata.
+     4. **Luz em cada plano:** direção e cor da luz principal, de preenchimento e de recorte (lidas nas sombras e nos brilhos), dureza da sombra, força do brilho e exposição.
+     5. **Lente e acabamento:** campo de visão real de cada plano, profundidade de campo, desfoque de movimento, vinheta, grão e curva de cor.
+     6. **Câmera em 3D, não só na imagem:** trajetória, altura e orientação reais da câmera no espaço, e não apenas o deslocamento medido na imagem.
+     7. **Cenário inventariado:** cada objeto com tamanho, posição, cor e textura, e um mapa de profundidade em cada frame.
+     8. **Áudio separado em faixas desde o início:** voz, música e efeitos isolados; andamento, escala e grade de batidas em frames; nível relativo de cada faixa; lista de efeitos com frame de início e de fim.
+     9. **Tempo da animação:** antecipação, pausas e curvas de aceleração de cada gesto, contadas em frames.
    - só depois desse levantamento completo, resuma em planos, cenas e padrões.
 3. **Referência do projeto: canal Rick Clips.** A recriação segue os vídeos do Rick Clips, com a Bíblia aplicada a eles. Personagens, marcas d'água e nome do canal de terceiros não são copiados; recria-se a linguagem (câmera, movimento, tempo, som, estrutura) com material próprio.
 4. **Referências complementares da Bíblia (S01 e S02, seção 5)** enriquecem a Bíblia, mas não são referência deste projeto.
