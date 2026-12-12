@@ -1,5 +1,21 @@
 # Decisões
 
+## 2026-12-12 — O que "recriar o vídeo de referência" quer dizer (correção do dono)
+- O dono corrigiu: eu tinha entendido errado. **Recriar = copiar do vídeo de referência a direção**: ângulo de câmera, movimento de câmera, movimento dos personagens, expressões faciais e o tempo de cada plano, de corte e de dissolve, frame a frame. **As imagens continuam as nossas** (padrão de imagem aprovado do ChatGPT, "o estilo de imagens é o mesmo"). Não é para trocar o estilo das imagens pelo do original.
+- Teste aprovado para avaliação: 15 s do Rick "The Spike Effect" (f0–449) recriados com as imagens do cachorro-quente, lado a lado (`ferramentas/rick15.py`, `entrega/cachorro_quente/videos/rick15_lado_a_lado.mp4`, fora do git). O dono ainda não deu o veredito.
+- Método (padrão a partir daqui):
+  1. Mapear os planos do original frame a frame: cortes e dissolves (`ferramentas/cortes.py` e as trocas por janela de histograma), conferidos em tiras de todos os frames em volta de cada troca.
+  2. Câmera: transformação do fundo medida por frame (`camadas_movimento.py`). Em movimento 3D grande, onde a medida falha (P1/P3 do spike), medir o zoom pelo tamanho de um objeto em cada frame (carro vermelho).
+  3. Personagem: a cabeça é rastreada (CSRT) a partir de uma caixa vista à mão; o movimento relativo ao fundo vai para o nosso boneco na escala da nossa cabeça.
+  4. Expressão: o rosto do original é recortado em todos os frames e cada troca é anotada no frame exato (ex.: chefe f223 falando, f229 gritando, f239 olhos apertados com dente trincado, f245 piscando com suor). No nosso boneco, o rosto original é apagado (LaMa) e redesenhado por código em cada frame com a mesma expressão (`rick15.py`, funções `rosto`/`EXP`/`LINHA`).
+  5. Corpo: recortado com SAM sobre o fundo limpo com LaMa (`ferramentas/rick15_prep.py`).
+- Limites atuais: braços e pernas não mudam de pose (só o corpo inteiro se mexe); o segundo personagem do quadro não troca expressão; em P1/P3 o movimento é aproximado (zoom medido, deslocamento visto).
+- Afeta: toda recriação de referência (Zack, Rick ou outra).
+
+## 2026-12-12 — Troca de sessão sem perder nada
+- Os dados de medição saíram do `_trab/` (que some) e foram para o git: `cerebro/desmontagens/dados/frame_a_frame/` (câmera, esqueleto, trocas, planos de 4 vídeos), `cerebro/desmontagens/dados/rick15/` e `entrega/cachorro_quente/narracao/` (voz Jarnathan + tempos por palavra).
+- O passo a passo para retomar está em `cerebro/PROXIMA_SESSAO.md`.
+
 ## 2026-12-12 — Identidades NOVAS no estilo do Rick Clips (cachorro-quente em diante)
 - Decisão: o dono rejeitou o teste de 5 s do cachorro-quente no visual do Zack e pediu para recriar a **identidade de conteúdo e a identidade visual do Rick Clips**, medidas frame a frame nos vídeos do Rick (`_videos/rick_*.mp4`). Os personagens são nossos, sem copiar os do Rick.
 - São **identidades novas**. "Choque e Porquê" e "Boneco no Mundo Real" continuam registradas e sem alteração; o dono proibiu sobrescrevê-las.
