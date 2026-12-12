@@ -12,6 +12,7 @@ IM = 'producoes/samurai15/imagens'; RC = '_trab/v3/recortes'
 W, H = 1080, 1920
 TINTA = (14, 18, 28)          # BGR, marrom quase preto do traço
 T = json.load(open('_trab/dados/samurai_trilhas.json'))
+ESQ = json.load(open('desmontagens/dados/samurai_esqueleto.json'))['atores']
 FONTE = ImageFont.truetype('assets/fontes/Nunito-Black.ttf', 76)
 LEG = [(0,4,'He'),(5,13,'rolled'),(14,16,'the'),(17,26,'bomb'),(27,31,'into'),(32,35,'the'),(36,44,'enemy'),(45,58,'camp'),
  (59,64,'but'),(65,71,'made'),(72,80,'sure'),(81,93,"it wouldn't"),(94,110,'go off.'),(111,116,'You'),(117,125,'see,'),
@@ -188,10 +189,23 @@ def piscando(f, fase=0):
     return ((f + fase) % 78) in (0, 1, 2)
 
 def personagem(fr, nome, cab, d, ang=0.0, maos=None, pes=None, expr=None, tinta=(1, 1, 1), bomba=None, f=0, sombra=None,
-               lados_braco=(1, -1), lados_perna=(1, 1), braco_atras=(False, False), alfa=1.0):
+               lados_braco=(1, -1), lados_perna=(1, 1), braco_atras=(False, False), alfa=1.0, medida=None):
     """Desenha um personagem. cab = centro da cabeça na tela; maos/pes em pixels de tela (absolutos)."""
     r = rigs()[nome]; k = d / r.hd
+    if medida is not None:   # pose medida no original: inclinação do corpo, mãos e pés
+        ator, fm = medida; q = esq(ator, 'q', fm)
+        if q is not None:
+            hm = ((r.quadris[0][0] + r.quadris[1][0]) / 2 - r.hc[0], (r.quadris[0][1] + r.quadris[1][1]) / 2 - r.hc[1])
+            a = math.degrees(math.atan2(q[1] - cab[1], q[0] - cab[0]) - math.atan2(hm[1], hm[0]))
+            ang = max(-55, min(55, a))
+        mm = [esq(ator, 'mE', fm), esq(ator, 'mD', fm)]
+        if maos is not None: maos = [tuple(mm[i]) if mm[i] is not None else maos[i] for i in range(2)]
     M = mat(k, ang, cab, r.hc)
+    if medida is not None and pes is not None:
+        q = esq(ator, 'q', fm); pp = [esq(ator, 'pE', fm), esq(ator, 'pD', fm)]
+        if q is not None:
+            qu0 = [ap(M, p) for p in r.quadris]
+            pes = [(qu0[i][0] + pp[i][0] - q[0] + (r.quadris[i][0] - (r.quadris[0][0] + r.quadris[1][0]) / 2) * k * 0, qu0[i][1] + pp[i][1] - q[1]) if pp[i] is not None else pes[i] for i in range(2)]
     om = [ap(M, p) for p in r.ombros]; qu = [ap(M, p) for p in r.quadris]
     larg_b = max(3, d * 0.05); larg_p = max(3, d * 0.058); mao = d * 0.068
     if sombra is not None:
@@ -296,6 +310,10 @@ def ponta(f, nome, ref):
     """Cabeça: posição medida no original (trilha) com diâmetro medido."""
     x, y, d = trilha(nome, f); return (x, y), d
 
+def esq(ator, pt, f):
+    """Ponto do esqueleto medido no original (pixels de tela) ou None."""
+    return ESQ.get(ator, {}).get(pt, {}).get(str(f))
+
 def rel(c, d, v): return (c[0] + v[0] * d, c[1] + v[1] * d)
 
 def plano1(f):
@@ -319,12 +337,12 @@ def plano1(f):
     if f <= 14: bomba = (maos[0][0], maos[0][1] + db * 0.25, 0, db)
     personagem(fr, 'heroi', cab, d, ang, maos, pes, expr, NOITE, f=f, sombra=((pes[0][0] + pes[1][0]) / 2, chao + 5, d * 0.9),
                lados_braco=(-1, 1), lados_perna=(1, 1), braco_atras=(False, True),
-               bomba=None)
-    if bomba is not None:
-        desenha_bomba(fr, (bomba[0], bomba[1]), bomba[3], 0, NOITE)
-    else:
-        bx, by = kf(f, [(14, (maos[0][0], maos[0][1] + db * 0.25)), (16, (420, 1435)), (17, (525, 1445)), (20, (800, 1455)), (24, (1180, 1465))], suave=False)
-        dist = (bx - 200); desenha_bomba(fr, (bx, by), db * 1.05, -dist / (db * 0.5) * 57.3, NOITE)
+               bomba=None, medida=('heroi_p1', f))
+    # bomba: posição medida no original (na mão até soltar no frame 14, depois rolando no chão)
+    b = esq('heroi_p1', 'b', f) if f <= 21 else (1028 + (f - 21) * 125, 1470)
+    db = d * (0.47 if f <= 14 else 0.5)
+    giro = 0 if f <= 14 else -(b[0] - 312) / (db * 0.5) * 57.3
+    desenha_bomba(fr, tuple(b), db, giro, NOITE)
     grade(fr, (1.0, 0.95, 0.92), 1.0, 0.4, 3, f)
     return fr
 
@@ -445,9 +463,10 @@ def plano4(f):
         maos = [rel(cab, d, (-0.55, 1.3)), mb]
         expr = {'olhos': 'semi', 'sob': 10, 'boca': 'linha', 'olhar': (0.6 if f < 236 else 0.9, -0.1 if f < 236 else -0.3)}
         personagem(fr, 'heroi', cab, d, ang, maos, pes, expr, NOITE, f=f, sombra=((pes[0][0] + pes[1][0]) / 2, pes[0][1] + 5, d * 0.8),
-                   lados_braco=(1, -1), braco_atras=(True, False))
+                   lados_braco=(1, -1), braco_atras=(True, False), medida=('heroi_muralha', f) if f >= 199 else None)
         db = d * 0.45
-        desenha_bomba(fr, (mb[0], mb[1] + db * 0.2 * (1 - eleva)), db, 0, NOITE)
+        b = esq('heroi_muralha', 'b', f) if f >= 199 else None
+        desenha_bomba(fr, tuple(b) if b else (mb[0], mb[1] + db * 0.2 * (1 - eleva)), db, 0, NOITE)
     return fr
 
 def tenda(f):
@@ -481,6 +500,14 @@ def tenda(f):
         a1 = ((mh[0][0] + mh[1][0]) / 2, (mh[0][1] + mh[1][1]) / 2 - bd * 0.15)
         bpos = (a0[0] + (a1[0] - a0[0]) * t, a0[1] + (a1[1] - a0[1]) * t - 4 * 160 * t * (1 - t))
     else: bpos = ((mh[0][0] + mh[1][0]) / 2, (mh[0][1] + mh[1][1]) / 2 - bd * 0.15)
+    # posição da bomba medida no original, onde existe
+    bh, bc = esq('heroi_tenda', 'b', f), esq('capitao_tenda', 'b', f)
+    if f < 310 and bh: bpos = tuple(bh)
+    elif 310 <= f <= 368 and bc: bpos = tuple(bc)
+    elif 368 < f < 372:
+        a0, a1 = esq('capitao_tenda', 'b', 368), esq('heroi_tenda', 'b', 372); t = (f - 368) / 4
+        bpos = (a0[0] + (a1[0] - a0[0]) * t, a0[1] + (a1[1] - a0[1]) * t)
+    elif f >= 372: bpos = tuple(esq('heroi_tenda', 'b', 372))
     # expressões
     eh = degrau(f, [(266, {'olhos': 'feliz', 'boca': 'sorriso'}), (304, {'olhos': 'normal', 'boca': 'linha', 'olhar': (0.8, -0.3), 'sob': -5}),
                     (348, {'olhos': 'normal', 'boca': 'linha', 'olhar': (0.8, -0.2), 'sob': -12}), (360, {'olhos': 'arregalado', 'boca': 'aberta', 'abre': 0.3, 'sob': -15, 'olhar': (0.5, -0.3)}),
@@ -495,9 +522,10 @@ def tenda(f):
     cena = []
     personagem(fr, 'heroi', (hx, hy), hd, hang, mh, hp, eh, TENDA, f=f, sombra=((hp[0][0] + hp[1][0]) / 2, hp[0][1] + 4, hd * 0.85),
                lados_braco=(1, -1), braco_atras=(False, False),
-               bomba=(bpos, bd, 0) if (f < 310 or f >= 371) else None)
+               bomba=(bpos, bd, 0) if (f < 310 or f >= 371) else None, medida=('heroi_tenda', f))
     personagem(fr, 'capitao', (cx, cy), cd, cang, mc, cp, ec, TENDA, f=f + 23, sombra=((cp[0][0] + cp[1][0]) / 2, cp[0][1] + 4, cd * 0.9),
-               lados_braco=(1, -1), bomba=(bpos, bd, (f - 357) * 25 if f >= 357 else 0) if 310 <= f < 371 else None)
+               lados_braco=(1, -1), bomba=(bpos, bd, (f - 357) * 25 if f >= 357 else 0) if 310 <= f < 371 else None,
+               medida=('capitao_tenda', f) if f >= 276 else None)
     return fr
 
 def final(f):
@@ -526,7 +554,7 @@ def final(f):
     mc = [rel((cx, cy), cd, cm0), rel((cx, cy), cd, cm1)]
     cp = [rel(quc[0], cd, (-0.18, 1.1)), rel(quc[1], cd, (0.16, 1.1))]
     personagem(fr, 'capitao', (cx, cy), cd, cang, mc, cp, ec, TENDA, f=f + 23, sombra=((cp[0][0] + cp[1][0]) / 2, cp[0][1] + 4, cd * 0.9),
-               lados_braco=(1, -1))
+               lados_braco=(1, -1), medida=('capitao_final', f))
     # herói: de costas (373–403 e 444–468), de frente com suor (404–443); sai andando no fim
     frente = 404 <= f <= 443
     nome = 'heroi' if frente else 'costas'
@@ -543,7 +571,9 @@ def final(f):
     bd = hd * 0.4
     personagem(fr, nome, (hx, hy), d, ang, mh, pes, eh, TENDA, f=f, sombra=((pes[0][0] + pes[1][0]) / 2, pes[0][1] + 4, hd * 0.85),
                lados_braco=(1, -1), braco_atras=(True, True) if not frente else (False, False),
-               bomba=(((mh[0][0] + mh[1][0]) / 2, (mh[0][1] + mh[1][1]) / 2 - bd * 0.2), bd, 0) if frente else None)
+               bomba=None, medida=('heroi_final', f))
+    b = esq('heroi_final', 'b', f)
+    if b and (frente or f >= 444): desenha_bomba(fr, tuple(b), bd, 0, TENDA)
     if not frente:   # de costas a bomba fica escondida na frente do corpo
         pass
     return fr

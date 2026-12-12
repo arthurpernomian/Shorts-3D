@@ -23,3 +23,12 @@
 - **Posição dos elementos:** pedir lua, horizonte e fogueira em porcentagem funciona só de forma aproximada. Conte com reposicionar por código.
 - **Movimento contínuo de câmera:** quando a câmera atravessa vários lugares (grua da fogueira até o alto, depois voo sobre a vila), uma imagem por lugar não basta. Peça também a vista intermediária, ou a mesma cena em duas distâncias.
 - **Personagens separados no fundo verde:** sem braços e com o rosto em branco, como foram pedidos, eles funcionaram bem. Braços e expressões saem iguais ao original porque são desenhados por código com as medidas.
+
+## v3.1: esqueleto medido frame a frame
+- `ferramentas/v3/esqueleto.py` mede mãos, pés, quadril e bomba de cada personagem. Usa sementes marcadas à mão e fluxo óptico (LK) para frente e para trás entre elas, com recurso linear se o rastreio fugir mais de 90 px. O resultado vai para `desmontagens/dados/samurai_esqueleto.json`.
+- O compositor (`compor.py`) lê esse arquivo: a inclinação do corpo, as mãos, os pés e a bomba seguem a medição, e não mais poses estimadas.
+- Proporção medida no original, em diâmetros de cabeça:
+  - herói: do centro da cabeça ao quadril, 1,3; do quadril ao pé, 1,4;
+  - capitão: do centro da cabeça ao quadril, 1,45.
+  - O ChatGPT tende a fazer o corpo com 2+ cabeças. **Sempre anexe um guia desenhado com as medidas** (`anexos/G1`, `G2`) e dê os números no prompt.
+- Câmera contínua (grua e voo): com uma imagem só em cada ponta, a fusão denuncia o corte. **Peça vistas intermediárias**, uma a cada ~15 frames de movimento grande, com a lua na mesma posição medida.
