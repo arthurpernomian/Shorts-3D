@@ -33,7 +33,8 @@ def calcula_ganhos(rdir, f0, f1):
 FONTE = ImageFont.truetype(f'{RAIZ}/assets/fontes/Nunito-Black.ttf', 76)
 LEG = [(0, 4, 'He'), (5, 13, 'rolled'), (14, 16, 'the'), (17, 26, 'bomb'), (27, 31, 'into'), (32, 35, 'the'), (36, 44, 'enemy'), (45, 58, 'camp'),
        (59, 64, 'but'), (65, 71, 'made'), (72, 80, 'sure'), (81, 93, "it wouldn't"), (94, 110, 'go off.'), (111, 116, 'You'), (117, 125, 'see,'),
-       (126, 153, '10,000')]
+       (126, 153, '10,000'), (154, 173, 'Samurai'), (174, 178, 'are'), (179, 187, 'camped'),
+       (188, 197, 'outside'), (198, 212, 'his city')]
 
 # ------------------------------------------------------------------ câmera
 def cam(f):

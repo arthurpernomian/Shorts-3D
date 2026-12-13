@@ -17,12 +17,27 @@ AZ_LUA, EL_LUA = math.radians(-1.0), math.radians(9.5)
 random.seed(11); np.random.seed(11)
 
 # ------------------------------------------------------------------ câmera
-# zonas (m, ao longo de +y), medidas no original: acampamento/exército -40..120, morro grande y 135 (câmera passa
-# por cima no 148), campos 160–330, vila 330–380 (168–172), flores 385–475, muralha 478 (196); luzes distantes além
-CHAVES = [(127, (0.10, -7.6, 0.72)), (132, (0.3, -9.0, 4.0)), (136, (0.5, -6.0, 10.0)), (140, (1.0, 10.0, 22.0)),
-          (144, (2.0, 50.0, 35.0)), (148, (3.0, 105.0, 42.0)), (152, (3.0, 158.0, 40.0)), (156, (3.0, 203.0, 33.0)),
-          (160, (3.0, 245.0, 26.0)), (164, (3.0, 285.0, 20.0)), (168, (2.0, 322.0, 14.0)), (172, (2.0, 356.0, 9.0)),
-          (176, (1.5, 388.0, 5.0)), (182, (1.0, 425.0, 3.8)), (188, (0.7, 450.0, 3.5)), (194, (0.4, 467.0, 3.4)), (198, (0.3, 472.0, 3.4))]
+# zonas (m, ao longo de +y): acampamento/exército -40..60, morro y 75 (sob a câmera no 148), campos 90–290,
+# vila A 280–330 (sob a câmera no 168), flores 362–402, muralha 360.5, vila B 402–428; luzes distantes além de 560.
+# 128–140 medidos pela cabeça do soldado vermelho (posição na tela + tamanho, orientação pela lua): a câmera RECUA e sobe.
+CHAVES = [(127, (0.10, -7.6, 0.72)), (128, (0.10, -7.87, 1.18)), (130, (0.13, -8.38, 1.53)), (132, (0.17, -9.29, 2.12)),
+          (134, (0.23, -10.8, 3.2)), (136, (0.5, -15.2, 5.9)), (140, (0.15, -21.9, 12.3)), (144, (0.5, 0.0, 22.0)),
+          (148, (1.5, 45.0, 28.0)), (152, (2.0, 100.0, 30.0)), (156, (2.5, 150.0, 28.0)), (160, (3.0, 198.0, 25.0)),
+          (164, (3.0, 243.0, 20.0)), (168, (2.0, 285.0, 14.0)), (172, (2.0, 322.0, 8.0)), (176, (1.5, 359.5, 5.2)),
+          (182, (1.2, 360.4, 4.2)), (188, (1.0, 360.6, 3.4)), (192, (0.8, 358.5, 3.0)), (196, (0.5, 357.0, 2.75)), (198, (0.4, 356.6, 2.7))]
+# fim do voo (176–198): a câmera quase para em cima da muralha (y 360.5), desce e recua um pouco para o adarve;
+# a muralha só entra por baixo no 192 e as flores (fora, y 361–430) e a vila B (402–428) ficam do outro lado
+
+# plano 4 (199–265): a lua fica parada na tela, então a câmera não gira; a posição sai da cabeça do herói
+# (trilha heroi_muralha, cabeça 0.5 m, fixa em (-0.09, 358.55, 2.58)): recua um pouco e desce até ~0.8 m acima do adarve
+CHAVES4 = [(198, (0.4, 356.6, 2.7)), (205, (0.36, 356.3, 2.31)), (211, (0.34, 356.19, 2.13)), (217, (0.34, 356.15, 2.08)),
+           (241, (0.38, 356.09, 2.06)), (253, (0.48, 355.94, 2.02)), (265, (0.47, 355.96, 2.03))]
+
+def pos4(f):
+    ks = [k for k, _ in CHAVES4]; f = min(max(f, ks[0]), ks[-1]); i = max(j for j in range(len(ks)) if ks[j] <= f)
+    if i == len(ks) - 1: return np.array(CHAVES4[i][1])
+    t = (f - ks[i]) / (ks[i + 1] - ks[i]); t = t * t * (3 - 2 * t)
+    return np.array(CHAVES4[i][1]) * (1 - t) + np.array(CHAVES4[i + 1][1]) * t
 
 def catmull(f):
     ks = [k for k, _ in CHAVES]; ps = [np.array(p) for _, p in CHAVES]
@@ -47,7 +62,9 @@ def orientacao(f):
 
 def camera_json():
     fr = {}
-    for f in range(120, 199):
+    for f in range(120, 266):
+        if f >= 199:
+            yaw, pit = orientacao(198); fr[str(f)] = dict(pos=pos4(f).tolist(), yaw=yaw, pitch=pit); continue
         if f <= 127:
             d = CAM2['frames'][str(f)]; fr[str(f)] = dict(pos=d['pos'], yaw=d['yaw'], pitch=d['pitch']); continue
         yaw, pit = orientacao(f); fr[str(f)] = dict(pos=catmull(f).tolist(), yaw=yaw, pitch=pit)
@@ -83,7 +100,7 @@ def luz_obj(mat):
 def flor_obj(mat):
     bm = bmesh.new()
     for k in range(5):
-        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.045, matrix=Matrix.Translation((random.uniform(-0.12, 0.12), random.uniform(-0.12, 0.12), random.uniform(0.7, 1.15))))
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.035, matrix=Matrix.Translation((random.uniform(-0.12, 0.12), random.uniform(-0.12, 0.12), random.uniform(0.7, 1.15))))
     me = bpy.data.meshes.new('flor_i'); bm.to_mesh(me); o = bpy.data.objects.new('flor_i', me); o.data.materials.append(mat); return o
 
 def talos_obj(mat):
@@ -106,14 +123,14 @@ def espalha(nome, objs, pontos, esc=(0.8, 1.2)):
 # ------------------------------------------------------------------ terreno
 def altura(x, y):
     """Relevo suave fora do acampamento (o acampamento e a estrada ficam planos)."""
-    plano = np.clip((np.abs(y - 0) - 40) / 60, 0, 1) * np.clip(1 - (y - 300) / 20, 0, 1) + np.clip((y - 520) / 80, 0, 1)
-    return plano * (3.0 * np.sin(x / 47) * np.sin(y / 61) + 1.5 * np.sin(x / 19 + y / 23))
+    plano = np.clip((np.abs(y - 0) - 40) / 60, 0, 1) * np.clip(1 - (y - 260) / 20, 0, 1) + np.clip((y - 520) / 80, 0, 1)
+    return np.clip((y - 560) * 0.07, 0, None) + plano * (3.0 * np.sin(x / 47) * np.sin(y / 61) + 1.5 * np.sin(x / 19 + y / 23))
 
 def terreno():
     m = bpy.data.materials.new('campos'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
     tc = nt.nodes.new('ShaderNodeTexCoord'); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 0.025
     cr = nt.nodes.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements
-    e[0].color = (0.10, 0.12, 0.09, 1); e[1].color = (0.18, 0.19, 0.15, 1); e.new(0.5).color = (0.13, 0.16, 0.10, 1)
+    e[0].color = (0.07, 0.10, 0.06, 1); e[1].color = (0.15, 0.17, 0.12, 1); e.new(0.5).color = (0.10, 0.14, 0.08, 1)
     nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.3
     nt.links.new(tc.outputs['Object'], vo.inputs['Vector']); nt.links.new(vo.outputs['Color'], cr.inputs['Fac'])
     nt.links.new(cr.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.95
@@ -126,7 +143,7 @@ def terreno():
     for p in me.polygons: p.use_smooth = True
     # estradas: faixas de malha que seguem o relevo
     estr = C2.mat_simples('estrada', (0.09, 0.075, 0.065), 0.95)
-    for (x0, y0, x1, y1) in ((0, 140, 0, 385), (-300, 200, 300, 215), (-300, 265, 300, 280), (-30, 150, -120, 380), (40, 150, 140, 380), (-300, 330, 300, 340)):
+    for (x0, y0, x1, y1) in ((0, 60, 0, 340), (-300, 140, 300, 155), (-300, 215, 300, 230), (-30, 90, -120, 330), (40, 90, 140, 330), (-300, 290, 300, 298)):
         L = math.hypot(x1 - x0, y1 - y0); nn = int(L / 4); t = np.linspace(0, 1, nn)
         cx = x0 + (x1 - x0) * t; cy = y0 + (y1 - y0) * t; nx, ny = -(y1 - y0) / L, (x1 - x0) / L
         vs = []
@@ -139,20 +156,20 @@ def terreno():
 
 def morros():
     mm = C2.mat_simples('morro3', (0.10, 0.14, 0.10), 0.9)
-    for (x, y, r, h) in ((-10, 135, 30, 22), (-48, 108, 22, 14), (45, 255, 28, 14), (-40, 300, 26, 13), (90, 330, 38, 18), (-110, 240, 40, 20), (20, 560, 45, 20), (-150, 620, 60, 28), (200, 700, 70, 30), (-60, 900, 80, 35)):
+    for (x, y, r, h) in ((-10, 95, 16, 8), (-50, 80, 12, 6), (40, 200, 22, 12), (-40, 240, 20, 11), (90, 280, 30, 15), (-110, 190, 35, 18), (-250, 700, 60, 28), (260, 800, 70, 30), (-60, 1100, 80, 35)):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=40, ring_count=20, location=(x, y, 0)); o = bpy.context.object
         o.scale = (r, r, h); o.data.materials.append(mm); bpy.ops.object.shade_smooth()
 
 def exercito():
-    lona = C2.mat_simples('lona3', (0.55, 0.55, 0.52), 0.9); lona2 = C2.mat_simples('lona3b', (0.3, 0.32, 0.36), 0.9)
+    lona = C2.mat_simples('lona3', (0.22, 0.21, 0.19), 0.9); lona2 = C2.mat_simples('lona3b', (0.12, 0.13, 0.15), 0.9)
     fogo = C2.mat_simples('fogo3', (1, 0.6, 0.2), emis=(1.0, 0.45, 0.12), forca=6)
     pts = []
     while len(pts) < 700:
-        x, y = random.uniform(-90, 90), random.uniform(-40, 120)
+        x, y = random.uniform(-90, 90), random.uniform(-40, 62)
         if abs(x) < 10 and -15 < y < 14: continue              # o acampamento principal
-        if math.hypot(x + 10, (y - 135) * 0.75) < 30: continue  # o morro
+        if math.hypot(x + 10, y - 95) < 17: continue  # o morro
         pts.append((x, y, float(altura(np.array(x), np.array(y)))))
-    espalha('tenda', [tenda_obj(lona)], pts[:450], (0.8, 1.3)); espalha('tenda_b', [tenda_obj(lona2)], pts[450:], (0.8, 1.3))
+    espalha('tenda', [tenda_obj(lona)], pts[:450], (0.5, 0.6)); espalha('tenda_b', [tenda_obj(lona2)], pts[450:], (0.5, 0.6))
     perto = [(x + random.uniform(-3, 3), y + random.uniform(-3, 3), z + 0.3) for x, y, z in random.sample(pts, 260)]
     espalha('luz', [luz_obj(fogo)], perto, (0.7, 1.4))
     bandeira = C2.mat_simples('bandeira3', (0.8, 0.8, 0.76), 0.8); haste = C2.mat_simples('haste3', (0.05, 0.04, 0.03), 0.9)
@@ -163,12 +180,13 @@ def exercito():
     espalha('bandeira', [h, pn], [p for p in random.sample(pts, 90)], (1, 1))
     for k in range(30):
         x, y, z = perto[k]; bpy.ops.object.light_add(type='POINT', location=(x, y, z + 1.5))
-        L = bpy.context.object; L.data.energy = 1500; L.data.color = (1, 0.5, 0.15); L.data.shadow_soft_size = 1
+        L = bpy.context.object; L.data.energy = 300; L.data.color = (1, 0.5, 0.15); L.data.shadow_soft_size = 1
     # o "vale cheio de luzes" ao fundo, até as montanhas
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.6)
-    me = bpy.data.meshes.new('luz_longe'); bm.to_mesh(me); ll = bpy.data.objects.new('luz_longe', me); ll.data.materials.append(fogo)
+    me = bpy.data.meshes.new('luz_longe'); bm.to_mesh(me); ll = bpy.data.objects.new('luz_longe', me)
+    ll.data.materials.append(C2.mat_simples('fogo_longe', (1, 0.6, 0.3), emis=(1.0, 0.55, 0.25), forca=1.2))
     longe = []
-    while len(longe) < 6000:
+    while len(longe) < 2200:
         x, y = random.uniform(-1400, 1400), random.uniform(560, 2500)
         if abs(x) > 300 + (y - 560) * 0.6: continue
         longe.append((x, y, float(altura(np.array(x), np.array(y))) + 1))
@@ -178,18 +196,22 @@ def campos_e_vila():
     tr = C2.mat_simples('tronco3', (0.08, 0.06, 0.04), 0.9); cp = C2.mat_simples('copa3', (0.06, 0.1, 0.06), 0.9)
     arv = []
     for k in range(500):
-        x, y = random.uniform(-250, 250), random.uniform(160, 385)
-        if math.hypot(x + 10, (y - 135) * 0.75) < 32: continue
+        x, y = random.uniform(-250, 250), random.uniform(90, 340)
+        if math.hypot(x + 10, y - 95) < 18: continue
         arv.append((x, y, float(altura(np.array(x), np.array(y)))))
-    for k in range(120):   # fileiras ao longo da estrada central
-        y = 160 + k * 1.9; x = random.choice((-7, 7)) + random.uniform(-1, 1)
+    for k in range(45):   # fileiras ao longo da estrada central
+        y = 90 + k * 5.5; x = random.choice((-7, 7)) + random.uniform(-1, 1)
         arv.append((x, y, float(altura(np.array(x), np.array(y)))))
+    for k in range(140):   # árvores em volta da vila B, atrás das flores
+        x, y = random.uniform(-130, 130), random.uniform(398, 500); arv.append((x, y, float(altura(np.array(x), np.array(y)))))
     espalha('arvore', arv_objs := arvore_obj(tr, cp), arv, (0.7, 1.3))
     # vila: casas com telhado e janelas acesas
     parede = C2.mat_simples('parede', (0.45, 0.38, 0.28), 0.9); telha = C2.mat_simples('telha', (0.12, 0.13, 0.17), 0.7)
     jan = C2.mat_simples('janela', (1, 0.7, 0.3), emis=(1.0, 0.62, 0.2), forca=8)
-    for k in range(16):
-        x = random.uniform(-45, 45); y = random.uniform(330, 382); z = float(altura(np.array(x), np.array(y)))
+    casas = [(random.uniform(-45, 45), random.uniform(280, 330)) for _ in range(14)] + \
+            [(random.uniform(-40, 40), random.uniform(402, 428)) for _ in range(9)]
+    for x, y in casas:
+        z = float(altura(np.array(x), np.array(y)))
         if abs(x) < 6: x += 14
         w, p, h = random.uniform(6, 10), random.uniform(5, 7), random.uniform(3, 4)
         bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, z + h / 2)); c = bpy.context.object; c.scale = (w, p, h); c.data.materials.append(parede)
@@ -202,15 +224,32 @@ def campos_e_vila():
             q = bpy.context.object; q.scale = (0.9, 0.9, 1); q.data.materials.append(jan)
     # campo de flores brancas até a muralha
     branco = C2.mat_simples('flor', (0.85, 0.86, 0.8), 0.7)
-    fl = [(random.uniform(-45, 45), random.uniform(385, 476), 0.0) for _ in range(34000)]
+    fl = [(random.uniform(-60, 60), random.uniform(362.5, 402), 0.0) for _ in range(26000)]
     fl = [(x, y, float(altura(np.array(x), np.array(y)))) for x, y, _ in fl]
     espalha('flor', [flor_obj(branco), talos_obj(C2.mat_simples('talo', (0.08, 0.12, 0.07), 0.9))], fl, (0.8, 1.4))
 
 def muralha():
-    pedra = C2.mat_simples('pedra', (0.35, 0.33, 0.3), 0.85)
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 478, 1.4)); w = bpy.context.object; w.scale = (200, 3.0, 2.8); w.data.materials.append(pedra)
-    for k in range(-40, 41):
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(k * 2.5, 477.2, 3.1)); m = bpy.context.object; m.scale = (1.2, 1.2, 0.6); m.data.materials.append(pedra)
+    """Muralha medida no plano 4: adarve (piso de lajes) em z 1.2, parapeito do lado de fora até 2.0 e ameias até 2.6."""
+    def pedra_mat(nome, c1, c2, esc):
+        m = bpy.data.materials.new(nome); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+        br = nt.nodes.new('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = esc; br.inputs['Mortar Size'].default_value = 0.012
+        br.inputs['Color1'].default_value = (*c1, 1); br.inputs['Color2'].default_value = (*c2, 1); br.inputs['Mortar'].default_value = (0.12, 0.11, 0.1, 1)
+        tc = nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'], br.inputs['Vector'])
+        nt.links.new(br.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.85; return m
+    piso = pedra_mat('lajes', (0.42, 0.38, 0.33), (0.36, 0.32, 0.28), 0.9)
+    pedra = pedra_mat('pedra', (0.40, 0.36, 0.31), (0.33, 0.30, 0.26), 2.2)
+    def caixa(loc, esc, m):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=loc); o = bpy.context.object; o.scale = esc; o.data.materials.append(m)
+        bpy.ops.object.transform_apply(scale=True); return o
+    caixa((0, 355.5, 0.6), (200, 11.0, 1.2), piso)            # adarve, de y 350 a 361
+    caixa((0, 361.1, 1.6), (200, 1.0, 0.8), pedra)            # parapeito de fora (topo 2.0)
+    caixa((0, 361.1, 2.04), (200, 1.12, 0.08), piso)          # capa do parapeito
+    for k in range(-40, 41):                                   # ameias
+        caixa((k * 2.6 + 1.3, 361.1, 2.38), (1.4, 1.05, 0.6), pedra)
+        caixa((k * 2.6 + 1.3, 361.1, 2.71), (1.5, 1.15, 0.07), piso)
+    # lanterna na muralha à esquerda: luz quente que lava as pedras (lida nas ameias do original)
+    bpy.ops.object.light_add(type='POINT', location=(-3.2, 359.8, 2.9)); L = bpy.context.object
+    L.data.energy = 120; L.data.color = (1.0, 0.55, 0.2); L.data.shadow_soft_size = 0.3
 
 def mundo():
     w = bpy.data.worlds.new('noite3'); bpy.context.scene.world = w; w.use_nodes = True
@@ -227,6 +266,8 @@ def main():
     os.makedirs(saida, exist_ok=True)
     CJ = camera_json()
     C2.limpa(); C2.render_cfg(res, am)
+    # o capim também fica longe do caminho da grua (128–140), senão um tufo gigante entra na frente da câmera
+    C2.CAMS_XY = np.vstack([C2.CAMS_XY, np.array([catmull(f)[:2] for f in range(128, 141)])])
     corr, base, u, v, _ = C2.chao(); b = C2.bomba(); C2.acampamento(); C2.capim()
     C2.sulco(corr, base, u, v, C2.S_F[104]); C2.poe_bomba(b, 104)
     terreno(); morros(); exercito(); campos_e_vila(); muralha(); mundo()

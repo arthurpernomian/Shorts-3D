@@ -38,7 +38,7 @@ def heroi(fr, f, gb):
     Boneco('heroi').desenha(c, cab, d, ang, maos, pes, 'frente', 0.3, dict(olhos='tedio', boca='linha'), f,
                             braco_atras=(False, True), lados_braco=(1, -1), lados_perna=(1, -1), bomba=bomba)
     if b and f > 13: desenha_bomba(c, b, d * 0.42, giro=(f - 13) * 30)
-    compor(fr, cm, tom=tuple(np.array((0.9, 0.92, 1.0)) * gb))
+    compor(fr, cm, tom=(0.97, 0.96, 1.0))   # rosto branco como no original
 
 LANTERNA = (-0.69 + 0.24, 2.22, 1.6)     # mesma posição da luz em cena1.py
 
