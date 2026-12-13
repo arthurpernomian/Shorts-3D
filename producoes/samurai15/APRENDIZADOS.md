@@ -32,3 +32,17 @@
   - capitão: do centro da cabeça ao quadril, 1,45.
   - O ChatGPT tende a fazer o corpo com 2+ cabeças. **Sempre anexe um guia desenhado com as medidas** (`anexos/G1`, `G2`) e dê os números no prompt.
 - Câmera contínua (grua e voo): com uma imagem só em cada ponta, a fusão denuncia o corte. **Peça vistas intermediárias**, uma a cada ~15 frames de movimento grande, com a lua na mesma posição medida.
+
+## v3.2: imagens v2 integradas
+- **Proporção.** Mesmo com o guia desenhado e os números no prompt, o ChatGPT fez o corpo maior que o pedido: o herói ficou com 1,83 cabeça do centro ao quadril, contra 1,32 no original. A solução é a `RigV2` (`compor.py`):
+  - corta a imagem no pescoço;
+  - reescala só o corpo até a medida do original (centro→quadril e largura, em cabeças);
+  - recalcula ombros e quadris pelo contorno.
+  - **Corrigir no código vale mais que pedir outra rodada.**
+- **Distância de cenário.** O ChatGPT não respeita "a meia distância" (a F2m saiu mais perto que a F2b). Peça posições em % da largura e da altura e a distância entre dois objetos em % da largura (ver PROMPTS v3).
+- **Placas presas ao chão medido.** Marque à mão dois pontos do cenário em alguns frames do original (banco e fogueira, `MARCAS_ACAMP`). Cada placa é posicionada para esses pontos caírem no mesmo lugar (`ancorada()`). O rastreio automático por cor pega luzes erradas: marcar à mão é mais confiável.
+- **Lua única.** A lua do original foi medida em todos os frames (`desmontagens/dados/samurai_lua.json`, com filtro de saltos). A lua é apagada de cada placa (inpaint) e desenhada uma vez só, no ponto e no tamanho medidos. Assim não há lua dupla nas fusões, e a lua fica igual à do original.
+- **Margem desfocada.** Para reduzir uma placa até a escala medida sem borda vazia, use `placa_ext()`: espelho com desfoque forte. Espelho nítido mostra nuvens em "borboleta".
+- **Elenco.** O original tem 3 soldados: o vermelho em pé e dois sentados. A posição e o tamanho de cada um vieram da medição do frame 95.
+- **Rosto e costas no final.** Conferido frame a frame: costas em 373–404 e 441–457, rosto virado em 405–440, de frente a partir do 458.
+- **Ferramenta de checagem:** `python3 ferramentas/v3/comparar.py SAIDA.jpg f1 f2 ...` monta original | recriação lado a lado.

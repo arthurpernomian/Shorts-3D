@@ -81,16 +81,44 @@ class Rig:
         s.img = achatar(r, pesc, fator); s.hc = hc; s.hd = hd
         s.ombros = [f(p) for p in ombros]; s.quadris = [f(p) for p in quadris]; s.yaw = yaw; s.face = face
 
+class RigV2:
+    """Personagem das imagens v2 (cabeça e corpo separados). O corpo é reescalado em torno do pescoço até a
+    proporção medida no original: alvo = distância centro da cabeça → quadril e larg = largura do corpo, em cabeças."""
+    def __init__(s, img, hc, hd, pesc, alvo, larg, yaw=0.0, face=True, uniforme=False, esc=None):
+        r = carregar(f'{RC}/{img}.png', True).astype(np.float32)
+        h, w = r.shape[:2]; hc = np.array(hc, float); pesc = np.array(pesc, float)
+        u = pesc - hc; u /= np.linalg.norm(u); v = np.array([u[1], -u[0]])
+        yy, xx = np.mgrid[0:h, 0:w]; P = np.dstack([xx - pesc[0], yy - pesc[1]])
+        al = P @ u; pe = P @ v
+        verm = (r[..., 2] > 150) & (r[..., 1] < 0.3 * r[..., 2]) & (r[..., 0] < 0.3 * r[..., 2])   # faixa vermelha fica na cabeça
+        al = np.where(verm & (al < 0.15 * hd), -1, al); corpo = (al > 0) & (r[..., 3] > 0)
+        cm = corpo & (r[..., 3] > 128); L = al[cm].max(); Wc = np.ptp(pe[cm]); c_pe = (pe[cm].min() + pe[cm].max()) / 2
+        sy = (alvo * hd - np.linalg.norm(pesc - hc)) / L; sx = sy if uniforme else larg * hd / Wc
+        if esc: sx = sy = esc
+        R = np.stack([v, u], 1); A = R @ np.diag([sx, sy]) @ R.T
+        M = np.eye(3); M[:2, :2] = A; M[:2, 2] = pesc - A @ pesc
+        cab = r.copy(); cab[al > 0] = 0; bod = r.copy(); bod[al <= 0] = 0; bod[verm] = 0
+        bod = cv2.warpAffine(bod, M[:2], (w, h), flags=cv2.INTER_AREA, borderValue=(0, 0, 0, 0))
+        a = cab[..., 3:] / 255; o = bod.copy(); o[..., :3] = cab[..., :3] * a + bod[..., :3] * (1 - a)
+        o[..., 3:] = 255 * (a + bod[..., 3:] / 255 * (1 - a))
+        s.img = o.clip(0, 255).astype(np.uint8); s.hc = tuple(hc); s.hd = hd; s.yaw = yaw; s.face = face
+        base = pesc + v * c_pe * sx + u * (sy * L - 0.05 * hd); s.quadris = [tuple(base - v * 0.14 * hd), tuple(base + v * 0.14 * hd)]
+        om = pesc + v * c_pe * sx + u * (0.2 * sy * L); meia = sx * Wc / 2 - 0.05 * hd
+        s.ombros = [tuple(om - v * meia), tuple(om + v * meia)]; s.escala = (sx, sy)
+
 RIGS = {}
 def rigs():
-    if RIGS: return RIGS
-    RIGS['heroi'] = Rig('B1_heroi_frente', (576, 518), 344, [(392, 790), (668, 790)], [(478, 1395), (578, 1395)], 700, 0.58, yaw=0.10)
-    RIGS['costas'] = Rig('B2_heroi_costas', (508, 486), 400, [(372, 800), (648, 800)], [(470, 1400), (556, 1400)], 712, 0.58, face=False)
-    RIGS['capitao'] = Rig('B3_capitao', (481, 505), 276, [(362, 748), (632, 748)], [(445, 1165), (552, 1165)], 655, 0.85, yaw=-0.08, corta_pernas=1185)
-    RIGS['s_vermelho'] = Rig('sold0', (204, 205), 200, [(108, 372), (288, 372)], [(170, 680), (232, 680)], 10000, 1)
-    RIGS['s_verde'] = Rig('sold1', (163, 250), 205, [(62, 420), (240, 420)], [(150, 660), (200, 660)], 10000, 1)
-    RIGS['s_creme'] = Rig('sold2', (157, 240), 200, [(60, 385), (245, 385)], [(150, 630), (200, 630)], 10000, 1)
-    RIGS['s_roxo'] = Rig('sold3', (168, 245), 200, [(62, 395), (252, 395)], [(150, 630), (200, 630)], 10000, 1)
+    if 'heroi' in RIGS: return RIGS
+    # proporção medida no original (desmontagens/dados/samurai_esqueleto.json): herói 1,32 cabeça do centro ao quadril, capitão 1,45
+    RIGS['heroi'] = RigV2('B1n', (577, 624), 348, (577, 826), 1.32, 0.78, yaw=0.10)
+    RIGS['perfil'] = RigV2('B6n', (741, 745), 287, (630, 857), 0, 0, yaw=0.32, esc=0.62)
+    RIGS['costas'] = RigV2('B2n', (512, 590), 520, (512, 840), 1.18, 0.70, face=False)
+    RIGS['capitao'] = RigV2('B3n', (484, 682), 262, (484, 828), 1.45, 0.85, yaw=-0.08)
+    RIGS['s_vermelho'] = Rig('soldn0', (219, 223), 232, [(100, 390), (335, 390)], [(170, 600), (265, 600)], 10000, 1)
+    RIGS['s_verde'] = Rig('soldn1', (176, 258), 233, [(60, 430), (290, 430)], [(150, 585), (200, 585)], 10000, 1)
+    RIGS['s_creme'] = Rig('soldn2', (167, 214), 231, [(50, 400), (285, 400)], [(150, 525), (200, 525)], 10000, 1)
+    RIGS['s_roxo'] = Rig('soldn3', (178, 217), 234, [(55, 405), (300, 405)], [(165, 540), (215, 540)], 10000, 1)
+    for n, j in [('s_verde', (184, 590)), ('s_creme', (180, 530)), ('s_roxo', (200, 545)), ('s_vermelho', (219, 690))]: RIGS[n].joelho = j
     return RIGS
 
 def bomba_img():
@@ -236,9 +264,56 @@ def personagem(fr, nome, cab, d, ang=0.0, maos=None, pes=None, expr=None, tinta=
 
 # ---------------------------------------------------------------- cenários
 _cache = {}
+# lua de cada placa (x, y, diâmetro): é apagada da placa e redesenhada uma só vez, no ponto e no tamanho medidos no original
+LUA_PD = {'F2a_estrada': (789, 371, 114), 'F2m': (580, 597, 81), 'F2b_fogueira': (730, 516, 65), 'F2c': (476, 457, 57),
+          'F3a_exercito': (646, 452, 60), 'F3m': (692, 393, 61), 'F3n': (665, 479, 157), 'F3b_vila': (760, 392, 76)}
 def placa(nome):
-    if nome not in _cache: _cache[nome] = carregar(f'{IM}/{nome}.png').astype(np.float32)
+    if nome not in _cache:
+        im = carregar(f'{IM}/{nome}.png')
+        if nome in LUA_PD:
+            x, y, d = LUA_PD[nome]; m = np.zeros(im.shape[:2], np.uint8)
+            cv2.circle(m, (x, y), int(d * 0.85), 255, -1)
+            im = cv2.inpaint(im, m, 25, cv2.INPAINT_TELEA)
+            # brilho em volta da lua antiga: puxa para o céu do entorno
+            mm = np.zeros(im.shape[:2], np.float32); cv2.circle(mm, (x, y), int(d * 1.6), 1.0, -1)
+            mm = cv2.GaussianBlur(mm, (0, 0), d * 0.35)[..., None]
+            im = (im * (1 - mm) + cv2.GaussianBlur(im, (0, 0), d * 0.6) * mm * 0.9 + im * mm * 0.1)
+        _cache[nome] = im.astype(np.float32)
     return _cache[nome]
+
+PAD = (600, 400, 260)   # cima, baixo, lados
+def placa_ext(nome):
+    """Placa com margem (céu em cima, chão embaixo, laterais): espelho desfocado, para a placa poder ser reduzida
+    até a medida do original sem mostrar borda nem nuvem espelhada nítida."""
+    k = 'ext_' + nome
+    if k not in _cache:
+        im = placa(nome); t, b_, l = PAD
+        e = cv2.copyMakeBorder(im, t, b_, l, l, cv2.BORDER_REFLECT_101)
+        bl = cv2.GaussianBlur(e, (0, 0), 45)
+        h, w = im.shape[:2]; m = np.zeros(e.shape[:2], np.float32); m[t:t + h, l:l + w] = 1
+        m = cv2.GaussianBlur(cv2.erode(m, np.ones((61, 61), np.uint8)), (0, 0), 25)[..., None]
+        _cache[k] = e * m + bl * (1 - m)
+    return _cache[k]
+
+def lua_img():
+    if 'lua' not in _cache:
+        im = carregar(f'{IM}/F3n.png'); x, y, r = 665, 479, 78
+        c = im[y - r - 4:y + r + 5, x - r - 4:x + r + 5].astype(np.float32)
+        yy, xx = np.mgrid[0:c.shape[0], 0:c.shape[1]]; dist = np.hypot(xx - r - 4, yy - r - 4)
+        a = np.clip((r - dist) / 2.5, 0, 1)
+        c = cv2.cvtColor(cv2.cvtColor(c.astype(np.uint8), cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR).astype(np.float32)
+        c = np.clip((c - c[a > 0.9].mean()) * 0.35 + 238, 0, 255)          # lua quase lisa e clara, como a do original
+        _cache['lua'] = (c, a, r)
+    return _cache['lua']
+
+def desenha_lua(fr, c, d):
+    img, a, r = lua_img(); k = d / (2 * r)
+    M = mat(k, 0, c, (r + 4, r + 4))
+    o = cv2.warpAffine(img, M[:2], (W, H), flags=cv2.INTER_LINEAR)
+    al = cv2.warpAffine(a.astype(np.float32), M[:2], (W, H), flags=cv2.INTER_LINEAR)[..., None]
+    g = np.zeros((H, W), np.float32); cv2.circle(g, (int(c[0]), int(c[1])), int(d * 0.62), 1.0, -1)
+    g = cv2.GaussianBlur(g, (0, 0), d * 0.3)[..., None] * 38                 # halo
+    fr += g * (1 - al); fr *= (1 - al); fr += o * al
 
 def muro():
     """F4 separado em duas camadas: fundo (céu, lua, vila; campo da F3b abaixo da muralha) e muralha (frente)."""
@@ -335,7 +410,11 @@ def plano1(f):
     chao = max(pes[0][1], pes[1][1])
     bomba = None; db = d * 0.42
     if f <= 14: bomba = (maos[0][0], maos[0][1] + db * 0.25, 0, db)
-    personagem(fr, 'heroi', cab, d, ang, maos, pes, expr, NOITE, f=f, sombra=((pes[0][0] + pes[1][0]) / 2, chao + 5, d * 0.9),
+    # inclinação medida (cabeça → quadril): acima de 25° usa a vista de perfil inclinada (B6n)
+    q = esq('heroi_p1', 'q', f); incl = math.degrees(math.atan2(cab[0] - q[0], q[1] - cab[1])) if q else 0
+    nome = 'perfil' if incl > 25 else 'heroi'
+    if nome == 'perfil': expr = dict(expr, olhar=(0.8, 0.4))
+    personagem(fr, nome, cab, d, ang, maos, pes, expr, NOITE, f=f, sombra=((pes[0][0] + pes[1][0]) / 2, chao + 5, d * 0.9),
                lados_braco=(-1, 1), lados_perna=(1, 1), braco_atras=(False, True),
                bomba=None, medida=('heroi_p1', f))
     # bomba: posição medida no original (na mão até soltar no frame 14, depois rolando no chão)
@@ -346,40 +425,101 @@ def plano1(f):
     grade(fr, (1.0, 0.95, 0.92), 1.0, 0.4, 3, f)
     return fr
 
-def plano2(f):
-    # 25–119 estrada → fogueira; 119–198 subida e voo (montados por mim, com as velocidades medidas).
-    a = placa('F2a_estrada'); b = placa('F2b_fogueira')
-    Ca = cadeia(25, min(f, 119)) @ mat(1.35, 0, (-266, 0))
-    Cb = cadeia(119, min(f, 119)) @ mat(1.4, 0, (-318, -117))
+# ---- planos 2 e 3 (v3.2): placas intermediárias, lua travada na lua medida no original
+LUA_O = {int(k): v for k, v in json.load(open('desmontagens/dados/samurai_lua.json')).items() if v}
+for _k in sorted(LUA_O):   # descarta detecções erradas (saltos de mais de 60 px em relação aos vizinhos)
+    _viz = [LUA_O[j] for j in range(_k - 4, _k + 5) if j != _k and LUA_O.get(j)]
+    if _viz and np.hypot(LUA_O[_k][0] - np.median([v[0] for v in _viz]), LUA_O[_k][1] - np.median([v[1] for v in _viz])) > 60: LUA_O[_k] = None
+LUA_O = {k: v for k, v in LUA_O.items() if v}
+def lua_o(f):
+    """Lua do original no frame f: (x, y, diâmetro) em pixels de tela."""
+    ks = sorted(LUA_O); f = min(max(f, ks[0]), ks[-1])
+    a = max(k for k in ks if k <= f); b = min(k for k in ks if k >= f); t = 0 if a == b else (f - a) / (b - a)
+    return [x + (y - x) * t for x, y in zip(LUA_O[a], LUA_O[b])]
+LUA_P = {'F2a_estrada': (789, 371), 'F2m': (580, 597), 'F2b_fogueira': (730, 516), 'F2c': (476, 457),
+         'F3a_exercito': (646, 452), 'F3m': (692, 393), 'F3n': (665, 479), 'F3b_vila': (760, 392)}   # lua medida em cada placa
+# coordenadas da placa F2b → coordenadas de cada placa onde aparece o banco (soldados e bomba ficam presos ao chão)
+DE_F2B = {'F2b_fogueira': np.eye(3), 'F2m': mat(0.57, 0, (135, 865), (150, 830)), 'F2c': mat(0.92, -20.7, (100, 1120), (150, 830))}
+
+def travada(nome, alvo, s):
+    """Placa com a lua no ponto 'alvo' da tela e escala s (aumentada se preciso para cobrir a tela)."""
+    px, py = LUA_P[nome]; tx, ty = alvo
+    s = max(s, tx / px, (W - tx) / (1024 - px), ty / py, (H - ty) / (1536 - py))
+    return mat(s, 0, (tx, ty), (px, py))
+
+# acampamento medido no original, frame a frame (marcas à mão): centro do banco e centro da fogueira, em pixels de tela
+MARCAS_ACAMP = {45: ((622, 825), (738, 822)), 55: ((510, 885), (675, 915)), 65: ((458, 1043), (622, 1077)), 75: ((450, 1145), (675, 1212)),
+                85: ((442, 1137), (705, 1205)), 95: ((435, 1077), (735, 1182)), 105: ((430, 1044), (765, 1149)), 112: ((423, 1044), (765, 1149)),
+                119: ((450, 1059), (780, 1134)), 128: ((420, 1120), (780, 1240)), 136: ((540, 1500), (700, 1620))}
+# os mesmos dois pontos em cada placa
+ACAMP_P = {'F2b_fogueira': ((461, 832), (800, 950)), 'F2m': ((312, 866), (720, 870)), 'F2c': ((368, 1021), (700, 1060))}
+def acamp_o(f):
+    ks = sorted(MARCAS_ACAMP); f = min(max(f, ks[0]), ks[-1])
+    a = max(k for k in ks if k <= f); b = min(k for k in ks if k >= f); t = 0 if a == b else ease((f - a) / (b - a))
+    return [np.array(MARCAS_ACAMP[a][i], float) * (1 - t) + np.array(MARCAS_ACAMP[b][i], float) * t for i in range(2)]
+def ancorada(nome, f, smin=0.9):
+    """Placa posicionada para o banco e a fogueira caírem onde estão no original (escala mínima smin para não sobrar borda)."""
+    bo, fo = acamp_o(f); bp, fp = (np.array(p, float) for p in ACAMP_P[nome])
+    s = max(smin, np.linalg.norm(fo - bo) / np.linalg.norm(fp - bp))
+    return mat(s, 0, tuple((bo + fo) / 2), tuple((bp + fp) / 2))
+
+def Ca(f): return cadeia(25, min(f, 119)) @ mat(1.35, 0, (-266, 0))
+def Cb(f):
+    C = ancorada('F2b_fogueira', min(f, 119))
     if f > 119:   # sobe a grua: o cenário desce e se afasta
-        u = ease((f - 119) / 20)
-        Cb = mat(1 - 0.12 * u, 0, (540, 960 + 520 * u ** 1.6), (540, 960)) @ Cb
-    fa = warp(a, Ca) if f < 80 else None
-    fb = warp(b, Cb) if f >= 52 else None
-    x = ease((f - 58) / 12)
-    if fa is None: fr = fb
-    elif fb is None: fr = fa
-    else: fr = fa * (1 - x) + fb * x
-    fr = fr * 0.95
-    # soldados presos à placa da fogueira (coordenadas da placa F2b)
-    if f >= 62:
-        al = ease((f - 62) / 8)
-        s_esc = 0.4
-        assentos = [('s_verde', 370), ('s_creme', 462), ('s_roxo', 552)]
+        u = ease((f - 119) / 20); C = mat(1 - 0.12 * u, 0, (540, 960 + 520 * u ** 1.6), (540, 960)) @ C
+    return C
+def Cm(f):
+    # F2m: a lua segue a lua da F2a na primeira fusão e a da F2b na segunda (sem lua dupla); escala pela câmera medida
+    la = ap(Ca(f), LUA_P['F2a_estrada']); lb = ap(Cb(f), LUA_P['F2b_fogueira']); u = ease((f - 56) / 16)
+    return travada('F2m', (la[0] + (lb[0] - la[0]) * u, la[1] + (lb[1] - la[1]) * u), 1.25 * esc_de(cadeia(60, min(f, 119))))
+
+# voo (plano 3): placa, frame de entrada, frame de saída, frame âncora, escala na âncora, zoom por frame
+VOO = [('F2b_fogueira', 119, 129, 119, 0, 0), ('F2c', 121, 139, 128, 1.25, -0.010), ('F3a_exercito', 131, 154, 144, 1.6, 0.012),
+       ('F3m', 146, 168, 152, 1.25, 0.012), ('F3n', 160, 184, 170, 1.25, 0.015), ('F3b_vila', 176, 999, 176, 1.7, 0.008)]
+def alvo_voo(f):
+    p = lua_o(f)
+    fim = lua_o(198); v = ease((f - 176) / 22)        # termina com a lua em (660, 630), onde está a lua da muralha
+    return (p[0] + (660 - fim[0]) * v, p[1] + (630 - fim[1]) * v)
+def C_voo(nome, f):
+    if nome == 'F2b_fogueira': return Cb(f)
+    if nome == 'F2c': return ancorada('F2c', f, 0.7)
+    _, _, _, anc, s0, z = next(v for v in VOO if v[0] == nome)
+    s = s0 * lua_o(f)[2] / lua_o(anc)[2] * (1 + z * (f - anc))
+    return travada(nome, alvo_voo(f), s)
+def pesos_voo(f):
+    w = {}
+    for i, (nome, a, b, *_) in enumerate(VOO):
+        ent = 1.0 if i == 0 else ease((f - a) / 8); sai = 1 - ease((f - (b - 8)) / 8)
+        if ent * sai > 0: w[nome] = ent * sai
+    t = sum(w.values()); return {k: v / t for k, v in w.items()}
+
+CF = {'F2a_estrada': Ca, 'F2m': Cm, 'F2b_fogueira': Cb}
+def C_de(nome, f): return CF[nome](f) if nome in CF and f <= 119 else C_voo(nome, f)
+
+def acampamento(fr, f, pesos):
+    """Soldados e bomba presos ao chão das placas visíveis (média ponderada das placas que mostram o banco)."""
+    pb = {k: v for k, v in pesos.items() if k in DE_F2B}
+    tot = sum(pb.values())
+    MB = sum(v / tot * (C_de(k, f) @ DE_F2B[k]) for k, v in pb.items()) if tot > 0 else None
+    eb = esc_de(MB) if MB is not None else 1.0
+    if f >= 56 and MB is not None:
+        al = ease((f - 56) / 8) * tot ** 1.5
+        # medido no original (frame 95): cabeça = 0,33 / 0,31 / 0,42 da distância banco–fogueira; x relativo ao banco −0,27 / +0,28 / −0,95
+        assentos = [('s_verde', 369, 0.51), ('s_creme', 556, 0.48)]
         susto = f >= 97
-        for i, (nome, px) in enumerate(assentos):
-            r = rigs()[nome]; hip = (px, 832)
-            Mp = Cb @ mat(s_esc, 0, hip, ((r.quadris[0][0] + r.quadris[1][0]) / 2, r.quadris[0][1]))
-            cab = ap(Mp, r.hc); d = r.hd * s_esc * esc_de(Cb)
+        for i, (nome, px, s_esc) in enumerate(assentos):
+            r = rigs()[nome]; sc = s_esc * eb
+            Mp = mat(sc, 0, ap(MB, (px, 832)), ((r.quadris[0][0] + r.quadris[1][0]) / 2, r.quadris[0][1]))
+            cab = ap(Mp, r.hc); d = r.hd * sc
             ex = {'olhos': 'normal', 'boca': 'linha', 'olhar': (0.5 if i < 2 else -0.4, 0.2)}
             if susto and i == 0: ex = {'olhos': 'arregalado', 'boca': 'aberta', 'abre': 0.6, 'sob': -12}
             if susto and i > 0: ex = {'olhos': 'arregalado', 'boca': 'linha', 'olhar': (-0.5, 0.4)}
-            om = [ap(Mp, p) for p in r.ombros]
-            joelho = ap(Mp, (240, 640 if i == 0 else 600))
+            joelho = ap(Mp, r.joelho)
             maos = [(joelho[0] - d * 0.25, joelho[1]), (joelho[0] + d * 0.05, joelho[1] + d * 0.05)]
             personagem(fr, nome, cab, d, 0, maos, None, ex, FOGO, f=f + i * 17, lados_braco=(1, -1), braco_atras=(True, False), alfa=al)
-        r = rigs()['s_vermelho']
-        Mp = Cb @ mat(0.4, 0, (262, 905), (200, 905)); cab = ap(Mp, r.hc); d = r.hd * 0.4 * esc_de(Cb)
+        r = rigs()['s_vermelho']; sc = 0.65 * eb
+        Mp = mat(sc, 0, ap(MB, (139, 942)), (219, 690)); cab = ap(Mp, r.hc); d = r.hd * sc
         ex = {'olhos': 'normal', 'boca': 'linha', 'olhar': (0.6, 0)}
         if f >= 97: ex = {'olhos': 'arregalado', 'boca': 'aberta', 'abre': 0.5, 'sob': -15, 'olhar': (0, 0.6)}
         om = [ap(Mp, p) for p in r.ombros]
@@ -388,53 +528,46 @@ def plano2(f):
         personagem(fr, 's_vermelho', cab, d, 0, maos, None, ex, FOGO, f=f + 31, lados_braco=(1, -1), alfa=al)
     # bomba rolando pela estrada até a fogueira (para no frame 104, entre o banco e o fogo)
     if f <= 140:
-        base119 = mat(1.4, 0, (-318, -117)); inv119 = np.linalg.inv(base119)
+        inv119 = np.linalg.inv(mat(1.4, 0, (-318, -117)))
         S = kf(min(f, 70), [(25, (330, 1130, 520)), (30, (420, 1140, 450)), (35, (500, 1140, 370)), (45, (545, 1135, 290)), (60, (560, 1110, 175)), (70, (565, 1100, 125))], suave=False)
         q = kf(min(max(f, 60), 104), [(60, (560, 1330)), (80, (572, 1215)), (104, (578, 1150))])
-        P = ap(Cb @ inv119, q); dP = 62 / 1.4 * esc_de(Cb)
-        w = ease((f - 62) / 10)
+        P = ap(MB @ inv119, q) if MB is not None else (0, 0); dP = 62 / 1.4 * eb
+        w = ease((f - 62) / 10) if MB is not None else 0.0
         pos = (S[0] + (P[0] - S[0]) * w, S[1] + (P[1] - S[1]) * w); dd = S[2] + (dP - S[2]) * w
         giro = -(min(f, 104) - 25) * 14
         desenha_bomba(fr, pos, dd, giro, (0.9, 0.9, 1.0) if f < 70 else FOGO)
+
+def mistura(f, pesos):
+    fr = None
+    for k, v in pesos.items():
+        p = warp(placa_ext(k), C_de(k, f) @ mat(1, 0, (-PAD[2], -PAD[0]))) * v
+        fr = p if fr is None else fr + p
+    return fr
+
+def pesos2(f):
+    # a F2m saiu com o acampamento mais perto que a F2b: não serve para o meio do caminho (ver PROMPTS v3)
+    wb = ease((f - 56) / 14)
+    return {k: v for k, v in [('F2a_estrada', 1 - wb), ('F2b_fogueira', wb)] if v > 0}
+
+def plano2(f):
+    # 25–119: avanço contínuo pela estrada: F2a → F2b (fogueira), F2b presa ao banco e à fogueira medidos no original
+    p = pesos2(f); fr = mistura(f, p) * 0.95
+    o = lua_o(f); desenha_lua(fr, o[:2], o[2])
+    acampamento(fr, f, p)
     return fr
 
 def plano3(f):
-    # 120–198: grua sobe da fogueira, voo sobre o exército (F3a) e sobre a vila (F3b). Montagem a partir das velocidades medidas.
-    if f < 136:
-        fr = plano2(f); vy = kf(f, [(119, 0), (126, 12), (132, 30), (136, 40)])
-        if f >= 128:
-            u = ease((f - 128) / 8)
-            C = mat(1.6 - 0.45 * u, 0, (540, 960 - 900 * (1 - u)), (512, 768))
-            fa = warp(placa('F3a_exercito'), C)
-            fr = fr * (1 - u) + fa * u
-        return borrao(fr, 0, vy)
-    if f < 168:
-        u = (f - 136) / 32
-        fr = warp(placa('F3a_exercito'), C_F3A(f)) * 0.95
-        # morro escuro passando rente à lente (frames 142–152 no original)
-        if 141 <= f <= 153:
-            t = (f - 141) / 12; cx = 1500 - 1900 * t; m = np.zeros((H, W), np.float32)
-            cv2.ellipse(m, (int(cx), 2350), (900, 820), 0, 0, 360, 1.0, -1)
-            m = cv2.GaussianBlur(m, (0, 0), 30)[..., None]
-            fr = fr * (1 - m) + np.array([22, 30, 28], np.float32) * m
-        if f >= 158:
-            v = ease((f - 158) / 10)
-            fr = fr * (1 - v) + warp(placa('F3b_vila'), C_F3B(f)) * v
-        return borrao(fr, 0, 30)
-    # 168–198: voo sobre a vila, desacelerando; a lua vai para (660, 630), onde está a lua da muralha
-    u = ease((f - 168) / 30)
-    return borrao(warp(placa('F3b_vila'), C_F3B(f)), 0, 20 * (1 - u))
-
-LUA_F3A = (645, 450); LUA_F3B = (757, 383)
-def C_F3A(f):
-    u = (min(f, 168) - 136) / 32
-    return mat(1.46 + 0.3 * u, 0, (540, 700 + 60 * u), (512, 700))
-def C_F3B(f):
-    # a lua da F3b fica sempre sobre a lua da F3a na troca, e termina em (660, 630) com o tamanho da lua da muralha
-    p0 = ap(C_F3A(168), LUA_F3A)
-    u = ease((max(f, 168) - 168) / 30)
-    if f < 168: p0 = ap(C_F3A(f), LUA_F3A)
-    return mat(1.7 + 0.35 * u, 0, (p0[0] + (660 - p0[0]) * u, p0[1] + (630 - p0[1]) * u), LUA_F3B)
+    # 120–198: grua sobe da fogueira (F2b → F2c), voo sobre o exército (F3a → F3m), sobre o campo (F3n) e a vila (F3b)
+    p = pesos_voo(f); fr = mistura(f, p) * 0.95
+    desenha_lua(fr, alvo_voo(f), lua_o(f)[2])
+    acampamento(fr, f, p)
+    if 141 <= f <= 153:   # morro escuro passando rente à lente (frames 142–152 no original)
+        t = (f - 141) / 12; cx = 1500 - 1900 * t; m = np.zeros((H, W), np.float32)
+        cv2.ellipse(m, (int(cx), 2350), (900, 820), 0, 0, 360, 1.0, -1)
+        m = cv2.GaussianBlur(m, (0, 0), 30)[..., None]
+        fr = fr * (1 - m) + np.array([22, 30, 28], np.float32) * m
+    vy = kf(f, [(119, 0), (128, 5), (136, 12), (146, 16), (168, 12), (198, 0)])
+    return borrao(fr, 0, vy)
 
 def plano4(f):
     # 186–265: a muralha e o herói sobem na frente do céu com a lua (paralaxe); 238–262 a bomba eclipsa a lua.
@@ -530,7 +663,7 @@ def tenda(f):
 
 def final(f):
     # 373–468: a tenda por outro ângulo; herói em primeiro plano, capitão fala e expulsa.
-    base = mat(1.3, 0, (-150, -40))
+    base = mat(1.6, 0, (-480, -260))   # caldeirão da placa fica fora do quadro (o herói não pode ficar "dentro" dele)
     C = cadeia(373, f) @ base
     fr = warp(placa('F6_tenda_b'), C)
     (cx, cy), cd = ponta(f, 'capitao_final', 373)
@@ -555,8 +688,8 @@ def final(f):
     cp = [rel(quc[0], cd, (-0.18, 1.1)), rel(quc[1], cd, (0.16, 1.1))]
     personagem(fr, 'capitao', (cx, cy), cd, cang, mc, cp, ec, TENDA, f=f + 23, sombra=((cp[0][0] + cp[1][0]) / 2, cp[0][1] + 4, cd * 0.9),
                lados_braco=(1, -1), medida=('capitao_final', f))
-    # herói: de costas (373–403 e 444–468), de frente com suor (404–443); sai andando no fim
-    frente = 404 <= f <= 443
+    # herói (visto frame a frame no original): de costas 373–404 e 441–457; rosto virado com suor 405–440; de frente indo embora 458–468
+    frente = 405 <= f <= 440 or f >= 458
     nome = 'heroi' if frente else 'costas'
     r = rigs()[nome]; d = hd * (1.0 if frente else 1.12)
     ang = kf(f, [(373, -10), (390, -6), (404, -4), (443, -4), (452, 2), (468, 0)])
@@ -567,7 +700,8 @@ def final(f):
     pes = [rel(qu[0], hd, pa), rel(qu[1], hd, pb)]
     mh = [rel((hx, hy), hd, (0.2, 1.3)), rel((hx, hy), hd, (0.65, 1.3))]
     eh = {'olhos': 'normal', 'boca': 'tremida', 'sob': -16, 'suor': True, 'olhar': (0.7, -0.6)} if frente else None
-    if 417 <= f <= 443: eh = {'olhos': 'fechado', 'boca': 'tremida', 'sob': -18, 'suor': True}
+    if f >= 458: eh = {'olhos': 'normal', 'boca': 'linha', 'sob': -6, 'olhar': (0.6, 0.1)}
+    if 417 <= f <= 440: eh = {'olhos': 'fechado', 'boca': 'tremida', 'sob': -18, 'suor': True}
     bd = hd * 0.4
     personagem(fr, nome, (hx, hy), d, ang, mh, pes, eh, TENDA, f=f, sombra=((pes[0][0] + pes[1][0]) / 2, pes[0][1] + 4, hd * 0.85),
                lados_braco=(1, -1), braco_atras=(True, True) if not frente else (False, False),
