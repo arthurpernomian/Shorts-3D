@@ -72,3 +72,13 @@
 - No original, o rosto branco domina: cabelo e chapéu são uma calota pequena no topo. Olhos, boca e sobrancelhas são cerca de 30% maiores do que parece à primeira vista.
 - Vocabulário de expressões medido frame a frame: tédio, feliz (^^), pontos, susto, aperto (> <), fechado, alívio, bravo. Bocas: linha, sorriso de canto, "o", aberta, sorriso com dentes, dentes em grade, grito. Extras: gota de suor, tremor e **veia de raiva vermelha em "#"** (quatro lóbulos cheios com contorno, que pulsam).
 - Plano 1: o herói segue o esqueleto medido (mãos, quadril, pés, bomba) e a trilha da cabeça. Plano 2: os soldados ficam nos pontos 3D do acampamento resolvidos com a câmera, com a linha do tempo de expressões medida (riso → pontos → susto com tremor).
+
+**Planos 3–6 (v4)**
+- **Medir a câmera antes de montar o mundo.** A primeira versão do voo foi montada "de olho" numa escala de 1 km e saiu errada. Do 128 ao 140, a posição saiu da cabeça do soldado vermelho (posição na tela + diâmetro de 0,48 m, orientação pela lua). Resultado: a câmera **recua e sobe** (12 m de altura, 22 m atrás) antes de disparar para a frente. O mundo do original é compacto: morro a ~95 m, vila A a ~290 m, muralha a ~360 m.
+- **Lua parada na tela = câmera sem giro.** No plano 4 a lua fica no mesmo pixel (686, 637) em todos os frames, então só a posição muda. A posição saiu da cabeça do herói (0,5 m). A câmera desce até ~0,8 m acima do adarve.
+- **O detector da lua pega a cabeça do herói** (rosto branco redondo do mesmo tamanho): conferir a trilha nos frames em que o herói entra (193, 194, 198, 199).
+- **Muralha medida:** adarve em z 1,2, parapeito até 2,0 e ameias até 2,6. O herói fica no adarve, com o parapeito atrás dele, e a câmera chega por cima do parapeito.
+- **Tempo de render:** o log do Blender mostra o tempo **acumulado** desde o início, não por frame. A montagem do plano 3 (dezenas de milhares de instâncias) leva ~3 min; cada frame, ~12 s. Pontinhos emissivos em massa devem ter `material.cycles.emission_sampling = 'NONE'`.
+- **Tenda (planos 5–6):** cenário no Blender (lona em duas águas com caibros, abertura no fundo, tapete desenhado em código, adereços simples). Personagens 2D nas trilhas e esqueletos medidos. Expressões levantadas em folhas de rostos a cada 3 frames (`rostos5`, `rostos6`). A boca do capitão abre e fecha com as palavras da transcrição.
+- **Rostos brancos.** No original o rosto é branco (~248, 245, 249). Não multiplicar a cor dos personagens pelo ganho de cor do cenário.
+- **Céu do original:** azul-acinzentado, de pouco contraste. A imagem aprovada tinha roxo e contraste forte: baixar a saturação para 40% e o contraste para 70% (`suaviza_ceu`).

@@ -34,7 +34,10 @@ FONTE = ImageFont.truetype(f'{RAIZ}/assets/fontes/Nunito-Black.ttf', 76)
 LEG = [(0, 4, 'He'), (5, 13, 'rolled'), (14, 16, 'the'), (17, 26, 'bomb'), (27, 31, 'into'), (32, 35, 'the'), (36, 44, 'enemy'), (45, 58, 'camp'),
        (59, 64, 'but'), (65, 71, 'made'), (72, 80, 'sure'), (81, 93, "it wouldn't"), (94, 110, 'go off.'), (111, 116, 'You'), (117, 125, 'see,'),
        (126, 153, '10,000'), (154, 173, 'Samurai'), (174, 178, 'are'), (179, 187, 'camped'),
-       (188, 197, 'outside'), (198, 212, 'his city')]
+       (188, 197, 'outside'), (198, 214, 'his city'), (215, 218, 'and'), (219, 240, 'they attack'), (241, 258, 'at sunrise.'),
+       (259, 271, 'So'), (272, 289, 'he shows'), (290, 299, 'captain'), (300, 309, 'the bomb'), (310, 327, 'he built.'),
+       (328, 348, 'captain'), (349, 359, 'tosses'), (360, 369, 'right'), (370, 385, 'back.'), (386, 399, 'A bomb'), (400, 406, 'that'),
+       (407, 419, "doesn't"), (420, 439, 'explode?'), (440, 449, 'Get out'), (450, 468, 'of my tent.')]
 
 # ------------------------------------------------------------------ câmera
 def cam(f):

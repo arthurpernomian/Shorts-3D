@@ -96,7 +96,7 @@ def rosto(c, cab, d, inclina, yaw, e, perfil=None, f=0):
             r1, r2 = R * (1.15 + j), R * (1.32 + j); t = math.radians(a)
             c.drawLine(math.cos(t) * r1, math.sin(t) * r1, math.cos(t) * r2, math.sin(t) * r2, tinta(d * 0.022))
     if e.get('raiva'):            # veia de raiva: quatro lóbulos vermelhos cheios com contorno, pulsando
-        vx, vy = (-R * 0.72 if yaw >= 0 else R * 0.72), -R * 0.42; s = d * 0.19 * (1 + 0.1 * math.sin(f * 1.3))
+        vx, vy = (R * 0.62 if yaw >= 0 else -R * 0.62), -R * 0.22; s = d * 0.16 * (1 + 0.1 * math.sin(f * 1.3))   # têmpora do lado para onde olha, abaixo da aba (medido no 437–466)
         for k in range(4):
             a = math.radians(45 + 90 * k); cx, cy = vx + math.cos(a) * s * 0.62, vy + math.sin(a) * s * 0.62
             p = skia.Path(); p.moveTo(vx + math.cos(a + 0.9) * s * 0.25, vy + math.sin(a + 0.9) * s * 0.25)

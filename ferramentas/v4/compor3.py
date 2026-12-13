@@ -1,10 +1,11 @@
-# Composição do plano 3 (frames 128–198, grua + voo até a muralha): céu 2D girando com a câmera 3D, lua na trilha medida,
+# Composição dos planos 3 e 4 (frames 128–265, grua + voo até a muralha): céu 2D girando com a câmera 3D, lua na trilha medida,
 # render do Blender, fogueira e soldados do acampamento enquanto aparecem, herói subindo no quadro sobre a muralha (192–198).
 # Uso: python3 ferramentas/v4/compor3.py RENDER_DIR SAIDA_DIR [f0 f1]
 import cv2, numpy as np, json, math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import compor2 as K
 from boneco import Boneco, Camada, compor, desenha_bomba
+import atores
 
 C3 = json.load(open(f'{K.RAIZ}/desmontagens/dados/samurai_camera3.json'))
 for k, v in K.CAM.items():            # estrutura do acampamento (fogueira, cabeças) continua a mesma do plano 2
@@ -35,12 +36,13 @@ def frame(rdir, f):
     fr = K.ceu(f) * K.CEU_G; K.desenha_lua(fr, f)
     a = r[..., 3:4] / 255; fr = fr * (1 - a) + r[..., :3] * gb * a
     if f <= 146: K.chama(fr, f); K.soldados(fr, f, np.sqrt(gb))
-    heroi(fr, f)
+    if f <= 198: heroi(fr, f)
+    else: atores.desenha(fr, [('heroi_muralha', True)], f)      # plano 4: herói no adarve, trilha medida
     return K.legenda(np.clip(fr, 0, 255).astype(np.uint8), f)
 
 if __name__ == '__main__':
     rdir, sdir = sys.argv[1], sys.argv[2]; os.makedirs(sdir, exist_ok=True)
-    f0, f1 = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (128, 198)
+    f0, f1 = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (128, 265)
     K.calcula_ganhos(rdir, f0 - 4, f1 + 4)
     for f in range(f0, f1 + 1):
         if os.path.exists(f'{rdir}/{f:05d}.png'): cv2.imwrite(f'{sdir}/{f:05d}.jpg', frame(rdir, f), [cv2.IMWRITE_JPEG_QUALITY, 93])

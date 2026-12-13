@@ -271,6 +271,10 @@ def main():
     corr, base, u, v, _ = C2.chao(); b = C2.bomba(); C2.acampamento(); C2.capim()
     C2.sulco(corr, base, u, v, C2.S_F[104]); C2.poe_bomba(b, 104)
     terreno(); morros(); exercito(); campos_e_vila(); muralha(); mundo()
+    # milhares de pontinhos emissivos não precisam ser amostrados como luz (era o que deixava o frame em ~3.5 min)
+    for m in bpy.data.materials:
+        if m.name.startswith(('fogo', 'janela', 'brasa', 'papel')): m.cycles.emission_sampling = 'NONE'
+    sc = bpy.context.scene; sc.cycles.max_bounces = 3; sc.cycles.diffuse_bounces = 1
     bpy.context.scene.camera = None
     c = bpy.data.cameras.new('cam3'); c.sensor_fit = 'VERTICAL'; c.angle_y = VFOV; c.clip_start = 0.05; c.clip_end = 5000
     cam = bpy.data.objects.new('cam3', c); bpy.context.scene.collection.objects.link(cam); bpy.context.scene.camera = cam
