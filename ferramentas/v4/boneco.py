@@ -75,12 +75,12 @@ class Boneco:
             if p.get('faixa'): c.drawLine(-R, -R * 0.05, R, -R * 0.15, tinta(d * 0.09, cor(p['faixa']), skia.Paint.kButt_Cap))
         else:                      # frente 3/4: o lado oposto ao rosto mostra mais cabelo
             lado = -1 if yaw >= 0 else 1
-            hl = skia.Path(); hl.moveTo(lado * R * 1.2, R * 0.15); hl.quadTo(lado * R * 0.55, -R * 0.35, 0, -R * 0.55)
-            hl.quadTo(-lado * R * 0.6, -R * 0.62, -lado * R * 1.2, -R * 0.45); hl.lineTo(-lado * R * 1.2, -R * 1.3); hl.lineTo(lado * R * 1.2, -R * 1.3); hl.close()
+            hl = skia.Path(); hl.moveTo(lado * R * 1.2, -R * 0.15); hl.quadTo(lado * R * 0.55, -R * 0.55, 0, -R * 0.66)
+            hl.quadTo(-lado * R * 0.6, -R * 0.7, -lado * R * 1.2, -R * 0.6); hl.lineTo(-lado * R * 1.2, -R * 1.3); hl.lineTo(lado * R * 1.2, -R * 1.3); hl.close()
             c.drawPath(hl, cab_p)
-            for i in range(-6, 7): c.drawLine(i * R * 0.2, -R * 1.1, i * R * 0.22 + lado * R * 0.25, -R * 0.4, tinta(d * 0.008, cor('#34333d')))
+            for i in range(-6, 7): c.drawLine(i * R * 0.2, -R * 1.1, i * R * 0.22 + lado * R * 0.25, -R * 0.62, tinta(d * 0.008, cor('#34333d')))
             if p.get('faixa'):
-                f = skia.Path(); f.moveTo(lado * R * 1.1, -R * 0.05); f.quadTo(0, -R * 0.78, -lado * R * 1.1, -R * 0.55)
+                f = skia.Path(); f.moveTo(lado * R * 1.1, -R * 0.3); f.quadTo(0, -R * 0.95, -lado * R * 1.1, -R * 0.72)
                 c.drawPath(f, tinta(d * 0.085, cor(p['faixa']), skia.Paint.kButt_Cap))
         c.restore()
         c.drawPath(circ, tinta(d * 0.042))
@@ -92,10 +92,10 @@ class Boneco:
         if p.get('faixa') and vista != 'costas':
             lado = -1 if yaw >= 0 else 1                     # pontas do nó atrás da cabeça
             for k in (0, 1):
-                t = skia.Path(); t.moveTo(lado * R * 0.95, -R * 0.2); t.quadTo(lado * R * 1.35, -R * (0.1 - 0.35 * k), lado * R * 1.5, R * (0.05 + 0.25 * k))
+                t = skia.Path(); t.moveTo(lado * R * 0.95, -R * 0.4); t.quadTo(lado * R * 1.35, -R * (0.1 - 0.35 * k), lado * R * 1.5, R * (0.05 + 0.25 * k))
                 c.drawPath(t, tinta(d * 0.06, cor(p['faixa'])));
         if p.get('gorro'):
-            g = skia.Path(); g.moveTo(-R * 1.02, -R * 0.35); g.quadTo(-R * 0.9, -R * 1.25, 0, -R * 1.2); g.quadTo(R * 0.95, -R * 1.2, R * 1.02, -R * 0.4); g.close()
+            g = skia.Path(); g.moveTo(-R * 0.98, -R * 0.5); g.quadTo(-R * 0.85, -R * 1.2, 0, -R * 1.15); g.quadTo(R * 0.9, -R * 1.15, R * 0.98, -R * 0.55); g.close()
             c.drawPath(g, cheio(cor(p['gorro']))); c.drawPath(g, tinta(d * 0.035))
         if p.get('chapeu'):
             aba = skia.Rect.MakeLTRB(-R * 1.65, -R * 0.95, R * 1.65, -R * 0.55)
