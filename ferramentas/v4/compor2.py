@@ -24,6 +24,11 @@ def calcula_ganhos(rdir, f0, f1):
         g.append(np.clip(np.array(COR[str(f)]['baixo']) / meu, 0.4, 2.5))
     g = np.array(g); k = 4
     for i, f in enumerate(fs): GANHO[f] = g[max(0, i - k):i + k + 1].mean(0)
+    # céu: topo do original ÷ topo do meu céu (média do plano)
+    amostra = fs[::max(1, len(fs) // 5)]
+    meu = np.mean([ceu(f)[:350].reshape(-1, 3).mean(0) for f in amostra], 0) + 1
+    ori = np.mean([COR[str(f)]['topo'] for f in amostra], 0)
+    CEU_G[:] = np.clip(ori / meu, 0.5, 2.0)
 
 FONTE = ImageFont.truetype(f'{RAIZ}/assets/fontes/Nunito-Black.ttf', 76)
 LEG = [(0, 4, 'He'), (5, 13, 'rolled'), (14, 16, 'the'), (17, 26, 'bomb'), (27, 31, 'into'), (32, 35, 'the'), (36, 44, 'enemy'), (45, 58, 'camp'),
@@ -32,7 +37,7 @@ LEG = [(0, 4, 'He'), (5, 13, 'rolled'), (14, 16, 'the'), (17, 26, 'bomb'), (27, 
 
 # ------------------------------------------------------------------ câmera
 def cam(f):
-    k = str(min(max(f, 25), 135)); d = CAM['frames'][k]; yaw, pit = d['yaw'], d['pitch']
+    ks = [int(x) for x in CAM['frames']]; k = str(min(max(f, min(ks)), max(ks))); d = CAM['frames'][k]; yaw, pit = d['yaw'], d['pitch']
     fw = np.array([math.sin(yaw) * math.cos(pit), math.cos(yaw) * math.cos(pit), math.sin(pit)])
     rt = np.array([math.cos(yaw), -math.sin(yaw), 0.0]); up = np.cross(rt, fw)
     return np.array(d['pos']), fw, rt, up
@@ -63,7 +68,7 @@ def ceu(f):
     acima = np.clip((-v) / 500, 0, 1)[..., None]           # acima da imagem: funde no azul do topo
     return img * (1 - acima) + t['topo'][None, None, :] * 0.85 * acima
 
-CEU_G = np.array([68 / 72.0, 43 / 48.5, 37 / 23.5], np.float32)  # topo do céu: original ÷ F2a2 girada (média BGR medida, frames 30–95)
+CEU_G = np.ones(3, np.float32)   # ganho do céu, recalculado por plano em calcula_ganhos (topo do original ÷ topo do meu céu)
 
 def lua_o(f):
     ks = sorted(int(k) for k in LUA); f = min(max(f, ks[0]), ks[-1])

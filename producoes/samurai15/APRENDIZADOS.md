@@ -46,3 +46,29 @@
 - **Elenco.** O original tem 3 soldados: o vermelho em pé e dois sentados. A posição e o tamanho de cada um vieram da medição do frame 95.
 - **Rosto e costas no final.** Conferido frame a frame: costas em 373–404 e 441–457, rosto virado em 405–440, de frente a partir do 458.
 - **Ferramenta de checagem:** `python3 ferramentas/v3/comparar.py SAIDA.jpg f1 f2 ...` monta original | recriação lado a lado.
+
+## v4: Blender com câmera 3D resolvida no original + personagens lisos
+**Por que mudou.** O dono rejeitou a v3.2 por três coisas que o 2,5D não resolve: o afastamento da câmera (sem paralaxe real), a bomba que deforma o chão (o sulco) e as expressões. Com fotos paradas não há como a câmera atravessar o espaço; com cenário 3D há.
+
+**Câmera 3D resolvida no original** (`ferramentas/v4/resolver_camera2.py`):
+- Observações frame a frame: cabeças dos 3 soldados (círculos brancos detectados automaticamente, `samurai_cabecas_acamp.json`), banco e fogueira marcados à mão, centro e diâmetro da bomba, e a **linha do sulco** em 8 frames.
+- Incógnitas: posição (x, y, z), guinada e inclinação da câmera em cada frame; um campo de visão único; posições do acampamento; trilha da bomba. Mínimos quadrados com suavidade, limites físicos e Jacobiano esparso (sem ele o ajuste leva mais de 10 min; com ele, 2–4 min).
+- **Lições:**
+  - sem limites físicos o ajuste cai em soluções absurdas (lente de 147°, soldado a 200 m);
+  - só as cabeças não fixam a lente: o custo quase não muda entre 70° e 85°. A **linha do sulco** (uma reta longa no chão) foi o que fixou a perspectiva e corrigiu a trilha da bomba, que tinha saído espelhada;
+  - o brilho da fogueira entra como "cabeça" na detecção: filtrar por altura de tela;
+  - cabeças distantes (20–40 px) precisam de limiares próprios; sem elas a guinada do início do plano fica extrapolada e o acampamento sai fora do lugar.
+- Resultado: erro médio de 1–9 px por frame. A câmera começa a 0,2 m do chão e ~23 m antes do banco, sobe para ~0,6 m e para a ~7 m; de 120 em diante recua e sobe (o afastamento).
+
+**Cenário** (`cena2.py`, `cena1.py`):
+- Modelos CC0 do Poly Haven, baixados por `polyhaven.py` (o servidor recusa o User-Agent padrão do urllib: usar um genérico). Árvores do Poly Haven têm 0,5–1 GB: não servem. Tufos de capim ocupam vários metros: manter longe das posições da câmera.
+- **Sulco:** uma faixa de malha fina em volta da trilha da bomba é deformada em cada frame só atrás da bomba (canal + bordas levantadas), com um atributo que escurece o fundo. A operação booleana para abrir o buraco no chão falhou; a solução foi uma faixa larga (±40 m) que cobre todo o chão visível, com um plano 1 cm abaixo para o resto.
+- **Céu:** render com fundo transparente. O céu é composto em 2D com uma imagem aprovada (F2a2, F1_morro) projetada pela direção de cada pixel, então **gira junto com a câmera 3D**. A lua é desenhada na trilha medida.
+- **Chamas e lanterna:** com AgX, emissão forte vira branco. Desenhar a chama e a lanterna em 2D na composição e deixar no Blender só a luz delas.
+- **Cor por frame:** a cor média do original foi medida em todos os frames (`samurai_cor.json`: chão de baixo, meio, topo). O compositor aplica um ganho por canal, suavizado em 9 frames, para o chão bater com o original, e um ganho próprio para o céu de cada plano.
+
+**Personagens lisos** (`boneco.py`, `rosto.py`):
+- Desenho vetorial com skia, em unidades de diâmetro da cabeça; proporções medidas.
+- No original, o rosto branco domina: cabelo e chapéu são uma calota pequena no topo. Olhos, boca e sobrancelhas são cerca de 30% maiores do que parece à primeira vista.
+- Vocabulário de expressões medido frame a frame: tédio, feliz (^^), pontos, susto, aperto (> <), fechado, alívio, bravo. Bocas: linha, sorriso de canto, "o", aberta, sorriso com dentes, dentes em grade, grito. Extras: gota de suor, tremor e **veia de raiva vermelha em "#"** (quatro lóbulos cheios com contorno, que pulsam).
+- Plano 1: o herói segue o esqueleto medido (mãos, quadril, pés, bomba) e a trilha da cabeça. Plano 2: os soldados ficam nos pontos 3D do acampamento resolvidos com a câmera, com a linha do tempo de expressões medida (riso → pontos → susto com tremor).
