@@ -1,7 +1,7 @@
 # Bíblia de produção audiovisual
-**Edição 2.1 · História, processo, imagem e som para qualquer estilo**
+**Edição 2.2 · História, processo, imagem e som para qualquer estilo**
 
-Use esta Bíblia para analisar referências, planejar uma gravação ou animação e revisar o vídeo entregue. Comece pelo perfil da obra. Em seguida, use os três estudos completos ao final como repertório de decisões. Os exemplos de Kromo, do herói e dos grandes filmes ilustram escolhas locais.
+Use esta Bíblia para analisar referências, planejar uma gravação ou animação e revisar o vídeo entregue. Comece pelo perfil da obra. Em seguida, use os quatro estudos completos ao final como repertório de decisões. Os exemplos de Kromo, do herói e dos grandes filmes ilustram escolhas locais.
 
 ### Mapa da Bíblia
 
@@ -15,6 +15,7 @@ Use esta Bíblia para analisar referências, planejar uma gravação ou animaç�
 | Estudo A · Direção visual | Como decidir e verificar cada imagem? | Em cada plano, corte e efeito. |
 | Estudo B · Direção de áudio | Como decidir e verificar cada som? | Em cada evento sonoro, transição e mixagem. |
 | Estudo C · Além da imagem e do som | O que separa o amador do altíssimo nível? Quais itens são fixos e quais variam por público, gênero, formato e meio? | Do roteiro à entrega, e sempre que a obra parecer “amadora” sem um defeito visível. |
+| Estudo D · Do levantamento ao método | Com que ferramenta e em que ordem reproduzir o que foi medido? | Em toda recriação, depois do levantamento frame a frame e antes do primeiro render. |
 
 **Resposta curta à pergunta central.** Uma produção amadora costuma falhar menos na câmera e no microfone do que em quatro pontos invisíveis: a história não tem causa e consequência, as escolhas não foram tomadas de propósito, ninguém testou o resultado com olhos frescos antes de entregar e a obra não se mantém consistente do primeiro ao último frame. Produções como *Vingadores* ou os filmes da Pixar investem anos em roteiro, pré-visualização, revisões e testes com público. A imagem e o som de alto nível são consequência desse processo. O Estudo C detalha cada um desses pontos e separa o que é obrigatório em qualquer obra do que muda conforme público, gênero, formato e meio.
 
@@ -84,7 +85,7 @@ O evento é o mesmo nas seis linhas. O que muda é a pergunta que o público dev
 
 **Análise.** Identifique a finalidade da referência. Desmonte o vídeo frame a frame, todos os frames na taxa nativa, e o áudio no mesmo eixo de tempo, palavra a palavra e evento a evento. Só depois agrupe em planos e mudanças sonoras. Para cada evento relevante, anote o intervalo, a pista visual ou sonora, sua função, a confiança e o que pode ser transferido. Se o material só puder ser visto ou apenas ouvido, limite as conclusões à modalidade acessível. A medição de cada frame segue a ficha obrigatória de 9 itens do Estudo A, seção 1, passo 5.
 
-**Ordem de trabalho.** (1) Preencha o perfil da seção 2. (2) Confira os 40 invariantes do Estudo C, seção C3. Eles não são negociáveis. (3) Ajuste os controles variáveis conforme público, gênero, formato e meio, usando as fichas C5 a C8. (4) Se dois perfis entrarem em conflito, aplique a ordem de prioridade de C9. (5) Só então desça aos Estudos A e B para decidir plano a plano e som a som. (6) Revise em ciclos (C11) e só entregue quando o critério de pronto for atingido.
+**Ordem de trabalho.** (1) Preencha o perfil da seção 2. (2) Confira os 40 invariantes do Estudo C, seção C3. Eles não são negociáveis. (3) Ajuste os controles variáveis conforme público, gênero, formato e meio, usando as fichas C5 a C8. (4) Se dois perfis entrarem em conflito, aplique a ordem de prioridade de C9. (5) Só então desça aos Estudos A e B para decidir plano a plano e som a som. (6) Em uma recriação, decida e registre o método de cada plano pela tabela do Estudo D, meça a câmera antes de montar o cenário e prove um plano lado a lado antes do vídeo inteiro. (7) Revise em ciclos (C11) e só entregue quando o critério de pronto for atingido.
 
 **Análise de referência profissional.** Além de imagem e som, extraia da referência a premissa, a pergunta dramática, as preparações e recompensas, a curva de intensidade, o arco do personagem, as regras do mundo e a promessa feita pela embalagem. Muitas vezes é aí que está a diferença para uma obra amadora.
 
@@ -1011,6 +1012,86 @@ Marque como verificado, a corrigir, não aplicável ou não verificável. Esta l
 
 ---
 
+# Estudo integral D · Do levantamento ao método de recriação
+
+# Como transformar as medições de uma referência na decisão de como produzir — guia para a IA que recria vídeos
+
+**Use este estudo depois do levantamento frame a frame (Estudo A, seção 1, passo 5; Estudo B) e antes de produzir qualquer frame.** Os Estudos A, B e C dizem *o que* observar e o que torna uma obra boa. Este estudo diz *com que ferramenta e em que ordem* reproduzir o que foi medido. O dono não precisa saber o método: a IA decide, registra o porquê e responde pelo resultado.
+
+## D1. Princípio
+
+1. **O método sai das medições, não do hábito nem do caminho mais rápido.** Cada característica medida na referência exige uma capacidade técnica. O método escolhido precisa ter todas as capacidades exigidas. Se faltar uma, ele não serve, mesmo que pareça mais barato.
+2. **O método é decidido uma vez, por escrito, antes do primeiro render.** O registro diz qual sinal levou a qual escolha. Se o dono rejeitar o resultado, volte primeiro a esse registro: muitas rejeições são um sinal medido e ignorado.
+3. **Prova antes de escala.** Antes do vídeo inteiro, produza o plano mais difícil e compare-o lado a lado com o original, frame a frame. Só avance quando ele passar.
+
+## D2. Tabela de decisão: do sinal medido à capacidade exigida
+
+Percorra a tabela inteira para cada plano. Marque os sinais presentes. O método do plano é o que cobre todos eles.
+
+| Sinal medido na referência | Como reconhecer no levantamento | Capacidade exigida | Caminhos que a têm | Caminhos que **não** servem |
+|---|---|---|---|---|
+| Câmera parada, ou só zoom ou panorâmica sem deslocamento | Objetos em distâncias diferentes não mudam de posição uns em relação aos outros (sem paralaxe) | Uma imagem por plano basta | 2,5D (imagem com camadas), 3D | — |
+| Câmera que se desloca pelo espaço (trilho, grua, voo, recuo) | Paralaxe: o perto corre mais que o longe; objetos passam por baixo ou atrás da câmera; o chão muda de perspectiva | Geometria real e câmera 3D com trajetória | 3D (Blender) com a câmera resolvida no original | 2,5D, imagens paradas, recorte animado |
+| Algo que deforma o cenário (sulco, pegada, impacto, poeira) | A superfície muda de forma, não só de cor; a deformação segue um objeto | Malha deformável ou simulação | 3D | 2,5D, pintura sobre imagem |
+| Objeto que rola, cai ou é arremessado com sombra e contato | Trajetória com perspectiva coerente; sombra no chão; tamanho muda com a distância | Objeto 3D na trajetória medida | 3D | Sprite 2D colado |
+| Personagens desenhados (contorno preto, cor chapada, rosto simples) | Contorno de espessura constante; sem sombra própria ou com sombra chapada; expressões trocam por desenho | Desenho vetorial com expressões controladas frame a frame | Personagem 2D vetorial (skia) sobre o render, nas trilhas medidas | Modelo 3D realista; personagem gerado por IA de vídeo (deforma, perde a expressão) |
+| Personagens modelados em 3D (volume, luz própria, pelo) | Sombras que acompanham a forma; brilho que muda com a luz | Modelo 3D com rig | 3D com modelo gerado ou importado | Desenho 2D |
+| Luz forte e emissiva (fogo, lanterna, janela acesa) | Núcleo quase branco com halo colorido | Brilho controlado sem estourar | Luz no 3D + chama e halo desenhados em 2D na composição | Emissão forte no render (vira branco no AgX) |
+| Céu e fundo distante | Não tem paralaxe mesmo com a câmera andando | Imagem de fundo que gira com a direção da câmera | Céu 2D projetado pela direção de cada pixel | Céu fixo colado na tela |
+| Lua, sol ou outro ponto no infinito | Fica parado na tela quando a câmera só anda | Referência para a orientação da câmera | Usar a posição medida para fixar guinada e inclinação | — |
+| Cor que muda ao longo do plano | Média de cor por frame varia | Correção de cor por frame | Ganho por canal medido frame a frame no original | Um ajuste de cor único |
+| Texto na tela | Legenda, título, placa | Tipografia e tempo exatos | Texto desenhado na composição, na linha do tempo das palavras | Texto dentro de imagem gerada |
+| Fusão ou corte especial | Dois planos sobrepostos por alguns frames | Mistura entre composições | Fusão na composição, nos frames medidos | — |
+
+**Regra de desempate.** Se dois caminhos cobrem todos os sinais, escolha o que dá mais controle frame a frame e não gasta créditos. Gerar vídeo por IA só entra com permissão explícita do dono, e nunca para personagens que precisam de expressões exatas.
+
+## D3. Ordem de trabalho da recriação
+
+1. **Levantamento completo** (Estudos A e B): todos os frames, os 9 itens, áudio em faixas.
+2. **Decisão do método** (D2): uma linha por plano, com os sinais encontrados e o caminho escolhido. Grave em `producoes/<projeto>/METODO.md`.
+3. **Câmera primeiro.** Resolva a trajetória, a orientação e a lente da câmera antes de montar qualquer cenário (D4). O mundo é montado em volta da câmera medida, nunca o contrário.
+4. **Escala do mundo pela câmera.** Posicione os objetos onde a câmera medida os vê, nos tamanhos medidos. Não monte o mundo de olho.
+5. **Cenário, depois luz.** Calibre a luz pela cor medida do original, e não pelo que parece bonito.
+6. **Personagens** nas trilhas e esqueletos medidos, com a linha do tempo de expressões levantada em folhas de rostos.
+7. **Composição:** céu, astros, render, efeitos 2D, personagens, cor por frame, legenda.
+8. **Prova de um plano** lado a lado com o original. Corrija até passar.
+9. **Vídeo inteiro**, lado a lado de novo, e registro do que foi aprendido.
+
+## D4. Técnicas de medição que transformam a imagem em números 3D
+
+| O que medir | Técnica | Cuidado |
+|---|---|---|
+| Trajetória da câmera com vários pontos visíveis | Mínimos quadrados: incógnitas são posição e orientação por frame, lente única e posições do cenário; observações são pontos detectados por frame | Limites físicos (altura, lente entre 25° e 100°) e Jacobiano esparso; sem eles o ajuste diverge ou demora |
+| Lente (campo de visão) | Uma reta longa no chão (sulco, estrada, muro) observada em vários frames | Só pontos próximos não fixam a lente |
+| Orientação da câmera | Um ponto no infinito (lua, sol) na tela dá guinada e inclinação | Conferir se o detector não pegou outro círculo claro (cabeça, lanterna) |
+| Distância até um objeto | Tamanho conhecido ÷ tamanho em pixels × distância focal em pixels | Use objetos de tamanho fixo: cabeça do personagem, bomba, porta |
+| Posição da câmera quando só um objeto é visível | Orientação (pelo astro) + posição e tamanho do objeto na tela | O objeto precisa estar parado no mundo |
+| Cor e luz | Média BGR por região (chão, meio, céu) em todos os frames | Aplicar ganho por região se o cenário tiver partes com luz diferente |
+| Expressões | Folha de rostos recortados nas trilhas da cabeça, a cada 2–3 frames | Ler olhos, sobrancelhas e boca separadamente |
+| Tempo da fala | Transcrição com tempo por palavra | A boca abre dentro de cada palavra e fecha entre elas |
+
+## D5. Sinais de que o método está errado
+
+| Sintoma na prova lado a lado | Causa provável | Correção |
+|---|---|---|
+| A câmera "desliza" sobre o cenário, sem profundidade | Método sem paralaxe para um plano que anda | Passar o plano para 3D |
+| Objetos aparecem cedo ou tarde demais no voo | Mundo montado de olho, sem a câmera medida | Medir a posição da câmera por objetos de tamanho conhecido e reposicionar o mundo |
+| Personagens mudam de forma entre frames | Personagem gerado por IA ou deformado em imagem | Personagem vetorial nas trilhas medidas |
+| Chamas e luzes brancas e sem cor | Emissão forte no render | Chama 2D na composição, luz só no 3D |
+| Cor certa na média, mas o céu ou o teto errados | Ganho único para o frame inteiro | Ganho por região |
+| Expressão no frame errado | Linha do tempo estimada, não lida | Refazer a folha de rostos e ler frame a frame |
+
+## D6. Checklist antes do primeiro render
+
+- [ ] Todos os sinais da tabela D2 foram verificados em cada plano?
+- [ ] O método de cada plano cobre todos os sinais marcados, e o registro diz por quê?
+- [ ] A câmera de cada plano foi medida, e não estimada?
+- [ ] A escala do mundo saiu das medições?
+- [ ] Existe um plano de prova escolhido (o mais difícil) e o critério para ele passar?
+- [ ] Nenhum caminho escolhido gasta créditos sem permissão do dono?
+
+---
+
 ## Histórico de edições
 
 | Edição | Mudanças |
@@ -1018,3 +1099,4 @@ Marque como verificado, a corrigir, não aplicável ou não verificável. Esta l
 | 1.0 | Perfil da obra, Estudo A (direção visual) e Estudo B (direção de áudio). |
 | 2.0 | Mapa da Bíblia e resposta à pergunta “o que separa o amador do profissional”. Sete critérios permanentes novos na seção 1. Novos campos de perfil na seção 2. Ação e comédia na seção 3. Ordem de trabalho na seção 4. Estudo C completo: 40 invariantes, 15 controles variáveis, fichas por gênero, público, formato e meio, regra de prioridade, investimento com poucos recursos, ciclo de revisão, estudos de caso, pacote de produção e checklist integrado. |
 | 2.1 | Ficha obrigatória de medição frame a frame com 9 itens (esqueleto, rosto, modelo dos personagens, luz, lente e acabamento, câmera em 3D, cenário, áudio em faixas e tempo da animação) no Estudo A, seção 1, passo 5. Referência a ela na seção 4 e novo passo de separação de faixas no Estudo B. |
+| 2.2 | Estudo D: do levantamento ao método de recriação (tabela de decisão sinal → capacidade → caminho, ordem de trabalho com a câmera medida primeiro, técnicas de medição 3D, sintomas de método errado e checklist antes do primeiro render). Passo 6 na ordem de trabalho da seção 4. |

@@ -30,3 +30,9 @@ Antes de qualquer trabalho, leia este arquivo e a `Biblia_de_Producao_Audiovisua
    - Registre o que aprendeu, para a próxima recriação sair melhor.
    - **Nunca gaste créditos pagos** (APIs, geradores, conectores) sem permissão explícita do dono.
    - As imagens no padrão aprovado (`assets/estilo/`) o dono gera no ChatGPT a partir dos prompts que eu entrego.
+8. **O método é decisão minha, tomada a partir do levantamento.** O dono pode não saber o método, e não precisa dizer. Em toda recriação:
+   - depois do levantamento frame a frame, percorro a tabela de decisão do **Estudo D da Bíblia** (sinal medido → capacidade exigida → caminho) para cada plano;
+   - escolho o caminho que cobre todos os sinais medidos, e não o mais rápido. Gravo a decisão e o porquê em `producoes/<projeto>/METODO.md` antes do primeiro render, e explico ao dono em poucas linhas;
+   - meço a câmera antes de montar qualquer cenário e monto o mundo em volta da câmera medida;
+   - provo primeiro o plano mais difícil, lado a lado com o original, e só depois faço o vídeo inteiro;
+   - se o resultado for rejeitado, volto primeiro à decisão do método: a causa costuma ser um sinal medido e ignorado.
