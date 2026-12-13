@@ -48,11 +48,17 @@ def proj(P, f):
 
 # ------------------------------------------------------------------ céu (F2a2, girando com a câmera)
 _ceu = {}
+def suaviza_ceu(ceu):
+    """O céu do original é azul acinzentado e de pouco contraste: tira o roxo e baixa a saturação e o contraste."""
+    lum = ceu.mean(2, keepdims=True); ceu = lum + (ceu - lum) * 0.4
+    m = ceu.reshape(-1, 3).mean(0); return m + (ceu - m) * 0.7
+
 def textura_ceu():
     if 'img' not in _ceu:
         im = cv2.imread(f'{RAIZ}/producoes/samurai15/imagens/F2a2.png').astype(np.float32)
         ceu = im[:740]                                      # céu + montanhas, até o horizonte da imagem (y ≈ 720)
         ceu = np.hstack([ceu[:, ::-1], ceu, ceu[:, ::-1]])  # espelha dos lados (cobre a guinada da câmera)
+        ceu = suaviza_ceu(ceu)
         _ceu['img'] = ceu; _ceu['fx'] = 1050.0; _ceu['hz'] = 720.0; _ceu['cx'] = ceu.shape[1] / 2
         _ceu['topo'] = ceu[:40].reshape(-1, 3).mean(0)
     return _ceu
@@ -90,11 +96,26 @@ def desenha_lua(fr, f):
 def chama(fr, f):
     P = CAM['fogo']; (x, y), z = proj([P[0], P[1], 0.12], f)
     if z < 0.3: return
-    h = FPX * 0.42 / z; w = h * 0.5
+    h = FPX * 0.55 / z; w = h * 0.5
+    pisca = 0.85 + 0.15 * math.sin(f * 1.3) * math.sin(f * 0.7 + 1)
+    # poça de luz da fogueira no chão: disco 3D de raio 2.6 m projetado
+    poli = []
+    for a in np.linspace(0, 2 * math.pi, 48, endpoint=False):
+        (qx, qy), qz = proj([P[0] + 2.6 * math.cos(a), P[1] + 2.6 * math.sin(a), 0.0], f)
+        if qz > 0.1: poli.append((qx, qy))
+    if len(poli) > 10:
+        g = np.zeros((H, W), np.float32); cv2.fillPoly(g, [np.array(poli, np.int32)], 1.0)
+        g = cv2.GaussianBlur(g, (0, 0), max(h * 0.9, 3))
+        fr += g[..., None] * np.array([18, 62, 120], np.float32) * pisca
+    # fumaça: coluna suave subindo da fogueira
+    (sx, sy), _ = proj([P[0], P[1], 3.5], f)
+    g = np.zeros((H, W), np.float32)
+    cv2.line(g, (int(x), int(y - h)), (int(sx + math.sin(f * 0.05) * w * 0.3), int(sy)), 1.0, max(int(w * 0.5), 2))
+    g = cv2.GaussianBlur(g, (0, 0), max(w * 0.35, 2)); fr[:] = fr * (1 - g[..., None] * 0.35) + g[..., None] * np.array([120, 105, 110], np.float32) * 0.35
     g = np.zeros((H, W), np.float32); cv2.ellipse(g, (int(x), int(y - h * 0.35)), (int(w * 1.1), int(h * 0.75)), 0, 0, 360, 1.0, -1)
-    fr += cv2.GaussianBlur(g, (0, 0), max(h * 0.5, 2))[..., None] * np.array([20, 70, 150], np.float32)
+    fr += cv2.GaussianBlur(g, (0, 0), max(h * 0.5, 2))[..., None] * np.array([40, 110, 200], np.float32) * pisca
     cm = Camada(); c = cm.c
-    for k, (col, esc) in enumerate((('#f06a1e', 1.0), ('#ffae33', 0.75), ('#fff0a0', 0.45))):
+    for k, (col, esc) in enumerate((('#f06a1e', 1.0), ('#ffae33', 0.78), ('#fff6c8', 0.55))):
         for j in range(3):
             fase = f * (0.9 + 0.37 * j) + j * 2.1 + k
             ox = (j - 1) * w * 0.35 * esc + math.sin(fase) * w * 0.06
@@ -149,7 +170,7 @@ def soldados(fr, f, gb=np.ones(3)):
     for z, nome, cab, d, maos, pes, ex, yaw, sem in sorted(itens, key=lambda t: -t[0]):
         Boneco(nome).desenha(c, cab, d, 0, maos, pes, 'frente', yaw, ex, f + sem, lados_braco=(-1, 1), lados_perna=(1, -1))
     # luz: azul da lua com calor da fogueira (multiplicador BGR)
-    compor(fr, cm, tom=tuple(np.array((0.86, 0.9, 1.0)) * gb))
+    compor(fr, cm, tom=(0.97, 0.96, 1.0))   # rostos brancos como no original (~248,245,249)
 
 # ------------------------------------------------------------------ legenda
 def legenda(img, f):

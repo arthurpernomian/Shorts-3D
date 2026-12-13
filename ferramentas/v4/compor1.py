@@ -15,7 +15,7 @@ def usa_plano1():
     K.CAM = CAM1; K.FPX = CAM1['fpx']
     im = cv2.imread(f'{RAIZ}/producoes/samurai15/imagens/F1_morro.png').astype(np.float32)
     ceu = im[:430, 560:]                                   # céu e montanhas à direita da árvore (horizonte ≈ y 410)
-    ceu = np.hstack([ceu[:, ::-1], ceu, ceu[:, ::-1]])
+    ceu = K.suaviza_ceu(np.hstack([ceu[:, ::-1], ceu, ceu[:, ::-1]]))
     K._ceu.clear(); K._ceu.update(img=ceu, fx=1000.0, hz=410.0, cx=ceu.shape[1] / 2, topo=ceu[:40].reshape(-1, 3).mean(0))
 
 def ponto(nome, f):

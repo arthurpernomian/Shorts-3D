@@ -182,7 +182,7 @@ def acampamento():
     for (x, y, l, p, a, rz) in ((-3.5, 6, 3.2, 3.5, 2.2, 0.2), (1.5, 8, 3.5, 4, 2.4, -0.1), (5.5, 6.5, 3, 3.2, 2.1, 0.4), (-7, 9, 4, 4, 2.6, 0.1),
                                  (8.5, 11, 4, 4, 2.6, -0.3), (-1.5, 14, 4, 4.5, 2.8, 0), (-12, 14, 4, 4, 2.6, 0.3), (12, 16, 4, 4, 2.7, 0.2),
                                  (4, 20, 4.5, 5, 3, 0.1), (-6, 22, 4.5, 5, 3, -0.2)):
-        prisma_tenda((x, y, 0), l, p, a, rz, lona if (x + y) % 2 < 1 else lona2)
+        prisma_tenda((x * 1.3, y + 4.0, 0), l * 0.8, p * 0.8, a * 0.72, rz, lona if (x + y) % 2 < 1 else lona2)   # original: tendas menores e mais atrás
     for (x, y, h) in ((-2.4, 3.5, 5.5), (3.6, 4.5, 6.0), (-5.5, 7.5, 6.5), (6.5, 9, 7.0), (0.5, 12, 7.5), (-9, 12, 7), (9.5, 14, 7.5)):
         bandeira((x, y), h, madeira, preto)
     importa('wooden_lantern_01', alvo=0.35, pos=(-2.4, 3.3, 1.5))
@@ -205,6 +205,10 @@ def capim():
         q = (PTS[-1][0] - random.uniform(3.5, 14), random.uniform(-22, 6))
         if np.hypot(q[0], q[1] - 0.5) < 4 or perto_cam(q): continue
         duplica(random.choice((g1, g2)), (q[0], q[1], 0), random.uniform(0, 6.28), random.uniform(1.0, 2.0))
+    for k in range(170):   # capim alto logo atrás do banco e da fogueira (no original passa da altura dos joelhos)
+        q = (random.uniform(-7, 7), random.uniform(0.3, 7))
+        if (abs(q[0]) < 3.2 and q[1] < 1.6) or perto_cam(q, 6.0): continue
+        duplica(random.choice((g1, g2)), (q[0], q[1], 0), random.uniform(0, 6.28), random.uniform(1.3, 2.0))
     for k in range(0):
         importa('rock_07', alvo=random.uniform(0.15, 0.4), eixo=0, pos=(random.choice((-1, 1)) * random.uniform(1.0, 2.5) + PTS[-1][0], random.uniform(-20, -2), 0), rz=random.uniform(0, 6))
 
