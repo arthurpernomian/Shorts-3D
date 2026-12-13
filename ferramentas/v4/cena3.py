@@ -22,8 +22,8 @@ random.seed(11); np.random.seed(11)
 # 128–140 medidos pela cabeça do soldado vermelho (posição na tela + tamanho, orientação pela lua): a câmera RECUA e sobe.
 CHAVES = [(127, (0.10, -7.6, 0.72)), (128, (0.10, -7.87, 1.18)), (130, (0.13, -8.38, 1.53)), (132, (0.17, -9.29, 2.12)),
           (134, (0.23, -10.8, 3.2)), (136, (0.5, -15.2, 5.9)), (140, (0.15, -21.9, 12.3)), (144, (0.5, 0.0, 22.0)),
-          (148, (1.5, 45.0, 28.0)), (152, (2.0, 100.0, 30.0)), (156, (2.5, 150.0, 28.0)), (160, (3.0, 198.0, 25.0)),
-          (164, (3.0, 243.0, 20.0)), (168, (2.0, 285.0, 14.0)), (172, (2.0, 322.0, 8.0)), (176, (1.5, 359.5, 5.2)),
+          (148, (1.5, 45.0, 28.0)), (152, (2.0, 100.0, 30.0)), (156, (2.5, 135.0, 28.0)), (160, (3.0, 172.0, 25.0)),
+          (164, (3.0, 222.0, 20.0)), (168, (2.0, 285.0, 14.0)), (172, (2.0, 322.0, 8.0)), (176, (1.5, 359.5, 5.2)),
           (182, (1.2, 360.4, 4.2)), (188, (1.0, 360.6, 3.4)), (192, (0.8, 358.5, 3.0)), (196, (0.5, 357.0, 2.75)), (198, (0.4, 356.6, 2.7))]
 # fim do voo (176–198): a câmera quase para em cima da muralha (y 360.5), desce e recua um pouco para o adarve;
 # a muralha só entra por baixo no 192 e as flores (fora, y 361–430) e a vila B (402–428) ficam do outro lado
@@ -223,7 +223,7 @@ def campos_e_vila():
             bpy.ops.mesh.primitive_plane_add(size=1, location=(x - w / 3 + j * w / 3, y - p / 2 - 0.02, z + h * 0.5), rotation=(math.pi / 2, 0, 0))
             q = bpy.context.object; q.scale = (0.9, 0.9, 1); q.data.materials.append(jan)
     # campo de flores brancas até a muralha
-    branco = C2.mat_simples('flor', (0.85, 0.86, 0.8), 0.7)
+    branco = C2.mat_simples('flor', (0.42, 0.43, 0.42), 0.8)   # no original as flores ficam cinza-claras na noite
     fl = [(random.uniform(-60, 60), random.uniform(362.5, 402), 0.0) for _ in range(26000)]
     fl = [(x, y, float(altura(np.array(x), np.array(y)))) for x, y, _ in fl]
     espalha('flor', [flor_obj(branco), talos_obj(C2.mat_simples('talo', (0.08, 0.12, 0.07), 0.9))], fl, (0.8, 1.4))
