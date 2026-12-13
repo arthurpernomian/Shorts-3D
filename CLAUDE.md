@@ -1,6 +1,6 @@
 # Shorts 3D
 
-Antes de qualquer trabalho, leia este arquivo e a `Biblia_de_Producao_Audiovisual.md`.
+Antes de qualquer trabalho, leia este arquivo, a `Biblia_de_Producao_Audiovisual.md` e o `ESTADO_DO_PROJETO.md` (onde a última sessão parou e como retomar).
 
 ## Regras permanentes do dono
 
@@ -36,3 +36,12 @@ Antes de qualquer trabalho, leia este arquivo e a `Biblia_de_Producao_Audiovisua
    - meço a câmera antes de montar qualquer cenário e monto o mundo em volta da câmera medida;
    - provo primeiro o plano mais difícil, lado a lado com o original, e só depois faço o vídeo inteiro;
    - se o resultado for rejeitado, volto primeiro à decisão do método: a causa costuma ser um sinal medido e ignorado.
+9. **Troca de sessão sem perda de qualidade.** Esta regra vale em qualquer sessão. Quando o dono disser "mude de sessão", "nova sessão", "vou trocar de sessão" ou algo equivalente, e também antes de a conversa ficar longa demais, faço a passagem completa **antes** de encerrar:
+   1. **Decisões:** registro no `ESTADO_DO_PROJETO.md` toda decisão em vigor, com o motivo e o arquivo onde ela está aplicada. Decisões permanentes do dono também entram como regra neste `CLAUDE.md`.
+   2. **Estado:** escrevo o que está pronto, o que foi entregue, o que ainda difere do objetivo e a avaliação mais recente do dono, com as palavras dele.
+   3. **Aprendizados:** atualizo o `APRENDIZADOS.md` do projeto e, quando o aprendizado vale para qualquer produção, a Bíblia.
+   4. **Retomada:** listo tudo o que fica fora do git (vídeos, frames, renders, ambiente) e os comandos exatos, já conferidos, para reconstruir cada item. Também anoto o tempo de cada etapa e o que precisa ser pedido ao dono.
+   5. **Próximos passos:** escrevo em ordem, de modo que a próxima sessão comece sem perguntar nada que já foi respondido.
+   6. **Git:** commit e push de tudo no branch de trabalho, e confirmação de que `git status` está limpo.
+   7. **Resposta ao dono:** o que ficou salvo e a mensagem pronta para colar na sessão nova.
+   - Uma sessão nova começa lendo `CLAUDE.md`, a Bíblia e o `ESTADO_DO_PROJETO.md`. Ela reconstrói o que for preciso e confere, com um frame de teste lado a lado com o original, que o resultado continua no nível da última entrega antes de avançar.
