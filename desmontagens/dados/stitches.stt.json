@@ -1,0 +1,546 @@
+{
+"modelo": "openai-whisper small.en (local, gratuito)",
+"fps": 29.97,
+"text": "When you get stitches, a doctor threads a needle through your wound and pulls it tight to close the skin. As the stitches hold the edges together, the wound becomes inflamed as new cells begin to repair the tissue. Afterwards, connective tissues and collagen start to create skin. Then, blood vessels form to nourish these developing tissues, filling in the area. And over a few weeks, the wound will have healed together and the stitches are removed.",
+"words": [
+{
+"text": "When",
+"start": 0.0,
+"end": 0.3,
+"f0": 0,
+"f1": 8
+},
+{
+"text": "you",
+"start": 0.3,
+"end": 0.54,
+"f0": 8,
+"f1": 16
+},
+{
+"text": "get",
+"start": 0.54,
+"end": 0.82,
+"f0": 16,
+"f1": 24
+},
+{
+"text": "stitches,",
+"start": 0.82,
+"end": 1.36,
+"f0": 24,
+"f1": 40
+},
+{
+"text": "a",
+"start": 1.76,
+"end": 1.9,
+"f0": 52,
+"f1": 56
+},
+{
+"text": "doctor",
+"start": 1.9,
+"end": 2.38,
+"f0": 56,
+"f1": 71
+},
+{
+"text": "threads",
+"start": 2.38,
+"end": 2.84,
+"f0": 71,
+"f1": 85
+},
+{
+"text": "a",
+"start": 2.84,
+"end": 3.1,
+"f0": 85,
+"f1": 92
+},
+{
+"text": "needle",
+"start": 3.1,
+"end": 3.36,
+"f0": 92,
+"f1": 100
+},
+{
+"text": "through",
+"start": 3.36,
+"end": 3.76,
+"f0": 100,
+"f1": 112
+},
+{
+"text": "your",
+"start": 3.76,
+"end": 4.0,
+"f0": 112,
+"f1": 119
+},
+{
+"text": "wound",
+"start": 4.0,
+"end": 4.48,
+"f0": 119,
+"f1": 134
+},
+{
+"text": "and",
+"start": 4.48,
+"end": 4.76,
+"f0": 134,
+"f1": 142
+},
+{
+"text": "pulls",
+"start": 4.76,
+"end": 5.04,
+"f0": 142,
+"f1": 151
+},
+{
+"text": "it",
+"start": 5.04,
+"end": 5.26,
+"f0": 151,
+"f1": 157
+},
+{
+"text": "tight",
+"start": 5.26,
+"end": 5.62,
+"f0": 157,
+"f1": 168
+},
+{
+"text": "to",
+"start": 5.62,
+"end": 5.98,
+"f0": 168,
+"f1": 179
+},
+{
+"text": "close",
+"start": 5.98,
+"end": 6.26,
+"f0": 179,
+"f1": 187
+},
+{
+"text": "the",
+"start": 6.26,
+"end": 6.52,
+"f0": 187,
+"f1": 195
+},
+{
+"text": "skin.",
+"start": 6.52,
+"end": 6.84,
+"f0": 195,
+"f1": 204
+},
+{
+"text": "As",
+"start": 7.14,
+"end": 7.36,
+"f0": 213,
+"f1": 220
+},
+{
+"text": "the",
+"start": 7.36,
+"end": 7.56,
+"f0": 220,
+"f1": 226
+},
+{
+"text": "stitches",
+"start": 7.56,
+"end": 7.92,
+"f0": 226,
+"f1": 237
+},
+{
+"text": "hold",
+"start": 7.92,
+"end": 8.3,
+"f0": 237,
+"f1": 248
+},
+{
+"text": "the",
+"start": 8.3,
+"end": 8.5,
+"f0": 248,
+"f1": 254
+},
+{
+"text": "edges",
+"start": 8.5,
+"end": 8.8,
+"f0": 254,
+"f1": 263
+},
+{
+"text": "together,",
+"start": 8.8,
+"end": 9.34,
+"f0": 263,
+"f1": 279
+},
+{
+"text": "the",
+"start": 9.68,
+"end": 9.74,
+"f0": 290,
+"f1": 291
+},
+{
+"text": "wound",
+"start": 9.74,
+"end": 10.12,
+"f0": 291,
+"f1": 303
+},
+{
+"text": "becomes",
+"start": 10.12,
+"end": 10.6,
+"f0": 303,
+"f1": 317
+},
+{
+"text": "inflamed",
+"start": 10.6,
+"end": 11.46,
+"f0": 317,
+"f1": 343
+},
+{
+"text": "as",
+"start": 11.46,
+"end": 11.7,
+"f0": 343,
+"f1": 350
+},
+{
+"text": "new",
+"start": 11.7,
+"end": 12.04,
+"f0": 350,
+"f1": 360
+},
+{
+"text": "cells",
+"start": 12.04,
+"end": 12.44,
+"f0": 360,
+"f1": 372
+},
+{
+"text": "begin",
+"start": 12.44,
+"end": 12.86,
+"f0": 372,
+"f1": 385
+},
+{
+"text": "to",
+"start": 12.86,
+"end": 13.1,
+"f0": 385,
+"f1": 392
+},
+{
+"text": "repair",
+"start": 13.1,
+"end": 13.52,
+"f0": 392,
+"f1": 405
+},
+{
+"text": "the",
+"start": 13.52,
+"end": 13.78,
+"f0": 405,
+"f1": 412
+},
+{
+"text": "tissue.",
+"start": 13.78,
+"end": 14.22,
+"f0": 412,
+"f1": 426
+},
+{
+"text": "Afterwards,",
+"start": 14.5,
+"end": 15.08,
+"f0": 434,
+"f1": 451
+},
+{
+"text": "connective",
+"start": 15.46,
+"end": 16.02,
+"f0": 463,
+"f1": 480
+},
+{
+"text": "tissues",
+"start": 16.02,
+"end": 16.38,
+"f0": 480,
+"f1": 490
+},
+{
+"text": "and",
+"start": 16.38,
+"end": 16.74,
+"f0": 490,
+"f1": 501
+},
+{
+"text": "collagen",
+"start": 16.74,
+"end": 17.24,
+"f0": 501,
+"f1": 516
+},
+{
+"text": "start",
+"start": 17.24,
+"end": 17.74,
+"f0": 516,
+"f1": 531
+},
+{
+"text": "to",
+"start": 17.74,
+"end": 17.96,
+"f0": 531,
+"f1": 538
+},
+{
+"text": "create",
+"start": 17.96,
+"end": 18.34,
+"f0": 538,
+"f1": 549
+},
+{
+"text": "skin.",
+"start": 18.34,
+"end": 18.88,
+"f0": 549,
+"f1": 565
+},
+{
+"text": "Then,",
+"start": 19.2,
+"end": 19.52,
+"f0": 575,
+"f1": 585
+},
+{
+"text": "blood",
+"start": 19.66,
+"end": 19.96,
+"f0": 589,
+"f1": 598
+},
+{
+"text": "vessels",
+"start": 19.96,
+"end": 20.38,
+"f0": 598,
+"f1": 610
+},
+{
+"text": "form",
+"start": 20.38,
+"end": 20.86,
+"f0": 610,
+"f1": 625
+},
+{
+"text": "to",
+"start": 20.86,
+"end": 21.2,
+"f0": 625,
+"f1": 635
+},
+{
+"text": "nourish",
+"start": 21.2,
+"end": 21.76,
+"f0": 635,
+"f1": 652
+},
+{
+"text": "these",
+"start": 21.76,
+"end": 21.94,
+"f0": 652,
+"f1": 657
+},
+{
+"text": "developing",
+"start": 21.94,
+"end": 22.48,
+"f0": 657,
+"f1": 673
+},
+{
+"text": "tissues,",
+"start": 22.48,
+"end": 23.1,
+"f0": 673,
+"f1": 692
+},
+{
+"text": "filling",
+"start": 23.42,
+"end": 23.72,
+"f0": 701,
+"f1": 710
+},
+{
+"text": "in",
+"start": 23.72,
+"end": 24.02,
+"f0": 710,
+"f1": 719
+},
+{
+"text": "the",
+"start": 24.02,
+"end": 24.22,
+"f0": 719,
+"f1": 725
+},
+{
+"text": "area.",
+"start": 24.22,
+"end": 24.68,
+"f0": 725,
+"f1": 739
+},
+{
+"text": "And",
+"start": 24.68,
+"end": 25.06,
+"f0": 739,
+"f1": 751
+},
+{
+"text": "over",
+"start": 25.06,
+"end": 25.34,
+"f0": 751,
+"f1": 759
+},
+{
+"text": "a",
+"start": 25.34,
+"end": 25.54,
+"f0": 759,
+"f1": 765
+},
+{
+"text": "few",
+"start": 25.54,
+"end": 25.72,
+"f0": 765,
+"f1": 770
+},
+{
+"text": "weeks,",
+"start": 25.72,
+"end": 26.16,
+"f0": 770,
+"f1": 784
+},
+{
+"text": "the",
+"start": 26.4,
+"end": 26.58,
+"f0": 791,
+"f1": 796
+},
+{
+"text": "wound",
+"start": 26.58,
+"end": 26.98,
+"f0": 796,
+"f1": 808
+},
+{
+"text": "will",
+"start": 26.98,
+"end": 27.24,
+"f0": 808,
+"f1": 816
+},
+{
+"text": "have",
+"start": 27.24,
+"end": 27.5,
+"f0": 816,
+"f1": 824
+},
+{
+"text": "healed",
+"start": 27.5,
+"end": 27.94,
+"f0": 824,
+"f1": 837
+},
+{
+"text": "together",
+"start": 27.94,
+"end": 28.5,
+"f0": 837,
+"f1": 854
+},
+{
+"text": "and",
+"start": 28.5,
+"end": 29.0,
+"f0": 854,
+"f1": 869
+},
+{
+"text": "the",
+"start": 29.0,
+"end": 29.12,
+"f0": 869,
+"f1": 872
+},
+{
+"text": "stitches",
+"start": 29.12,
+"end": 29.56,
+"f0": 872,
+"f1": 885
+},
+{
+"text": "are",
+"start": 29.56,
+"end": 29.94,
+"f0": 885,
+"f1": 897
+},
+{
+"text": "removed.",
+"start": 29.94,
+"end": 30.4,
+"f0": 897,
+"f1": 911
+}
+]
+}
