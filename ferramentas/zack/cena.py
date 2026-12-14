@@ -26,7 +26,7 @@ def perna():
     V = np.stack([V[:, 0], -V[:, 2], V[:, 1]], 1)  # Y para cima -> Z para cima; frente (+Z) -> -Y
     J = {k: np.array([v[0] * .1, -v[2] * .1, v[1] * .1]) for k, v in J.items()}
     # canela mais longa (proporção medida no frame 0: comprimento/largura da perna 4,6)
-    kz = J['joint-l-knee'][2]; EST = float(os.environ.get('CANELA', 1.3))
+    kz = J['joint-l-knee'][2]; EST = float(os.environ.get('CANELA', 1.12))
     m = V[:, 2] < kz; V[m, 2] = kz - (kz - V[m, 2]) * EST
     for k, v in J.items():
         if v[2] < kz: v[2] = kz - (kz - v[2]) * EST
@@ -300,7 +300,7 @@ def _mat_tecido(nome, cor, rug, escala_dobra, forca):
     L.new(ad.outputs['Value'], bm.inputs['Height']); L.new(bm.outputs['Normal'], b.inputs['Normal'])
     return m
 
-def veste(ob, REP, nome, sel, desloca, mat, espessura=0.002, achata=None):
+def veste(ob, REP, nome, sel, desloca, mat, espessura=0.002, achata=None, alisa=0):
     """Peça de roupa a partir das faces da perna: escolhe faces pela posição de repouso, empurra pela normal."""
     me = ob.data
     P = np.array([v.co[:] for v in me.vertices]); Nn = np.array([v.normal[:] for v in me.vertices])
@@ -311,6 +311,8 @@ def veste(ob, REP, nome, sel, desloca, mat, espessura=0.002, achata=None):
     m2 = bpy.data.meshes.new(nome); m2.from_pydata([tuple(q) for q in Q], [], [[mp[i] for i in f] for f in faces])
     m2.polygons.foreach_set('use_smooth', [True] * len(m2.polygons))
     o = bpy.data.objects.new(nome, m2); bpy.context.scene.collection.objects.link(o)
+    if alisa:
+        sm = o.modifiers.new('alisa', 'SMOOTH'); sm.factor = 1.0; sm.iterations = alisa
     so = o.modifiers.new('esp', 'SOLIDIFY'); so.thickness = espessura; so.offset = 1
     sb = o.modifiers.new('sub', 'SUBSURF'); sb.levels = 1; sb.render_levels = 2
     m2.materials.append(mat)
@@ -318,7 +320,7 @@ def veste(ob, REP, nome, sel, desloca, mat, espessura=0.002, achata=None):
 
 def roupas(ob, REP, J):
     kz = J['joint-l-knee'][2]; az = J['joint-l-ankle'][2]
-    bainha = kz + float(os.environ.get('BAINHA', 0.035))
+    bainha = kz + float(os.environ.get('BAINHA', -0.005))
     # bermuda lilás-acinzentada (#DCCDD5 no original), larga na barra
     mb = _mat_tecido('bermuda', (0.50, 0.45, 0.58), 0.85, 9, 0.9)
     veste(ob, REP, 'bermuda', lambda r: r[2] > bainha,
@@ -328,7 +330,32 @@ def roupas(ob, REP, J):
     veste(ob, REP, 'meia', lambda r: az - 0.05 < r[2] < az + 0.065, lambda r: 0.0028, mm, 0.0015)
     # tênis branco: pé inflado, sola achatada no chão
     mt = _mat_tecido('tenis', (0.80, 0.80, 0.78), 0.55, 30, 0.15)
-    veste(ob, REP, 'tenis', lambda r: r[2] < az - 0.02, lambda r: 0.011 if r[2] > 0.02 else 0.016, mt, 0.004)
+    # sola: faixa bege-acinzentada na base (altura no repouso < 2,8 cm)
+    nt = mt.node_tree; N = nt.nodes
+    at = N.new('ShaderNodeAttribute'); at.attribute_name = 'sola'
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['A'].default_value = (0.80, 0.80, 0.78, 1); mx.inputs['B'].default_value = (0.62, 0.58, 0.52, 1)
+    nt.links.new(at.outputs['Fac'], mx.inputs['Factor']); nt.links.new(mx.outputs['Result'], N['Principled BSDF'].inputs['Base Color'])
+    me = ob.data
+    P = np.array([v.co[:] for v in me.vertices]); Nn = np.array([v.normal[:] for v in me.vertices])
+    for lado in (1, -1):
+        idx = np.where((REP[:, 2] < az - 0.015) & (REP[:, 0] * lado > 0))[0]
+        Q = P[idx] + Nn[idx] * 0.012
+        bm = bmesh.new()
+        vs = [bm.verts.new(tuple(q)) for q in Q]
+        bmesh.ops.convex_hull(bm, input=vs)
+        for v in [v for v in bm.verts if not v.link_faces]: bm.verts.remove(v)
+        m2 = bpy.data.meshes.new('tenis'); bm.to_mesh(m2); bm.free()
+        # altura de repouso de cada vértice do casco = a do vértice do pé mais próximo
+        H = np.array([v.co[:] for v in m2.vertices])
+        from scipy.spatial import cKDTree
+        _, j = cKDTree(Q).query(H)
+        so = m2.attributes.new('sola', 'FLOAT', 'POINT')
+        so.data.foreach_set('value', (REP[idx][j, 2] < 0.028).astype(np.float32))
+        m2.polygons.foreach_set('use_smooth', [True] * len(m2.polygons))
+        o = bpy.data.objects.new('tenis', m2); bpy.context.scene.collection.objects.link(o)
+        rm = o.modifiers.new('re', 'REMESH'); rm.mode = 'SMOOTH'; rm.octree_depth = 6
+        sb = o.modifiers.new('sub', 'SUBSURF'); sb.levels = 1; sb.render_levels = 2
+        m2.materials.append(mt)
 
 # ---------------------------------------------------------------- câmera, luz, mundo
 def mundo():
@@ -418,12 +445,30 @@ def resolve_camera(cam, sup, C0, ex, ey, nn):
             r['cx0'] += d[0] / r['esc']; r['cy0'] += d[1] / r['esc']
         K.append(r['esc'] / r0['esc']); DX.append(r['cx0'] - r0['cx0']); DY.append(r['cy0'] - r0['cy0'])
         print(f, round(K[-1], 3), round(DX[-1], 1), round(DY[-1], 1), flush=True)
+    # fim (780-929): régua = extremos da cicatriz
+    CIC = json.load(open(f'{RAIZ}/desmontagens/dados/stitches_cicatriz.json'))['frames']
+    from bpy_extras.object_utils import world_to_camera_view
+    for fk in sorted(CIC, key=int):
+        f = int(fk); a = np.array(CIC[fk], float); r = dict(CAM[f]); r0 = dict(r)
+        for _ in range(10):
+            poe_camera(cam, f, C0, ex, ey, nn, r); bpy.context.view_layer.update()
+            b = []
+            for vv in (FE.V_TOPO - 0.004, FE.V_BASE + 0.004):
+                q = world_to_camera_view(sc, cam, sup.ponto(float(FE.centro_u(vv)), float(vv), 0.0))
+                b.append((q.x * 1080, (1 - q.y) * 1920))
+            b = np.array(b)
+            r['esc'] *= np.hypot(*(a[1] - a[0])) / np.hypot(*(b[1] - b[0]))
+            dd = (b - a).mean(0); r['cx0'] += dd[0] / r['esc']; r['cy0'] += dd[1] / r['esc']
+        fs.append(f); K.append(r['esc'] / r0['esc']); DX.append(r['cx0'] - r0['cx0']); DY.append(r['cy0'] - r0['cy0'])
+        print(f, round(K[-1], 3), round(DX[-1], 1), round(DY[-1], 1), flush=True)
     fs = np.array(fs); n = len(CAM)
     def suaviza(a, neutro):
-        a = gaussian_filter1d(median_filter(np.array(a), 9, mode='nearest'), 3, mode='nearest')
+        a = np.array(a, float); m = fs <= 730
+        a[m] = gaussian_filter1d(median_filter(a[m], 9, mode='nearest'), 3, mode='nearest')
+        m2 = ~m   # leituras à mão da cicatriz: curva suave de 2º grau (a câmera do original recua sem tremer)
+        a[m2] = np.polyval(np.polyfit(fs[m2], a[m2], 2), fs[m2])
         tudo = np.interp(np.arange(n), fs, a)
-        # fora da régua volta ao encadeado: entra entre 60 e 100, sai entre 730 e 790
-        w = np.clip((np.arange(n) - 60) / 40, 0, 1) * np.clip((790 - np.arange(n)) / 60, 0, 1)
+        w = np.clip((np.arange(n) - 60) / 40, 0, 1)   # antes do 60 vale o encadeado (frame 0 calibrado pela silhueta)
         return neutro + (tudo - neutro) * w
     k, dx, dy = suaviza(K, 1.0), suaviza(DX, 0.0), suaviza(DY, 0.0)
     json.dump({'nota': 'correção da câmera encadeada pela régua dos pontos: esc*k, cx0+dx, cy0+dy (px do frame 0)',

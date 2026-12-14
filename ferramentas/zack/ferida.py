@@ -35,7 +35,7 @@ def estado(f):
     """Parâmetros de cada fase no frame f."""
     s = {}
     # meia abertura do corte (m)
-    s['abre'] = 0.0024 * (1 - suave(f, 108, 158)) + 0.0011 + 0.0006 * suave(f, 448, 530) * (1 - suave(f, 700, 770)) \
+    s['abre'] = 0.0031 * (1 - suave(f, 108, 158)) + 0.0011 + 0.0006 * suave(f, 448, 530) * (1 - suave(f, 700, 770)) \
                 - 0.0011 * suave(f, 700, 900)
     s['fundo'] = 0.0006 * (1 - suave(f, 108, 158)) + 0.0007
     s['incha'] = suave(f, 298, 440) * (1 - 0.7 * suave(f, 700, 800)) * (1 - suave(f, 800, 925))
@@ -145,6 +145,7 @@ def mapas(f):
         cic = np.array([0.80, 0.38, 0.40])
         rgb = rgb * (1 - k) + cic * k; al = np.maximum(al, k[..., 0])
     al = al * _BORDA
+    H = H * _BORDA   # de novo: o relevo dos vasos entra depois e vazava pela borda (EXTEND) como um sulco reto
     return H.astype(np.float32), np.clip(rgb, 0, 1), np.clip(al, 0, 1)
 
 def pontos(f):
