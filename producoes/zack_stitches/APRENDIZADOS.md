@@ -42,3 +42,23 @@ Estilo: render 3D quase fotográfico, um plano só (930 frames a 29,97 fps), câ
 - O original mostra gomos já fortes no frame 340. Eles são rosados (~200,80,95), têm borda nítida, alargam entre os pontos e têm um halo amarelado.
 - Correção: incha = suave(300,345); máscara exp(-(du/larg)^6), com larg mais larga entre os pontos; cor (0.72,0.20,0.28); halo (0.86,0.62,0.32).
 - Lição: antes do render longo, conferir lado a lado um frame de cada fase (não só os frames de câmera).
+
+## 16. Avaliação do dono do corte de 15 s: "não ficou um movimento fluido"
+Comparação frame a frame dos frames 0–23, original × recriação:
+- **Original:** o fio é um único fio contínuo. A ponta percorre a ferida: cruza por cima, entra na pele e sai embaixo.
+  - Cada ponto é desenhado progressivamente, em cerca de 4–5 frames.
+  - A sobra do fio pende em curva e balança.
+  - No frame 23 já há 4 cruzamentos.
+- **Recriação:** cada ponto aparece inteiro de uma vez a cada 7,3 frames (`n_pontos` inteiro), e a alça surge já no tamanho final.
+  - A sobra do fio é uma reta parada.
+  - No frame 23 há só 2 cruzamentos.
+- **Causa:** do levantamento, medi a posição dos pontos e a câmera, mas não o item 9 (tempo de cada gesto) para o fio. Conferi frames isolados, nunca a sequência em movimento.
+- **Regra:**
+  - Todo objeto animado precisa da trajetória medida frame a frame (aqui, a ponta do fio).
+  - A prova lado a lado inclui uma tira de frames consecutivos, não só frames soltos.
+
+Outras diferenças, com a causa de cada uma:
+- **Alças brancas e grossas:** a espessura do fio não foi medida em px em relação ao passo entre os pontos. O material é branco, com SSS. No original o fio é mais fino, cinza-azulado, e as alças de trás ficam na sombra.
+- **Pelos sobre os gomos:** o sistema de pelos cobre a pele inteira, sem máscara da ferida. No original não há pelo no tecido inchado.
+- **Gomos claros e uniformes:** a cor é chapada, com 2,5% de ruído. No original há relevo irregular, base vermelha mais escura e brilho úmido.
+- **Ferida no início:** no original é estreita, escura e úmida, com reflexos. A recriação é larga, vermelha e fosca.
