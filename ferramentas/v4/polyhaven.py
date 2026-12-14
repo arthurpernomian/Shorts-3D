@@ -26,3 +26,16 @@ if __name__ == '__main__':
     for n in sys.argv[1:]:
         try: print(n, baixa(n))
         except Exception as e: print(n, 'ERRO', e)
+
+def textura(nome, res='2k'):
+    """Baixa uma textura PBR do Poly Haven (cor, normal GL, aspereza) em _trab/ph/tex/<nome>/; devolve os caminhos."""
+    pasta = f'{DEST}/tex/{nome}'; os.makedirs(pasta, exist_ok=True)
+    out = {}
+    info = None
+    for chave, mapa in (('cor', 'Diffuse'), ('normal', 'nor_gl'), ('aspereza', 'Rough')):
+        arq = f'{pasta}/{nome}_{mapa}_{res}.jpg'
+        if not os.path.exists(arq):
+            info = info or json.load(_get(f'https://api.polyhaven.com/files/{nome}'))
+            _salva(info[mapa][res]['jpg']['url'], arq)
+        out[chave] = arq
+    return out

@@ -84,16 +84,40 @@ def chao():
     nt.links.new(tc.outputs['Object'], nz.inputs['Vector']); nt.links.new(tc.outputs['Object'], nz2.inputs['Vector'])
     nt.links.new(nz2.outputs['Fac'], mix.inputs[0]); nt.links.new(nz.outputs['Fac'], mix.inputs[2])
     nt.links.new(mix.outputs[0], cr.inputs['Fac']); nt.links.new(cr.outputs['Color'], b.inputs['Base Color'])
-    atr = nt.nodes.new('ShaderNodeAttribute'); atr.attribute_name = 'fundo'
+    # fundo da vala escuro pela profundidade (z abaixo de −6 cm); o atributo de malha não chegava ao render no Blender 5
+    sxyz = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sxyz.inputs['Vector'])
+    atr = nt.nodes.new('ShaderNodeMapRange'); atr.inputs['From Min'].default_value = -0.06; atr.inputs['From Max'].default_value = -0.09
+    nt.links.new(sxyz.outputs['Z'], atr.inputs['Value'])
     esc = nt.nodes.new('ShaderNodeMix'); esc.data_type = 'RGBA'; esc.blend_type = 'MULTIPLY'
-    esc.inputs[7].default_value = (0.25, 0.2, 0.18, 1)
-    nt.links.new(atr.outputs['Fac'], esc.inputs['Factor']); nt.links.new(cr.outputs['Color'], esc.inputs[6]); nt.links.new(esc.outputs[2], b.inputs['Base Color'])
+    esc.inputs[7].default_value = (0.10, 0.055, 0.035, 1)   # vala: marrom quase preto, como no original
+    nt.links.new(atr.outputs['Result'], esc.inputs['Factor'])
+    # paredes da vala: terra revirada marrom-avermelhada (lida no original), entre 0,5 e 3 cm de fundura
+    par = nt.nodes.new('ShaderNodeMapRange'); par.inputs['From Min'].default_value = -0.005; par.inputs['From Max'].default_value = -0.03
+    nt.links.new(sxyz.outputs['Z'], par.inputs['Value'])
+    pm = nt.nodes.new('ShaderNodeMix'); pm.data_type = 'RGBA'; pm.blend_type = 'MULTIPLY'; pm.inputs[7].default_value = (0.95, 0.62, 0.48, 1)
+    nt.links.new(par.outputs['Result'], pm.inputs['Factor']); nt.links.new(esc.outputs[2], b.inputs['Base Color'])
     bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.25
     nt.links.new(nz2.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
-    # chão distante, 1 cm abaixo; a faixa larga em volta do caminho cobre tudo o que a câmera vê de perto
-    bpy.ops.mesh.primitive_plane_add(size=800, location=(0, 100, -0.01)); pl = bpy.context.object; pl.name = 'chao'; pl.data.materials.append(m_terra)
+    # textura real de terra (Poly Haven, CC0): manchas, pedrinhas e relevo; ~3 m por repetição, misturada à cor medida
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import polyhaven
+    T = polyhaven.textura('forest_ground_04')
+    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / 3.0, 1 / 3.0, 1 / 3.0)
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    def img(arq, cor=True):
+        n = nt.nodes.new('ShaderNodeTexImage'); n.image = bpy.data.images.load(arq)
+        if not cor: n.image.colorspace_settings.name = 'Non-Color'
+        nt.links.new(mp.outputs['Vector'], n.inputs['Vector']); return n
+    tcor, tnor, trou = img(T['cor']), img(T['normal'], False), img(T['aspereza'], False)
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'OVERLAY'; mx.inputs['Factor'].default_value = 0.22
+    nt.links.new(cr.outputs['Color'], mx.inputs[6]); nt.links.new(tcor.outputs['Color'], mx.inputs[7])
+    nt.links.new(mx.outputs[2], pm.inputs[6]); nt.links.new(pm.outputs[2], esc.inputs[6])     # terra → parede → fundo
+    nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = 0.15
+    nt.links.new(tnor.outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs['Normal'], bump.inputs['Normal'])
+    nt.links.new(trou.outputs['Color'], b.inputs['Roughness'])
+    # chão distante, 13 cm abaixo (fora do alcance da câmera); a faixa larga em volta do caminho cobre tudo o que a câmera vê de perto
+    bpy.ops.mesh.primitive_plane_add(size=800, location=(0, 100, -0.13)); pl = bpy.context.object; pl.name = 'chao'; pl.data.materials.append(m_terra)   # abaixo do fundo da vala: a -0,01 ele tampava a vala
     me = bpy.data.meshes.new('corredor'); u = np.linspace(SEG[0], SEG[-1] + 70, NU)
-    vf = np.linspace(-0.35, 0.35, 57); vg = 0.35 * np.exp(np.linspace(0, math.log(40 / 0.35), 30))[1:]
+    vf = np.linspace(-0.35, 0.35, 141); vg = 0.35 * np.exp(np.linspace(0, math.log(40 / 0.35), 30))[1:]
     v = np.concatenate([-vg[::-1], vf, vg])
     nv = len(v); faces = []
     for i in range(NU - 1):
@@ -107,30 +131,62 @@ def chao():
     extra = np.maximum(u - SEG[-1], 0); base += t[:, None, :] * extra[:, None, None]
     return ob, base.reshape(-1, 2), u, v, m_terra
 
+INICIO_SULCO = 47    # medido no original: no 44 a bomba ainda rola no chão plano; no 52 a vala já aparece atrás dela
+
 def sulco(corr, base, u, v, s_bomba):
-    """Perfil do sulco atrás da bomba: canal fundo do tamanho da bomba, bordas levantadas, terra revirada."""
-    w = RB * 1.25; prof = RB * 1.3
+    """Vala medida no original: estreita (~0,8 do raio da bomba de cada lado), funda, de paredes quase verticais e em
+    degraus (blocos com largura e fundura próprias), borda levantada e viva; só existe onde a bomba já passou, depois do 47."""
+    blk = np.floor(u / (RB * 1.7)).astype(int); rr = np.random.default_rng(11).random((blk.max() + 2, 2))
+    bw = (0.88 + 0.24 * rr[blk, 0])[:, None]; bd = (0.85 + 0.3 * rr[blk, 1])[:, None]
+    w = RB * 0.4 * bw; prof = RB * 1.15 * bd   # meia-largura medida no original, comparando lado a lado nos frames 56, 70 e 104
     av = np.abs(v)[None, :]
-    canal = -prof * np.clip(1 - (av / w) ** 2, 0, 1) ** 0.6
-    borda = RB * 0.35 * np.exp(-((av - w * 1.35) / (RB * 0.45)) ** 2)
-    ruido = 0.0
-    atras = np.clip((s_bomba - u) / 0.12, 0, 1)[:, None]            # só existe onde a bomba já passou
-    frente = np.exp(-((u[:, None] - s_bomba) / (RB * 0.9)) ** 2) * 0.0
-    z = (canal + borda + ruido) * atras + frente
+    canal = -prof * np.clip(1 - (av / w) ** 10, 0, 1)
+    borda = RB * 0.12 * np.exp(-((av - w * 1.15) / (RB * 0.12)) ** 2)
+    atras = np.clip((s_bomba - RB * 0.4 - u) / 0.05, 0, 1)[:, None] * (u >= S_F[INICIO_SULCO])[:, None]
+    z = (canal + borda) * atras
     co = np.zeros((len(u) * len(v), 3)); co[:, :2] = base; co[:, 2] = z.ravel()
     corr.data.vertices.foreach_set('co', co.ravel())
-    at = corr.data.attributes.get('fundo') or corr.data.attributes.new('fundo', 'FLOAT', 'POINT')
-    at.data.foreach_set('value', np.clip(-z / prof, 0, 1).ravel().astype(np.float32)); corr.data.update()
+    corr.data.update()
+    for tr, ut in TORROES: tr.hide_render = not (ut < s_bomba - RB)
+
+TORROES = []
+def torroes(n=90):
+    """Terra revirada: torrões pequenos dos dois lados da vala, que aparecem quando a bomba passa."""
+    m = mat_simples('torrao', (0.11, 0.07, 0.05), rough=0.9); rng = np.random.default_rng(5)
+    us = rng.uniform(S_F[INICIO_SULCO], S_F[104], n)
+    for k, uu in enumerate(us):
+        lado = rng.choice((-1, 1)); vv = lado * (RB * 0.85 + rng.exponential(RB * 1.6))
+        p, t = no_caminho(np.array([uu])); p, t = p[0], t[0]; nrm = np.array([-t[1], t[0]])
+        r = RB * rng.uniform(0.06, 0.18)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=r, location=(*(p + nrm * vv), r * 0.4))
+        o = bpy.context.object; o.scale = (1, rng.uniform(0.6, 1), rng.uniform(0.5, 0.8)); o.rotation_euler = tuple(rng.uniform(0, 3, 3))
+        o.data.materials.append(m); TORROES.append((o, uu))
 
 # ------------------------------------------------------------------ bomba
 def bomba():
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=RB, segments=48, ring_count=24); b = bpy.context.object; b.name = 'bomba'
-    bpy.ops.object.shade_smooth()
-    m = mat_simples('bomba', (0.05, 0.05, 0.06), rough=0.16, metal=0.85); b.data.materials.append(m)
-    bpy.ops.mesh.primitive_cylinder_add(radius=RB * 0.3, depth=RB * 0.3, location=(0, 0, RB * 1.0)); tampa = bpy.context.object
-    tampa.data.materials.append(m); tampa.parent = b
-    bpy.ops.mesh.primitive_cylinder_add(radius=RB * 0.07, depth=RB * 0.6, location=(0, 0, RB * 1.35)); pav = bpy.context.object
-    pav.data.materials.append(mat_simples('pavio', (0.45, 0.33, 0.2))); pav.parent = b
+    """Bomba do original: ferro escuro brilhante, facetada e amassada, com uma placa quadrada rebitada na lateral."""
+    bpy.ops.mesh.primitive_ico_sphere_add(radius=RB, subdivisions=3); b = bpy.context.object; b.name = 'bomba'
+    tx = bpy.data.textures.new('amassado', 'CLOUDS'); tx.noise_scale = 0.35
+    dm = b.modifiers.new('amassa', 'DISPLACE'); dm.texture = tx; dm.strength = RB * 0.06; dm.mid_level = 0.5
+    m = bpy.data.materials.new('ferro'); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']
+    bs.inputs['Metallic'].default_value = 0.85
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 14; nz.inputs['Detail'].default_value = 6
+    cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (0.025, 0.025, 0.03, 1); cr.color_ramp.elements[1].color = (0.09, 0.08, 0.075, 1)
+    nt.links.new(nz.outputs['Fac'], cr.inputs['Fac']); nt.links.new(cr.outputs['Color'], bs.inputs['Base Color'])
+    rg = nt.nodes.new('ShaderNodeMapRange'); rg.inputs['To Min'].default_value = 0.22; rg.inputs['To Max'].default_value = 0.5
+    nt.links.new(nz.outputs['Fac'], rg.inputs['Value']); nt.links.new(rg.outputs['Result'], bs.inputs['Roughness'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.15
+    nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], bs.inputs['Normal'])
+    b.data.materials.append(m)
+    # placa quadrada encostada na lateral, com 4 rebites
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(RB * 0.97, 0, 0)); pl = bpy.context.object
+    pl.scale = (RB * 0.07, RB * 0.62, RB * 0.62); pl.rotation_euler = (0.6, 0, 0); pl.data.materials.append(m); pl.parent = b
+    bv = pl.modifiers.new('chanfro', 'BEVEL'); bv.width = RB * 0.03; bv.segments = 2
+    for sy in (-1, 1):
+        for sz in (-1, 1):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=RB * 0.05, location=(RB * 1.02, 0, 0)); rb = bpy.context.object
+            rb.parent = pl; rb.location = (0.6, sy * 0.36, sz * 0.36); rb.scale = (1 / (RB * 0.07), 1 / (RB * 0.62), 1 / (RB * 0.62))   # desfaz a escala da placa
+            rb.data.materials.append(m)
     return b
 
 # ------------------------------------------------------------------ acampamento
@@ -283,7 +339,7 @@ def main():
     saida = a[a.index('--saida') + 1] if '--saida' in a else f'{RAIZ}/_trab/v4/p2'
     os.makedirs(saida, exist_ok=True)
     limpa(); render_cfg(res, amostras)
-    corr, base, u, v, _ = chao(); b = bomba(); acampamento(); capim(); fundo(); luzes(); cam = camera()
+    corr, base, u, v, _ = chao(); b = bomba(); torroes(); acampamento(); capim(); fundo(); luzes(); cam = camera()
     if '--salva' in a: bpy.ops.wm.save_as_mainfile(filepath=f'{saida}/cena2.blend')
     L = bpy.data.objects['fogo_luz']
     for f in range(f0, f1 + 1, passo):

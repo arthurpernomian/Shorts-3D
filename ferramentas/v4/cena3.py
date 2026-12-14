@@ -268,7 +268,7 @@ def main():
     C2.limpa(); C2.render_cfg(res, am)
     # o capim também fica longe do caminho da grua (128–140), senão um tufo gigante entra na frente da câmera
     C2.CAMS_XY = np.vstack([C2.CAMS_XY, np.array([catmull(f)[:2] for f in range(128, 141)])])
-    corr, base, u, v, _ = C2.chao(); b = C2.bomba(); C2.acampamento(); C2.capim()
+    corr, base, u, v, _ = C2.chao(); b = C2.bomba(); C2.torroes(); C2.acampamento(); C2.capim()
     C2.sulco(corr, base, u, v, C2.S_F[104]); C2.poe_bomba(b, 104)
     terreno(); morros(); exercito(); campos_e_vila(); muralha(); mundo()
     # milhares de pontinhos emissivos não precisam ser amostrados como luz (era o que deixava o frame em ~3.5 min)
