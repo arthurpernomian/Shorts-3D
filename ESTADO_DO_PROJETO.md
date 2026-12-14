@@ -2,7 +2,7 @@
 
 **Leia este arquivo logo depois do `CLAUDE.md` e da Bíblia, antes de qualquer trabalho.** Ele é reescrito no fim de cada sessão e diz onde o projeto parou, o que foi decidido e como continuar sem perder qualidade.
 
-Última atualização: 14/12/2026 · branch `claude/cool-cray-m6w62s` · último trabalho: pele dos personagens no padrão aprovado (v4.1) e Bíblia 2.3.
+Última atualização: 14/12/2026 · branch `claude/cool-cray-m6w62s` · último trabalho: recriação de "How Stitches Work" (Zack D Films), render completo.
 
 ---
 
@@ -19,6 +19,9 @@
 | **Pernas dos bonecos retas** (sem joelho dobrado) | Avaliação do dono do v4.1: "a perna dos bonecos está torta" | a aplicar em `ferramentas/v4/boneco.py` (`membro()`) quando o samurai for retomado |
 | **Próximos prompts de personagem: cabeça menor e tronco um pouco maior** | Pedido do dono depois do v4.1 | `producoes/samurai15/PROMPTS_CHATGPT_v3.md` (nota no topo) |
 | Vocabulário: sempre "frame" e "frame a frame" | Regra do dono | `CLAUDE.md`, regra 1 |
+| Zack D Films: recriar **"How Stitches Work"** (dos 4 vídeos no Drive, pasta 1BLVgwFG6Ha8AR53TD_490796g0VUqPUb) | Quase sem gente: dá para fazer inteiro no Blender com perna CC0; os outros 3 exigem humanos inteiros realistas | `producoes/zack_stitches/METODO.md` |
+| Zack: **Blender, perna MakeHuman CC0, câmera encadeada corrigida pela régua dos pontos e da cicatriz, ferida por mapas frame a frame, composição 2D com cor casada ao original** | Cobre todos os sinais medidos (Estudo D) | `ferramentas/zack/`, `producoes/zack_stitches/APRENDIZADOS.md` |
+| Zack: lado a lado com o **áudio do original**; narração própria só com permissão (TTS pago) ou voz do dono | Regra dos créditos | `producoes/zack_stitches/METODO.md` |
 
 ## 2. Situação atual
 
@@ -30,6 +33,17 @@
   2. Vale de luzes ao fundo do voo (plano 3): faixa clara em vez de cintilado esparso subindo até as montanhas.
   3. Adereços da tenda mais simples que os do original (armadura, biombo, braseiros).
   4. Áudio da recriação só tem música e efeitos: a narração precisaria de TTS pago (pedir permissão antes).
+
+**Zack D Films · "How Stitches Work" (em andamento, 14/12).**
+- Levantamento frame a frame completo (`desmontagens/zack_stitches.md`, dados em `desmontagens/dados/stitches_*.json`).
+- Frames de prova conferidos lado a lado: 0, 110, 175, 240, 330, 470, 540, 620, 700, 780, 840, 900 e 929.
+- Render completo disparado: `_trab/zack/final/` (540×960, 16 amostras).
+- O que ainda difere do original:
+  1. Tênis simplificado (casco liso, sem cadarço nem costura).
+  2. Alças do fio no frame 110 mais regulares que as do original.
+  3. Pele dos planos abertos mais rosada e lisa (a composição compensa parte disso).
+  4. Tecido escuro do frame 700 mais suave que o granulado do original.
+  5. Sem narração própria.
 
 ## 3. Mapa do trabalho
 
@@ -66,10 +80,22 @@ Antes de rodar, confira os argumentos aceitos no `main()` de cada script.
 
 **Tempos medidos (14/12, 4 núcleos):** ambiente ~2 min; modelos do Poly Haven ~1 min; um frame de teste por plano: p1 ~12 s, p2 ~20 s, p3 ~5 min cada (montagem), p5 ~30 s. O `cena5.py` aceita `--passo N`. Os recortes da pele (`_trab/v4/pele/`) se refazem sozinhos no primeiro uso. Para comparar com o boneco liso antigo, use `PELE=0` antes do compositor.
 
+### Zack D Films (fora do git: `_videos/zack/`, `_trab/frames/zack_stitches/`, `_trab/audio/stitches/`, `_trab/mh/`, `_trab/zack/`)
+1. Vídeo: baixar do Drive do dono (id 1KslH6Bk6ZPlN7ikvJEjFWj9Wd1A9n9DT) para `_videos/zack/stitches.mp4`.
+2. Frames: `mkdir -p _trab/frames/zack_stitches && ffmpeg -i _videos/zack/stitches.mp4 -start_number 0 -q:v 2 _trab/frames/zack_stitches/%05d.jpg` (930 frames).
+3. Ambiente: venv do Blender como no samurai, mais `/tmp/blend/bin/pip install scipy`. Áudio: `pip install demucs openai-whisper librosa`. O MakeHuman baixa sozinho em `_trab/mh/` no primeiro uso.
+4. Câmera: os dados já estão no git (`stitches_camera.json`, `stitches_camera_ajuste.json`, `stitches_silhueta.json`). Para refazer a correção:
+   - `python3 ferramentas/zack/regua.py`
+   - `RESOLVE=1 SEM_AJUSTE=1 PELOS=0 ROUPA=0 /tmp/blend/bin/python ferramentas/zack/cena.py 0 0`
+5. Render: `/tmp/blend/bin/python ferramentas/zack/cena.py 0 929 --res 540 --amostras 16 --saida _trab/zack/final`. Leva ~4 h; um teste rápido é `--frames 0,470,900 --res 270 --amostras 12`.
+6. Composição: `python3 ferramentas/zack/compoe.py _trab/zack/final _trab/zack/comp`.
+7. Vídeo e lado a lado: veja `ferramentas/zack/video.sh`.
+
 ## 5. Próximos passos
 
 - Mostrar ao dono o antes e o depois da pele e esperar a aprovação.
 - Com o vídeo original em `_videos/`, extrair os frames (passo 2) e montar o lado a lado de cada frame de teste.
 - Ler a avaliação do dono sobre o lado a lado v4.1 e ajustar o que ele apontar (candidatos: vala do plano 2 mais suave, luz noturna na roupa e no cabelo).
 - Se o dono quiser os personagens mais integrados à luz da noite, testar um tom leve da cena só na roupa e no cabelo (o rosto continua branco).
-- Próxima recriação: aplicar o Estudo D desde o início (levantamento → `METODO.md` → câmera → prova de um plano → vídeo inteiro).
+- Zack: terminar o render, compor, montar `entrega/zack/stitches_recriacao.mp4` e o lado a lado (áudio do original) e enviar ao dono.
+- Zack: ler a avaliação do dono e atacar as diferenças listadas na seção 2.
