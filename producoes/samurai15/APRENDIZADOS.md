@@ -88,7 +88,7 @@
 - **Regra:** o código controla pose, rosto e membros (o que precisa ser frame a frame). A aparência (cabelo, chapéu, roupa, textura, contorno) vem das imagens aprovadas.
 - **Como funciona:** `pele.py` tira o verde, separa cada personagem e mede três coisas: o rosto (círculo ajustado às bordas da metade de baixo do rosto branco; o cabelo cobre a de cima), a linha do pescoço (a mais estreita entre 35% e 70% da altura) e a base do corpo (a largura cai à metade, onde começam as pernas desenhadas na imagem, que são cortadas).
   - A cabeça vai para o centro da cabeça medido, na escala em que o rosto mede `d`.
-  - O corpo vai de 0,42 `d` até o quadril medido (proporção do original), com a largura limitada pela medida.
+  - O corpo vai de 0,42 `d` até o quadril medido, com a largura medida no original (`larg` do ELENCO, ~0,7–0,8 `d`). Uma folga de 25% na largura deixou o corpo em forma de ovo, 37% mais largo que a cápsula do original (frame 230): a largura vem exata.
   - De costas não há rosto: ajusta-se um círculo à bola do cabelo, que fica cerca de 12% maior que o rosto.
   - A imagem espelha quando o personagem olha para a esquerda.
   - Medidas e recortes ficam em `_trab/v4/pele/`; a conferência é `python3 ferramentas/v4/pele.py`.

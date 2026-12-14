@@ -123,7 +123,7 @@ def desenha_corpo(c, nome, vista, cab, d, ang, larg, quadril, espelha):
     _, img, M = P; cx, cy, r = M['rosto']
     topo, fim = 0.42 * d, (quadril + 0.06) * d
     sy = (fim - topo) / (M['base'] - M['pescoco'])
-    sx = min(sy, larg * d * 1.25 / M['larg_corpo'])      # não deixa o corpo mais largo que o medido (com folga do contorno)
+    sx = larg * d / M['larg_corpo']                     # largura medida no original (frame 230: corpo 0,70 d, cápsula mais alta que larga)
     c.save(); c.translate(*cab); c.rotate(ang); c.translate(0, topo); c.scale(-sx if espelha else sx, sy)
     c.translate(-M['xc_corpo'], -M['pescoco']); c.drawImage(img, 0, 0, AMOSTRA); c.restore(); return True
 
