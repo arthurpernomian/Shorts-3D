@@ -8,6 +8,7 @@ from mathutils import Vector, Matrix, Euler
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import mh
+import ferida as FE
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 
 CAM = json.load(open(f'{RAIZ}/desmontagens/dados/stitches_camera.json'))['frames']
@@ -84,10 +85,86 @@ def material_pele(ob):
     L.new(vo.outputs['Distance'], ad.inputs[0]); L.new(n3.outputs['Fac'], ad.inputs[1])
     bm = N.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = 0.35; bm.inputs['Distance'].default_value = 0.0004
     L.new(ad.outputs['Value'], bm.inputs['Height']); L.new(bm.outputs['Normal'], b.inputs['Normal'])
+    # ---- corte: mapas de cor e relevo projetados pelo objeto vazio 'ferida'
+    tf = N.new('ShaderNodeTexCoord'); tf.name = 'tc_ferida'
+    sx = N.new('ShaderNodeSeparateXYZ'); L.new(tf.outputs['Object'], sx.inputs[0])
+    def lin(x, esc):
+        a1 = N.new('ShaderNodeMath'); a1.operation = 'MULTIPLY_ADD'; a1.inputs[1].default_value = esc; a1.inputs[2].default_value = 0.5
+        L.new(x, a1.inputs[0]); return a1.outputs[0]
+    cx = N.new('ShaderNodeCombineXYZ')
+    L.new(lin(sx.outputs['X'], 1 / (2 * FE.UM)), cx.inputs['X']); L.new(lin(sx.outputs['Y'], 1 / (2 * FE.VM)), cx.inputs['Y'])
+    ic = N.new('ShaderNodeTexImage'); ic.name = 'img_cor'; ic.extension = 'EXTEND'; ic.interpolation = 'Cubic'
+    ih = N.new('ShaderNodeTexImage'); ih.name = 'img_alt'; ih.extension = 'EXTEND'; ih.interpolation = 'Cubic'
+    L.new(cx.outputs[0], ic.inputs['Vector']); L.new(cx.outputs[0], ih.inputs['Vector'])
+    mc = N.new('ShaderNodeMix'); mc.data_type = 'RGBA'
+    L.new(ic.outputs['Alpha'], mc.inputs['Factor']); L.new(mv.outputs['Result'], mc.inputs['A']); L.new(ic.outputs['Color'], mc.inputs['B'])
+    L.new(mc.outputs['Result'], b.inputs['Base Color'])
+    mr2 = N.new('ShaderNodeMapRange'); mr2.inputs['To Min'].default_value = 0.42; mr2.inputs['To Max'].default_value = 0.22
+    L.new(ic.outputs['Alpha'], mr2.inputs['Value']); L.new(mr2.outputs['Result'], b.inputs['Roughness'])
+    dp = N.new('ShaderNodeDisplacement'); dp.inputs['Midlevel'].default_value = 0.5; dp.inputs['Scale'].default_value = 0.006
+    L.new(ih.outputs['Color'], dp.inputs['Height']); L.new(dp.outputs[0], N['Material Output'].inputs['Displacement'])
+    m.displacement_method = 'DISPLACEMENT'
     ob.data.materials.append(m)
     return m
 
-def pelos(ob, J, n=int(os.environ.get('NPELOS', 30000)), semente=3):
+def mapas_frame(f, pasta):
+    import cv2
+    H, rgb, al = FE.mapas(f)
+    hv = (np.clip((H + 0.003) / 0.006, 0, 1) * 65535).astype(np.uint16)
+    pc, ph = f'{pasta}/cor_{f:05d}.png', f'{pasta}/alt_{f:05d}.png'
+    cv2.imwrite(ph, hv)
+    cv2.imwrite(pc, (np.dstack([rgb[..., ::-1], al]) * 255).astype(np.uint8))
+    m = bpy.data.materials['pele'].node_tree.nodes
+    for nome, arq, cs in (('img_cor', pc, 'sRGB'), ('img_alt', ph, 'Non-Color')):
+        nd = m[nome]
+        if nd.image is None:
+            nd.image = bpy.data.images.load(arq); nd.image.colorspace_settings.name = cs
+            if nome == 'img_cor': nd.image.alpha_mode = 'STRAIGHT'
+        else:
+            nd.image.filepath = arq; nd.image.reload()
+    return H
+
+class Superficie:
+    """Profundidade da pele (ao longo da normal do corte) em cada (u, v) local, por raios na malha avaliada."""
+    def __init__(self, ob, C0, ex, ey, nn):
+        from scipy.interpolate import RegularGridInterpolator
+        self.C0, self.ex, self.ey, self.nn = C0, ex, ey, nn
+        dg = bpy.context.evaluated_depsgraph_get(); ev = ob.evaluated_get(dg)
+        us = np.linspace(-FE.UM, FE.UM, 61); vs = np.linspace(-FE.VM, FE.VM, 131)
+        D = np.zeros((61, 131))
+        for i, u in enumerate(us):
+            for j, v in enumerate(vs):
+                o = C0 + ex * u + ey * v + nn * 0.08
+                ok, loc, nor, idx = ev.ray_cast(o, -nn)
+                D[i, j] = (loc - C0).dot(nn) if ok else 0.0
+        self.f = RegularGridInterpolator((us, vs), D, bounds_error=False, fill_value=None)
+    def ponto(self, u, v, h):
+        d = float(self.f([[u, v]])[0])
+        return self.C0 + self.ex * u + self.ey * v + self.nn * (d + h)
+
+def fios(f, sup, H, mat):
+    for o in [o for o in bpy.data.objects if o.name.startswith('fio')]:
+        bpy.data.objects.remove(o, do_unlink=True)
+    from scipy.interpolate import RegularGridInterpolator
+    hi = RegularGridInterpolator((FE.v_ax[::-1], FE.u_ax), H[::-1], bounds_error=False, fill_value=0.0)
+    for k, (pts, R) in enumerate(FE.pontos(f)):
+        cu = bpy.data.curves.new(f'fio{k}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 1.0; cu.bevel_resolution = 4
+        sp = cu.splines.new('NURBS'); sp.points.add(len(pts) - 1); sp.use_endpoint_u = True; sp.order_u = 3
+        for i, (u, v, h) in enumerate(pts):
+            hh = max(float(hi([[v, u]])[0]), 0.0)
+            p = sup.ponto(u, v, h + hh + R * 0.6)
+            sp.points[i].co = (p.x, p.y, p.z, 1); sp.points[i].radius = R
+        o = bpy.data.objects.new(f'fio{k}', cu); o.data.materials.append(mat)
+        bpy.context.scene.collection.objects.link(o)
+
+def material_fio():
+    m = bpy.data.materials.new('fio'); m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.85, 0.86, 0.88, 1); b.inputs['Roughness'].default_value = 0.3
+    b.inputs['Subsurface Weight'].default_value = 0.2; b.inputs['Subsurface Radius'].default_value = (0.001, 0.001, 0.001)
+    return m
+
+def pelos(ob, J, n=int(os.environ.get('NPELOS', 30000)), semente=3, corte=None):
     """Pelos curtos fio a fio (curvas), da avaliação da malha com subdivisão: deitados para baixo, 3-7 mm."""
     dg = bpy.context.evaluated_depsgraph_get()
     me = ob.evaluated_get(dg).to_mesh()
@@ -101,6 +178,11 @@ def pelos(ob, J, n=int(os.environ.get('NPELOS', 30000)), semente=3):
     area = 0.5 * np.linalg.norm(np.cross(b - a, c - a), axis=1)
     w = area * ((cen[:, 2] > az + 0.03) & (cen[:, 2] < jz + 0.05)) * (1 + 0 * cen[:, 0])
     w = w * (np.abs(cen[:, 0]) > 0.03)
+    if corte is not None:
+        C0, ex, ey = (np.array(x) for x in corte)
+        u = (cen - C0) @ ex; v = (cen - C0) @ ey
+        perto = (v < FE.V_TOPO + 0.008) & (v > FE.V_BASE - 0.008) & (np.abs(u - FE.centro_u(np.clip(v, FE.V_BASE, FE.V_TOPO))) < 0.008)
+        w = w * ~perto
     rng = np.random.default_rng(semente)
     ti = rng.choice(len(T), n, p=w / w.sum())
     u, v = rng.random(n), rng.random(n); m = u + v > 1; u[m], v[m] = 1 - u[m], 1 - v[m]
@@ -148,7 +230,7 @@ def luzes(alvo):
         o.location = pos
         d = Vector(alvo) - Vector(pos); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
         return o
-    area('chave', (alvo[0] + 0.3, alvo[1] - 1.5, alvo[2] + 0.7), (1.0, 0.86, 0.72), float(os.environ.get('CHAVE', 150)), 0.8)
+    area('chave', (alvo[0] + 0.3, alvo[1] - 1.5, alvo[2] + 0.7), (1.0, 0.86, 0.72), float(os.environ.get('CHAVE', 150)), 0.25)
     area('recorte', (alvo[0] - 0.6, alvo[1] + 1.2, alvo[2] + 0.4), (0.55, 0.75, 1.0), 40, 1.5)
 
 def camera():
@@ -255,11 +337,23 @@ def main():
     cam = camera()
     if os.environ.get('SILHUETA', '1') != '0':
         deforma_silhueta(ob, cam, J, C0, eixo_x, eixo_y, normal)
-    if os.environ.get('PELOS', '1') != '0': pelos(ob, J)
+    if os.environ.get('PELOS', '1') != '0': pelos(ob, J, corte=(C0, eixo_x, eixo_y))
+    emp = bpy.data.objects.new('ferida', None); bpy.context.scene.collection.objects.link(emp)
+    emp.matrix_world = Matrix((list(eixo_x) + [0], list(eixo_y) + [0], list(normal) + [0], [0, 0, 0, 1])).transposed()
+    emp.location = C0
+    bpy.data.materials['pele'].node_tree.nodes['tc_ferida'].object = emp
+    sub.use_adaptive_subdivision = True; sub.adaptive_pixel_size = float(os.environ.get('DICE', 1.0))
+    try: sc.cycles.feature_set = 'EXPERIMENTAL'
+    except Exception: pass
+    sup = Superficie(ob, C0, eixo_x, eixo_y, normal)
+    mfio = material_fio()
+    pasta_m = f'{RAIZ}/_trab/zack/mapas'; os.makedirs(pasta_m, exist_ok=True)
     os.makedirs(a.saida, exist_ok=True)
     lst = [int(x) for x in a.frames.split(',')] if a.frames else range(a.ini, a.fim + 1, a.passo)
     for f in lst:
         poe_camera(cam, f, C0, eixo_x, eixo_y, normal)
+        H = mapas_frame(f, pasta_m)
+        fios(f, sup, H, mfio)
         sc.render.filepath = f'{a.saida}/{f:05d}.png'
         bpy.ops.render.render(write_still=True)
         print('frame', f, flush=True)
