@@ -172,15 +172,16 @@ def pontos(f):
         if s['alca'] > 0 and i < n - 1:
             al = s['alca']
             u0, v0 = uc + meio, vp + 0.0032
-            u1, v1 = float(centro_u(V_PONTOS[i + 1])) - meio, V_PONTOS[i + 1] - 0.0032
+            # no original a alça não volta por cima do corte: pende para a direita e entra na pele
+            # do lado direito, junto do ponto seguinte (o resto passa por baixo, escondido)
+            u1, v1 = float(centro_u(V_PONTOS[i + 1])) + meio * 0.7, V_PONTOS[i + 1] + 0.0025
             pts = []
             for t in np.linspace(0, 1, 18):
-                # alça que pende para a direita e para baixo e volta à entrada do ponto seguinte
                 b = math.sin(math.pi * t)
-                u = u0 + (u1 - u0) * t + al * 0.05 * b ** 0.8
-                v = v0 + (v1 - v0) * t - al * 0.018 * b ** 1.5
-                pts.append((u, v, 0.00035 + 0.0002 * math.sin(math.pi * t)))
-            cur.append((pts, R))
+                u = u0 + (u1 - u0) * t + al * 0.018 * b ** 0.8
+                v = v0 + (v1 - v0) * t - al * 0.008 * b ** 1.2
+                pts.append((u, v, 0.00005 + 0.0005 * b))
+            cur.append((pts, R * 0.75))
     # fio que segue para a agulha (sai do último ponto para a direita) até o corte da tesoura
     if n and s['cauda'] > 0 and f >= 100:
         vp = V_PONTOS[n - 1] + 0.0032; u0 = float(centro_u(vp)) + meio
