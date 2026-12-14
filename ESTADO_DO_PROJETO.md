@@ -109,3 +109,15 @@ Antes de rodar, confira os argumentos aceitos no `main()` de cada script.
   - alças do fio mais brancas e grossas que no original;
   - pelos por cima dos gomos (no original os gomos não têm pelo);
   - gomos um pouco mais claros e uniformes.
+
+### Render na placa de vídeo do PC do dono (pedido de 14/12)
+- PC: PICHAUP-GJ8S4KT, com a pasta Kromo3D no Remote Control. Em 14/12 a pasta aparece, mas não é oferecida a sessões na nuvem.
+- Causas prováveis:
+  - app do Claude no Windows desatualizado;
+  - pasta dentro de uma pasta oculta;
+  - comandos de sessões na nuvem não permitidos no PC.
+- Toda sessão nova faz o mesmo: chama `list_computer_folders`; se a pasta estiver em `folders` e online, chama `request_computer_folder`. O dono aprova a conexão em cada sessão.
+- Depois de conectar, no PC:
+  1. conferir a GPU (`nvidia-smi`), o Blender (5.x) e o repositório;
+  2. no `cena.py`, ligar Cycles em GPU (OPTIX/CUDA) por variável de ambiente;
+  3. trazer `_trab/frames` e `_videos` (estão fora do git).
