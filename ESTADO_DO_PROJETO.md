@@ -2,7 +2,7 @@
 
 **Leia este arquivo logo depois do `CLAUDE.md` e da Bíblia, antes de qualquer trabalho.** Ele é reescrito no fim de cada sessão e diz onde o projeto parou, o que foi decidido e como continuar sem perder qualidade.
 
-Última atualização: 13/12/2026 · branch `claude/cool-cray-m6w62s` · último trabalho: recriação do samurai v4 e Bíblia 2.2.
+Última atualização: 14/12/2026 · branch `claude/cool-cray-m6w62s` · último trabalho: pele dos personagens no padrão aprovado (v4.1) e Bíblia 2.3.
 
 ---
 
@@ -14,12 +14,14 @@
 | Samurai: **Blender com câmera 3D resolvida no original + personagens lisos 2D (skia) nas trilhas medidas** | Única combinação que reproduz o afastamento da câmera, o sulco da bomba e as expressões | `ferramentas/v4/`, `producoes/samurai15/APRENDIZADOS.md` |
 | **Sem vídeo por IA** (Kling, Veo, Runway) e **sem gastar créditos** sem permissão explícita | Pedido do dono: gasta créditos e os personagens deformam | `CLAUDE.md`, regra 7 |
 | Imagens no padrão aprovado: o dono gera no ChatGPT a partir dos meus prompts | Regra do dono | `CLAUDE.md`, regra 7; `producoes/samurai15/PROMPTS_CHATGPT*.md` |
+| **Pele dos personagens vem das imagens aprovadas** (B1n, B2n, B3n, B4n), presa ao esqueleto; código só para pose, rosto e membros (traço grosso marrom-escuro) | O dono rejeitou os bonecos lisos: "muito simples, sem textura, sem contorno" | `ferramentas/v4/pele.py`, `boneco.py` (`PELE_ON`, `ESP_MEMBRO`) |
 | Personagens com **design próprio** no estilo do canal (rosto branco, contorno preto): herói de laranja com faixa vermelha, capitão de azul com chapéu largo | Não copiar personagens de terceiros | `ferramentas/v4/boneco.py` (`ELENCO`) |
 | Vocabulário: sempre "frame" e "frame a frame" | Regra do dono | `CLAUDE.md`, regra 1 |
 
 ## 2. Situação atual
 
-**Samurai 15 s (recriação do Rick Clips): v4 entregue. Avaliação do dono: "quase perfeito".**
+**Samurai 15 s (recriação do Rick Clips): v4 entregue. Avaliação do dono: "quase perfeito". Depois: "os bonecos ainda não estão no padrão: muito simples, sem textura, sem contorno".**
+- v4.1 (14/12): pele das imagens aprovadas aplicada e conferida em 7 frames de teste (12, 80, 170, 230, 320, 390, 420), com o antes e o depois enviados ao dono. **Falta:** a aprovação do dono, o render do vídeo inteiro com a pele e o lado a lado com o original (o vídeo original ainda não foi reenviado nesta sessão).
 - Entregues: `entrega/samurai15/samurai15_v4.mp4` e `samurai15_v4_lado_a_lado.mp4` (fora do git; o dono já recebeu os dois).
 - Diferenças que ainda restam, a atacar se o dono pedir ajustes:
   1. Céu com nuvens mais fortes que as do original (o original é azul-acinzentado, suave).
@@ -46,7 +48,7 @@ O que está **fora do git** se perde quando o contêiner é reciclado: `_videos/
 1. **Vídeo original:** pedir ao dono `rick_samurai_thunder.mp4` e salvar em `_videos/`.
 2. **Frames do original** (necessários para as composições, que medem a cor e comparam com o original):
    `mkdir -p _trab/frames/rick_samurai_thunder && ffmpeg -i _videos/rick_samurai_thunder.mp4 -start_number 0 -q:v 2 _trab/frames/rick_samurai_thunder/%05d.jpg`
-3. **Ambiente:** o Python do sistema precisa de `skia-python opencv-python-headless numpy scipy pillow`. O Blender roda como módulo num venv próprio:
+3. **Ambiente:** `apt-get install -y libegl1 libgl1` (sem isso o skia falha com `libEGL.so.1`). O Python do sistema precisa de `skia-python opencv-python-headless numpy scipy pillow`. O Blender roda como módulo num venv próprio:
    `python3 -m venv /tmp/blend && /tmp/blend/bin/pip install bpy==5.3.1 numpy opencv-python-headless`
 4. **Modelos do Poly Haven** (baixa em `_trab/ph/`): `python3 ferramentas/v4/polyhaven.py stone_fire_pit wooden_barrels_01 wine_barrel_01 wooden_crate_01 wooden_crate_02 old_military_crate wooden_stool_01 painted_wooden_bench grass_medium_01 grass_medium_02 rock_07 pot_enamel_01 wooden_bucket_01 wooden_lantern_01 tree_stump_01 wicker_basket_01`
 5. **Renders** (CPU, 4 núcleos; montagem da cena ~3 min, depois ~12 s por frame):
@@ -60,7 +62,12 @@ O que está **fora do git** se perde quando o contêiner é reciclado: `_videos/
 
 Antes de rodar, confira os argumentos aceitos no `main()` de cada script.
 
+**Tempos medidos (14/12, 4 núcleos):** ambiente ~2 min; modelos do Poly Haven ~1 min; um frame de teste por plano: p1 ~12 s, p2 ~20 s, p3 ~5 min cada (montagem), p5 ~30 s. O `cena5.py` aceita `--passo N`. Os recortes da pele (`_trab/v4/pele/`) se refazem sozinhos no primeiro uso. Para comparar com o boneco liso antigo, use `PELE=0` antes do compositor.
+
 ## 5. Próximos passos
 
-- Esperar o retorno do dono sobre a v4 e corrigir a partir dos frames que ele apontar.
+- Mostrar ao dono o antes e o depois da pele e esperar a aprovação.
+- Com o vídeo original em `_videos/`, extrair os frames (passo 2) e montar o lado a lado de cada frame de teste.
+- Aprovada a pele: compor o vídeo inteiro (renders completos, passos 5 a 8) e montar o lado a lado v4.1.
+- Se o dono quiser os personagens mais integrados à luz da noite, testar um tom leve da cena só na roupa e no cabelo (o rosto continua branco).
 - Próxima recriação: aplicar o Estudo D desde o início (levantamento → `METODO.md` → câmera → prova de um plano → vídeo inteiro).

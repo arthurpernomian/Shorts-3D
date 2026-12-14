@@ -82,3 +82,16 @@
 - **Tenda (planos 5–6):** cenário no Blender (lona em duas águas com caibros, abertura no fundo, tapete desenhado em código, adereços simples). Personagens 2D nas trilhas e esqueletos medidos. Expressões levantadas em folhas de rostos a cada 3 frames (`rostos5`, `rostos6`). A boca do capitão abre e fecha com as palavras da transcrição.
 - **Rostos brancos.** No original o rosto é branco (~248, 245, 249). Não multiplicar a cor dos personagens pelo ganho de cor do cenário.
 - **Céu do original:** azul-acinzentado, de pouco contraste. A imagem aprovada tinha roxo e contraste forte: baixar a saturação para 40% e o contraste para 70% (`suaviza_ceu`).
+
+## v4.1: pele dos personagens no padrão aprovado (`ferramentas/v4/pele.py`)
+**Avaliação do dono sobre os bonecos lisos da v4:** "muito simples, sem textura, sem contorno". Ele perguntou o que faltou pedir. **Não faltou nada no pedido nem nos prompts:** as imagens B1n, B2n, B3n e B4n já estavam no padrão. O erro foi de método: a v4 redesenhou os personagens inteiros em código, repetindo o erro da v1/v2.
+- **Regra:** o código controla pose, rosto e membros (o que precisa ser frame a frame). A aparência (cabelo, chapéu, roupa, textura, contorno) vem das imagens aprovadas.
+- **Como funciona:** `pele.py` tira o verde, separa cada personagem e mede três coisas: o rosto (círculo ajustado às bordas da metade de baixo do rosto branco; o cabelo cobre a de cima), a linha do pescoço (a mais estreita entre 35% e 70% da altura) e a base do corpo (a largura cai à metade, onde começam as pernas desenhadas na imagem, que são cortadas).
+  - A cabeça vai para o centro da cabeça medido, na escala em que o rosto mede `d`.
+  - O corpo vai de 0,42 `d` até o quadril medido (proporção do original), com a largura limitada pela medida.
+  - De costas não há rosto: ajusta-se um círculo à bola do cabelo, que fica cerca de 12% maior que o rosto.
+  - A imagem espelha quando o personagem olha para a esquerda.
+  - Medidas e recortes ficam em `_trab/v4/pele/`; a conferência é `python3 ferramentas/v4/pele.py`.
+- **Membros no padrão:** tinta marrom-escura (30, 20, 18), com espessura de 0,085 `d` (antes 0,05), mãos em bola de 0,14 `d` e um brilho fosco ao longo do traço.
+- `PELE=0` no ambiente volta ao boneco liso, para comparar.
+- **Conferência obrigatória:** compare personagens e cenários também com o padrão aprovado (`assets/estilo/`), e não só com o vídeo de referência.

@@ -1,5 +1,5 @@
 # Bíblia de produção audiovisual
-**Edição 2.2 · História, processo, imagem e som para qualquer estilo**
+**Edição 2.3 · História, processo, imagem e som para qualquer estilo**
 
 Use esta Bíblia para analisar referências, planejar uma gravação ou animação e revisar o vídeo entregue. Comece pelo perfil da obra. Em seguida, use os quatro estudos completos ao final como repertório de decisões. Os exemplos de Kromo, do herói e dos grandes filmes ilustram escolhas locais.
 
@@ -1034,7 +1034,7 @@ Percorra a tabela inteira para cada plano. Marque os sinais presentes. O método
 | Câmera que se desloca pelo espaço (trilho, grua, voo, recuo) | Paralaxe: o perto corre mais que o longe; objetos passam por baixo ou atrás da câmera; o chão muda de perspectiva | Geometria real e câmera 3D com trajetória | 3D (Blender) com a câmera resolvida no original | 2,5D, imagens paradas, recorte animado |
 | Algo que deforma o cenário (sulco, pegada, impacto, poeira) | A superfície muda de forma, não só de cor; a deformação segue um objeto | Malha deformável ou simulação | 3D | 2,5D, pintura sobre imagem |
 | Objeto que rola, cai ou é arremessado com sombra e contato | Trajetória com perspectiva coerente; sombra no chão; tamanho muda com a distância | Objeto 3D na trajetória medida | 3D | Sprite 2D colado |
-| Personagens desenhados (contorno preto, cor chapada, rosto simples) | Contorno de espessura constante; sem sombra própria ou com sombra chapada; expressões trocam por desenho | Desenho vetorial com expressões controladas frame a frame | Personagem 2D vetorial (skia) sobre o render, nas trilhas medidas | Modelo 3D realista; personagem gerado por IA de vídeo (deforma, perde a expressão) |
+| Personagens desenhados (contorno preto, rosto simples) | Contorno de espessura constante; expressões trocam por desenho | Pose e expressão controladas frame a frame **e** aparência igual ao padrão aprovado | Esqueleto, rosto e membros vetoriais (skia) nas trilhas medidas, com a **pele** (cabelo, chapéu, roupa com textura e contorno) recortada das imagens aprovadas e presa ao esqueleto | Modelo 3D realista; personagem gerado por IA de vídeo (deforma, perde a expressão); personagem inteiro desenhado em código (sai liso, sem textura) |
 | Personagens modelados em 3D (volume, luz própria, pelo) | Sombras que acompanham a forma; brilho que muda com a luz | Modelo 3D com rig | 3D com modelo gerado ou importado | Desenho 2D |
 | Luz forte e emissiva (fogo, lanterna, janela acesa) | Núcleo quase branco com halo colorido | Brilho controlado sem estourar | Luz no 3D + chama e halo desenhados em 2D na composição | Emissão forte no render (vira branco no AgX) |
 | Céu e fundo distante | Não tem paralaxe mesmo com a câmera andando | Imagem de fundo que gira com a direção da câmera | Céu 2D projetado pela direção de cada pixel | Céu fixo colado na tela |
@@ -1080,6 +1080,7 @@ Percorra a tabela inteira para cada plano. Marque os sinais presentes. O método
 | Chamas e luzes brancas e sem cor | Emissão forte no render | Chama 2D na composição, luz só no 3D |
 | Cor certa na média, mas o céu ou o teto errados | Ganho único para o frame inteiro | Ganho por região |
 | Expressão no frame errado | Linha do tempo estimada, não lida | Refazer a folha de rostos e ler frame a frame |
+| Personagens "simples, sem textura, sem contorno" | Aparência desenhada em código, sem usar as imagens aprovadas | Recortar a pele das imagens aprovadas e prender ao esqueleto; código só para pose, rosto e membros |
 
 ## D6. Checklist antes do primeiro render
 
@@ -1089,6 +1090,7 @@ Percorra a tabela inteira para cada plano. Marque os sinais presentes. O método
 - [ ] A escala do mundo saiu das medições?
 - [ ] Existe um plano de prova escolhido (o mais difícil) e o critério para ele passar?
 - [ ] Nenhum caminho escolhido gasta créditos sem permissão do dono?
+- [ ] Personagens e cenários foram conferidos contra o padrão aprovado (`assets/estilo/` e as imagens aprovadas do projeto), e não só contra a referência?
 
 ---
 
@@ -1099,4 +1101,5 @@ Percorra a tabela inteira para cada plano. Marque os sinais presentes. O método
 | 1.0 | Perfil da obra, Estudo A (direção visual) e Estudo B (direção de áudio). |
 | 2.0 | Mapa da Bíblia e resposta à pergunta “o que separa o amador do profissional”. Sete critérios permanentes novos na seção 1. Novos campos de perfil na seção 2. Ação e comédia na seção 3. Ordem de trabalho na seção 4. Estudo C completo: 40 invariantes, 15 controles variáveis, fichas por gênero, público, formato e meio, regra de prioridade, investimento com poucos recursos, ciclo de revisão, estudos de caso, pacote de produção e checklist integrado. |
 | 2.1 | Ficha obrigatória de medição frame a frame com 9 itens (esqueleto, rosto, modelo dos personagens, luz, lente e acabamento, câmera em 3D, cenário, áudio em faixas e tempo da animação) no Estudo A, seção 1, passo 5. Referência a ela na seção 4 e novo passo de separação de faixas no Estudo B. |
+| 2.3 | Estudo D: a aparência dos personagens vem das imagens aprovadas (pele presa ao esqueleto); o código controla só pose, rosto e membros. Novo sintoma no D5 e novo item no D6. |
 | 2.2 | Estudo D: do levantamento ao método de recriação (tabela de decisão sinal → capacidade → caminho, ordem de trabalho com a câmera medida primeiro, técnicas de medição 3D, sintomas de método errado e checklist antes do primeiro render). Passo 6 na ordem de trabalho da seção 4. |

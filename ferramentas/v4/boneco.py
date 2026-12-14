@@ -6,6 +6,10 @@ import math, numpy as np, skia
 W, H = 1080, 1920
 TINTA = skia.Color(22, 20, 24)
 PELE = skia.Color(252, 249, 242)
+# padrão aprovado (assets/estilo, B*n.png): membros grossos de tinta marrom-escura, mãos em bola, brilho fosco
+TINTA_MEMBRO = skia.Color(30, 20, 18); BRILHO_MEMBRO = skia.Color(95, 74, 68, 110); ESP_MEMBRO = 0.085
+PELE_ON = __import__('os').environ.get('PELE', '1') != '0'     # PELE=0 volta ao boneco liso da v4
+import pele
 
 def cor(h, a=255):
     h = h.lstrip('#'); return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
@@ -114,9 +118,13 @@ class Boneco:
         n = np.array([-v[1], v[0]]) / dist; dobra = math.sqrt(max((comp * d) ** 2 - dist ** 2, 0)) / 2 * lado
         m = (a + b) / 2 + n * dobra
         pth = skia.Path(); pth.moveTo(*a); pth.quadTo(*m, *b)
-        c.drawPath(pth, tinta(d * 0.05))
-        if mao: c.drawCircle(*b, d * 0.035, cheio(TINTA))
-        if pe is not None: c.drawLine(*b, b[0] + pe * d * 0.13, b[1] + d * 0.01, tinta(d * 0.055))
+        c.drawPath(pth, tinta(d * ESP_MEMBRO, TINTA_MEMBRO))
+        c.drawPath(pth, tinta(d * ESP_MEMBRO * 0.28, BRILHO_MEMBRO))      # brilho fosco ao longo do membro, como no padrão
+        if mao:
+            c.drawCircle(*b, d * 0.07, cheio(TINTA_MEMBRO))
+            c.drawCircle(b[0] - d * 0.018, b[1] - d * 0.02, d * 0.025, cheio(BRILHO_MEMBRO))
+        if pe is not None:
+            c.drawLine(*b, b[0] + pe * d * 0.15, b[1] + d * 0.01, tinta(d * ESP_MEMBRO * 1.1, TINTA_MEMBRO))
 
     # ---------------------------------------------------------- desenho completo
     def desenha(s, c, cab, d, ang=0.0, maos=None, pes=None, vista='frente', yaw=0.3, expr=None, f=0,
@@ -127,8 +135,12 @@ class Boneco:
         if maos is not None:
             for i in range(2):
                 if braco_atras[i]: s.membro(c, P['ombros'][i], maos[i], d, 1.0, lados_braco[i])
-        s.corpo(c, cab, d, ang)
-        s.cabeca(c, cab, d, vista, yaw, inclina_cab if inclina_cab is not None else ang * 0.35)
+        inc = inclina_cab if inclina_cab is not None else ang * 0.35
+        esp = yaw < 0                                   # a imagem tem o cabelo/nó à esquerda: espelha quando olha para a esquerda
+        if not (PELE_ON and pele.desenha_corpo(c, s.nome, vista, cab, d, ang, s.p['larg'], s.p['quadril'], esp)):
+            s.corpo(c, cab, d, ang)
+        if not (PELE_ON and pele.desenha_cabeca(c, s.nome, vista, cab, d, inc, esp)):
+            s.cabeca(c, cab, d, vista, yaw, inc)
         if vista != 'costas' and expr is not None:
             from rosto import rosto
             rosto(c, cab, d, inclina_cab if inclina_cab is not None else ang * 0.35, yaw, expr, s.p, f)
