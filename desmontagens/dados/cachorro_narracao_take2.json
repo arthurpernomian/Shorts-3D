@@ -1,0 +1,363 @@
+{
+ "fonte": "ElevenLabs eleven_v4, voz Fernando Will (t1TKmKoH6lJCiXLYpLMd), take 2 (escolhido pelo dono), 18,08 s",
+ "fps": 30,
+ "palavras": [
+  {
+   "t": "Se",
+   "ini": 0.163,
+   "fim": 0.166,
+   "frame_ini": 5,
+   "frame_fim": 5
+  },
+  {
+   "t": "você",
+   "ini": 0.246,
+   "fim": 0.406,
+   "frame_ini": 7,
+   "frame_fim": 12
+  },
+  {
+   "t": "estiver",
+   "ini": 0.486,
+   "fim": 0.806,
+   "frame_ini": 15,
+   "frame_fim": 24
+  },
+  {
+   "t": "comendo",
+   "ini": 0.886,
+   "fim": 1.126,
+   "frame_ini": 27,
+   "frame_fim": 34
+  },
+  {
+   "t": "um",
+   "ini": 1.166,
+   "fim": 1.206,
+   "frame_ini": 35,
+   "frame_fim": 36
+  },
+  {
+   "t": "cachorro-quente",
+   "ini": 1.286,
+   "fim": 2.086,
+   "frame_ini": 39,
+   "frame_fim": 63
+  },
+  {
+   "t": "e",
+   "ini": 2.166,
+   "fim": 2.246,
+   "frame_ini": 65,
+   "frame_fim": 67
+  },
+  {
+   "t": "morder",
+   "ini": 2.326,
+   "fim": 2.646,
+   "frame_ini": 70,
+   "frame_fim": 79
+  },
+  {
+   "t": "um",
+   "ini": 2.686,
+   "fim": 2.726,
+   "frame_ini": 81,
+   "frame_fim": 82
+  },
+  {
+   "t": "preservativo,",
+   "ini": 2.846,
+   "fim": 3.726,
+   "frame_ini": 85,
+   "frame_fim": 112
+  },
+  {
+   "t": "não",
+   "ini": 3.926,
+   "fim": 4.086,
+   "frame_ini": 118,
+   "frame_fim": 123
+  },
+  {
+   "t": "se",
+   "ini": 4.166,
+   "fim": 4.246,
+   "frame_ini": 125,
+   "frame_fim": 127
+  },
+  {
+   "t": "desespere.",
+   "ini": 4.326,
+   "fim": 5.086,
+   "frame_ini": 130,
+   "frame_fim": 153
+  },
+  {
+   "t": "Saboreie",
+   "ini": 5.286,
+   "fim": 5.686,
+   "frame_ini": 159,
+   "frame_fim": 171
+  },
+  {
+   "t": "mais",
+   "ini": 5.726,
+   "fim": 5.846,
+   "frame_ini": 172,
+   "frame_fim": 175
+  },
+  {
+   "t": "um",
+   "ini": 5.926,
+   "fim": 6.006,
+   "frame_ini": 178,
+   "frame_fim": 180
+  },
+  {
+   "t": "pouco,",
+   "ini": 6.046,
+   "fim": 6.446,
+   "frame_ini": 181,
+   "frame_fim": 193
+  },
+  {
+   "t": "para",
+   "ini": 6.566,
+   "fim": 6.646,
+   "frame_ini": 197,
+   "frame_fim": 199
+  },
+  {
+   "t": "você",
+   "ini": 6.726,
+   "fim": 6.886,
+   "frame_ini": 202,
+   "frame_fim": 207
+  },
+  {
+   "t": "distinguir",
+   "ini": 6.966,
+   "fim": 7.446,
+   "frame_ini": 209,
+   "frame_fim": 223
+  },
+  {
+   "t": "se",
+   "ini": 7.526,
+   "fim": 7.606,
+   "frame_ini": 226,
+   "frame_fim": 228
+  },
+  {
+   "t": "é",
+   "ini": 7.686,
+   "fim": 7.726,
+   "frame_ini": 231,
+   "frame_fim": 232
+  },
+  {
+   "t": "do",
+   "ini": 7.766,
+   "fim": 7.846,
+   "frame_ini": 233,
+   "frame_fim": 235
+  },
+  {
+   "t": "Lucas",
+   "ini": 7.926,
+   "fim": 8.166,
+   "frame_ini": 238,
+   "frame_fim": 245
+  },
+  {
+   "t": "chapeiro...",
+   "ini": 8.246,
+   "fim": 9.019,
+   "frame_ini": 247,
+   "frame_fim": 271
+  },
+  {
+   "t": "ou",
+   "ini": 9.073,
+   "fim": 9.126,
+   "frame_ini": 272,
+   "frame_fim": 274
+  },
+  {
+   "t": "do",
+   "ini": 9.206,
+   "fim": 9.286,
+   "frame_ini": 276,
+   "frame_fim": 279
+  },
+  {
+   "t": "Marcos",
+   "ini": 9.366,
+   "fim": 9.686,
+   "frame_ini": 281,
+   "frame_fim": 291
+  },
+  {
+   "t": "ajudante.",
+   "ini": 9.766,
+   "fim": 10.673,
+   "frame_ini": 293,
+   "frame_fim": 320
+  },
+  {
+   "t": "Se",
+   "ini": 10.699,
+   "fim": 10.726,
+   "frame_ini": 321,
+   "frame_fim": 322
+  },
+  {
+   "t": "você",
+   "ini": 10.806,
+   "fim": 10.966,
+   "frame_ini": 324,
+   "frame_fim": 329
+  },
+  {
+   "t": "acabar",
+   "ini": 11.046,
+   "fim": 11.366,
+   "frame_ini": 331,
+   "frame_fim": 341
+  },
+  {
+   "t": "engolindo",
+   "ini": 11.446,
+   "fim": 11.846,
+   "frame_ini": 343,
+   "frame_fim": 355
+  },
+  {
+   "t": "ele,",
+   "ini": 12.006,
+   "fim": 12.366,
+   "frame_ini": 360,
+   "frame_fim": 371
+  },
+  {
+   "t": "não",
+   "ini": 12.406,
+   "fim": 12.566,
+   "frame_ini": 372,
+   "frame_fim": 377
+  },
+  {
+   "t": "fique",
+   "ini": 12.646,
+   "fim": 12.806,
+   "frame_ini": 379,
+   "frame_fim": 384
+  },
+  {
+   "t": "em",
+   "ini": 12.886,
+   "fim": 12.966,
+   "frame_ini": 387,
+   "frame_fim": 389
+  },
+  {
+   "t": "pânico.",
+   "ini": 13.006,
+   "fim": 13.646,
+   "frame_ini": 390,
+   "frame_fim": 409
+  },
+  {
+   "t": "Espere",
+   "ini": 13.686,
+   "fim": 14.086,
+   "frame_ini": 411,
+   "frame_fim": 423
+  },
+  {
+   "t": "nove",
+   "ini": 14.166,
+   "fim": 14.406,
+   "frame_ini": 425,
+   "frame_fim": 432
+  },
+  {
+   "t": "meses...",
+   "ini": 14.486,
+   "fim": 15.066,
+   "frame_ini": 435,
+   "frame_fim": 452
+  },
+  {
+   "t": "e",
+   "ini": 15.086,
+   "fim": 15.106,
+   "frame_ini": 453,
+   "frame_fim": 453
+  },
+  {
+   "t": "você",
+   "ini": 15.126,
+   "fim": 15.366,
+   "frame_ini": 454,
+   "frame_fim": 461
+  },
+  {
+   "t": "terá",
+   "ini": 15.446,
+   "fim": 15.686,
+   "frame_ini": 463,
+   "frame_fim": 471
+  },
+  {
+   "t": "dado",
+   "ini": 15.726,
+   "fim": 15.926,
+   "frame_ini": 472,
+   "frame_fim": 478
+  },
+  {
+   "t": "à",
+   "ini": 15.966,
+   "fim": 16.006,
+   "frame_ini": 479,
+   "frame_fim": 480
+  },
+  {
+   "t": "luz",
+   "ini": 16.046,
+   "fim": 16.326,
+   "frame_ini": 481,
+   "frame_fim": 490
+  },
+  {
+   "t": "a",
+   "ini": 16.406,
+   "fim": 16.566,
+   "frame_ini": 492,
+   "frame_fim": 497
+  },
+  {
+   "t": "lindos",
+   "ini": 16.646,
+   "fim": 17.046,
+   "frame_ini": 499,
+   "frame_fim": 511
+  },
+  {
+   "t": "bebês",
+   "ini": 17.166,
+   "fim": 17.446,
+   "frame_ini": 515,
+   "frame_fim": 523
+  },
+  {
+   "t": "gêmeos.",
+   "ini": 17.486,
+   "fim": 18.086,
+   "frame_ini": 525,
+   "frame_fim": 543
+  }
+ ]
+}
