@@ -95,3 +95,17 @@
 - **Membros no padrão:** tinta marrom-escura (30, 20, 18), com espessura de 0,085 `d` (antes 0,05), mãos em bola de 0,14 `d` e um brilho fosco ao longo do traço.
 - `PELE=0` no ambiente volta ao boneco liso, para comparar.
 - **Conferência obrigatória:** compare personagens e cenários também com o padrão aprovado (`assets/estilo/`), e não só com o vídeo de referência.
+
+## v4.1: vala, bomba e chão do plano 2 (o dono: "a bomba não vai deformar o chão")
+- **O defeito vinha da v4:** o plano de chão distante ficava a −1 cm e passava por cima da vala, que tem 10 cm de fundura. Só a borda levantada aparecia, e a vala parecia um rebaixo raso e claro.
+  - **Correção:** o plano distante foi para −13 cm.
+  - **Como achar:** um raio de cima para baixo no meio da vala (`scene.ray_cast`) mostra qual objeto a câmera vê de fato. Conferir assim toda deformação de malha.
+- **O atributo de malha (`fundo`) não chegava ao render no Blender 5.** O escurecimento passou a vir da altura z no próprio material: fundo quase preto abaixo de −6 cm e parede marrom-avermelhada entre −0,5 e −3 cm.
+- **Medido no original:**
+  - a vala começa no frame 47 (no 44 a bomba ainda rola em chão plano);
+  - largura ≈ 0,8 do raio da bomba (meia-largura 0,4 `RB`), fundura ≈ 1,15 `RB`;
+  - paredes quase verticais, em blocos com largura própria;
+  - torrões pequenos e esparsos dos dois lados.
+- **Bomba do original:** ferro escuro brilhante, facetado e amassado, com uma placa quadrada rebitada. Não é uma esfera lisa.
+- **Chão do original:** liso e escuro, quase sem textura. Textura de terra forte (Poly Haven) deixou o chão enrugado demais; ela entra com 22% de mistura e relevo de 0,15.
+- **Lição geral:** conferir a **superfície** (textura, material, detalhe) lado a lado em recortes de tamanho real, e não só posição, câmera e cor média. A miniatura engana: uma vala tampada parece "fina".

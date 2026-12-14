@@ -1080,6 +1080,8 @@ Percorra a tabela inteira para cada plano. Marque os sinais presentes. O método
 | Chamas e luzes brancas e sem cor | Emissão forte no render | Chama 2D na composição, luz só no 3D |
 | Cor certa na média, mas o céu ou o teto errados | Ganho único para o frame inteiro | Ganho por região |
 | Expressão no frame errado | Linha do tempo estimada, não lida | Refazer a folha de rostos e ler frame a frame |
+| Deformação do chão (sulco, pegada) fraca ou rasa | Outra superfície tampando a deformada, ou atributo de material que não chega ao render | Raio de cima para baixo no ponto deformado para ver qual objeto aparece; escurecer pela altura no material |
+| Tudo parece "simples" apesar de posição e cor certas | Superfície não conferida: chão, objetos e personagens sem textura nem material medidos | Comparar recortes em tamanho real, lado a lado, e reproduzir textura, brilho e detalhe de cada superfície |
 | Personagens "simples, sem textura, sem contorno" | Aparência desenhada em código, sem usar as imagens aprovadas | Recortar a pele das imagens aprovadas e prender ao esqueleto; código só para pose, rosto e membros |
 
 ## D6. Checklist antes do primeiro render
@@ -1090,6 +1092,7 @@ Percorra a tabela inteira para cada plano. Marque os sinais presentes. O método
 - [ ] A escala do mundo saiu das medições?
 - [ ] Existe um plano de prova escolhido (o mais difícil) e o critério para ele passar?
 - [ ] Nenhum caminho escolhido gasta créditos sem permissão do dono?
+- [ ] Textura, material e detalhe de cada superfície (chão, objetos, personagens) foram comparados em recortes de tamanho real com o original?
 - [ ] Personagens e cenários foram conferidos contra o padrão aprovado (`assets/estilo/` e as imagens aprovadas do projeto), e não só contra a referência?
 
 ---
