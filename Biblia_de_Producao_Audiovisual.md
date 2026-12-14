@@ -1,5 +1,5 @@
 # Bíblia de produção audiovisual
-**Edição 2.3 · História, processo, imagem e som para qualquer estilo**
+**Edição 2.4 · História, processo, imagem e som para qualquer estilo**
 
 Use esta Bíblia para analisar referências, planejar uma gravação ou animação e revisar o vídeo entregue. Comece pelo perfil da obra. Em seguida, use os quatro estudos completos ao final como repertório de decisões. Os exemplos de Kromo, do herói e dos grandes filmes ilustram escolhas locais.
 
@@ -83,7 +83,7 @@ O evento é o mesmo nas seis linhas. O que muda é a pergunta que o público dev
 
 > Ao analisar uma referência ou gerar um vídeo, percorra o estudo visual, o estudo de áudio e o estudo de história e processo completos. Extraia a maior quantidade possível de informações pertinentes, inclusive decisões discretas e relações entre som e imagem. Para cada técnica, identifique sua função, sua evidência e sua compatibilidade com público, gênero e intenção emocional. Na criação, aplique a seleção que melhor realize a cena. Avalie o resultado pelo que o público percebe.
 
-**Análise.** Identifique a finalidade da referência. Desmonte o vídeo frame a frame, todos os frames na taxa nativa, e o áudio no mesmo eixo de tempo, palavra a palavra e evento a evento. Só depois agrupe em planos e mudanças sonoras. Para cada evento relevante, anote o intervalo, a pista visual ou sonora, sua função, a confiança e o que pode ser transferido. Se o material só puder ser visto ou apenas ouvido, limite as conclusões à modalidade acessível. A medição de cada frame segue a ficha obrigatória de 9 itens do Estudo A, seção 1, passo 5.
+**Análise.** Identifique a finalidade da referência. Desmonte o vídeo frame a frame, todos os frames na taxa nativa, e o áudio no mesmo eixo de tempo, palavra a palavra e evento a evento. Só depois agrupe em planos e mudanças sonoras. Para cada evento relevante, anote o intervalo, a pista visual ou sonora, sua função, a confiança e o que pode ser transferido. Se o material só puder ser visto ou apenas ouvido, limite as conclusões à modalidade acessível. A medição de cada frame segue a ficha obrigatória de 11 itens do Estudo A, seção 1, passo 5.
 
 **Ordem de trabalho.** (1) Preencha o perfil da seção 2. (2) Confira os 40 invariantes do Estudo C, seção C3. Eles não são negociáveis. (3) Ajuste os controles variáveis conforme público, gênero, formato e meio, usando as fichas C5 a C8. (4) Se dois perfis entrarem em conflito, aplique a ordem de prioridade de C9. (5) Só então desça aos Estudos A e B para decidir plano a plano e som a som. (6) Em uma recriação, decida e registre o método de cada plano pela tabela do Estudo D, meça a câmera antes de montar o cenário e prove um plano lado a lado antes do vídeo inteiro. (7) Revise em ciclos (C11) e só entregue quando o critério de pronto for atingido.
 
@@ -128,7 +128,7 @@ Este guia funciona sozinho ou em conjunto com o Guia de Áudio Cinematográfico 
 4. **Percorra os 30 fundamentos da seção 2.** Faça uma leitura global e outra por plano. Descreva primeiro o padrão recorrente e depois as variações. Localize o frame ou intervalo que sustenta cada interpretação importante.
 5. **Desmonte o vídeo inteiro frame a frame.** Extraia todos os frames na taxa nativa, sem amostragem e sem agrupar por plano ou cena. Meça em cada frame a câmera, os personagens, a luz, a cor, o texto e os cortes. Dê atenção redobrada aos instantes antes, durante e depois de cortes, contatos, mudanças de direção, rampas de velocidade, transições e efeitos. Indique qualquer frame que não pôde ser examinado.
 
-   **Ficha obrigatória de medição frame a frame.** Sem estes 9 itens a recriação não sai igual ao original:
+   **Ficha obrigatória de medição frame a frame.** Sem estes 11 itens a recriação não sai igual ao original. Os itens 1 a 8 dizem **onde** as coisas estão e **como** a cena é vista. Os itens 9 a 11 dizem **como** cada coisa se move e **do que** ela é feita. Uma recriação só com os primeiros acerta o enquadramento e erra o resto (veja o Estudo D, D7):
 
    1. **Esqueleto em cada frame:** posição de ombros, cotovelos, mãos, quadril, joelhos e pés, além da direção do corpo e da cabeça.
    2. **Rosto em cada frame:** sobrancelhas, olhos (incluindo os frames de piscada) e formato da boca em cada sílaba.
@@ -139,6 +139,20 @@ Este guia funciona sozinho ou em conjunto com o Guia de Áudio Cinematográfico 
    7. **Cenário inventariado:** cada objeto com tamanho, posição, cor e textura, e um mapa de profundidade em cada frame.
    8. **Áudio separado em faixas desde o início:** voz, música e efeitos isolados; andamento, escala e grade de batidas em frames; nível relativo de cada faixa; lista de efeitos com frame de início e de fim.
    9. **Tempo da animação:** antecipação, pausas e curvas de aceleração de cada gesto, contadas em frames.
+   10. **Movimento de cada objeto que muda, e não só dos personagens:** fio, ferramenta, líquido, tecido, partícula, crescimento, desenho que se forma. Para cada um, meça frame a frame:
+       - a trajetória da ponta ou do contorno, em pixels;
+       - o que cresce, encolhe ou se desenha, e quanto em cada frame;
+       - o que balança ou acompanha o movimento por inércia;
+       - em que frame cada etapa começa e termina.
+       Registre em uma tabela por frame, e não como "um ponto a cada N frames".
+   11. **Material de cada superfície, em recortes de tamanho real:**
+       - espessura em pixels relativa a uma medida conhecida da cena;
+       - cor na luz e na sombra;
+       - brilho (fosco, acetinado, úmido);
+       - translucidez;
+       - relevo e textura;
+       - o que cobre a superfície e o que não cobre (pelos, poeira, roupa);
+       - borda nítida ou difusa.
 6. **Classifique as afirmações.** Use “observado” para o visível, “medido” para o que foi calculado, “inferido” para uma hipótese explicada, “indeterminado” para dados inacessíveis e “proposto” para decisões criativas. Se um elemento couber em duas explicações, indique o indício que permitiria distingui-las.
 7. **Converta observações em instruções.** “A imagem é épica” descreve uma impressão. “Comece no rosto, recue até revelar o grupo e mantenha a figura central recortada contra o céu” permite executar uma tomada.
 8. **Se houver várias referências**, identifique de onde vem cada recurso e resolva conflitos de direção, paleta, escala ou ritmo antes de combiná-los.
@@ -1042,19 +1056,21 @@ Percorra a tabela inteira para cada plano. Marque os sinais presentes. O método
 | Cor que muda ao longo do plano | Média de cor por frame varia | Correção de cor por frame | Ganho por canal medido frame a frame no original | Um ajuste de cor único |
 | Texto na tela | Legenda, título, placa | Tipografia e tempo exatos | Texto desenhado na composição, na linha do tempo das palavras | Texto dentro de imagem gerada |
 | Fusão ou corte especial | Dois planos sobrepostos por alguns frames | Mistura entre composições | Fusão na composição, nos frames medidos | — |
+| Algo que se forma ou se desenha progressivamente (fio que costura, linha que cresce, líquido que escorre, tecido que se fecha) | Em frames consecutivos, o objeto avança um pouco de cada vez; a ponta tem um caminho contínuo | Crescimento contínuo ao longo do caminho medido, com o progresso por frame lido do original | Curva 3D com fim animado (bevel/trim) ou malha com máscara de progresso, guiada pela tabela da ponta frame a frame | Trocar estados inteiros a cada N frames (o movimento sai em saltos) |
+| Objeto flexível solto (fio, cabo, corda, tecido pendurado) | Forma em curva que muda e balança enquanto a ponta se move | Forma que segue a ponta com atraso e gravidade | Curva com pontos de controle animados por mola ou simulação | Reta fixa |
 
 **Regra de desempate.** Se dois caminhos cobrem todos os sinais, escolha o que dá mais controle frame a frame e não gasta créditos. Gerar vídeo por IA só entra com permissão explícita do dono, e nunca para personagens que precisam de expressões exatas.
 
 ## D3. Ordem de trabalho da recriação
 
-1. **Levantamento completo** (Estudos A e B): todos os frames, os 9 itens, áudio em faixas.
+1. **Levantamento completo** (Estudos A e B): todos os frames, os 11 itens da ficha (inclusive movimento de cada objeto e material de cada superfície, D7), áudio em faixas.
 2. **Decisão do método** (D2): uma linha por plano, com os sinais encontrados e o caminho escolhido. Grave em `producoes/<projeto>/METODO.md`.
 3. **Câmera primeiro.** Resolva a trajetória, a orientação e a lente da câmera antes de montar qualquer cenário (D4). O mundo é montado em volta da câmera medida, nunca o contrário.
 4. **Escala do mundo pela câmera.** Posicione os objetos onde a câmera medida os vê, nos tamanhos medidos. Não monte o mundo de olho.
 5. **Cenário, depois luz.** Calibre a luz pela cor medida do original, e não pelo que parece bonito.
 6. **Personagens** nas trilhas e esqueletos medidos, com a linha do tempo de expressões levantada em folhas de rostos.
 7. **Composição:** céu, astros, render, efeitos 2D, personagens, cor por frame, legenda.
-8. **Prova de um plano** lado a lado com o original. Corrija até passar.
+8. **Prova de um plano** lado a lado com o original, nos quatro níveis do D7.3: frame congelado, recorte em tamanho real, tira de frames consecutivos e vídeo rodando. Corrija até passar nos quatro.
 9. **Vídeo inteiro**, lado a lado de novo, e registro do que foi aprendido.
 
 ## D4. Técnicas de medição que transformam a imagem em números 3D
@@ -1082,6 +1098,9 @@ Percorra a tabela inteira para cada plano. Marque os sinais presentes. O método
 | Expressão no frame errado | Linha do tempo estimada, não lida | Refazer a folha de rostos e ler frame a frame |
 | Deformação do chão (sulco, pegada) fraca ou rasa | Outra superfície tampando a deformada, ou atributo de material que não chega ao render | Raio de cima para baixo no ponto deformado para ver qual objeto aparece; escurecer pela altura no material |
 | Tudo parece "simples" apesar de posição e cor certas | Superfície não conferida: chão, objetos e personagens sem textura nem material medidos | Comparar recortes em tamanho real, lado a lado, e reproduzir textura, brilho e detalhe de cada superfície |
+| O movimento sai em saltos, "não fluido", embora cada frame isolado pareça certo | Animação feita como troca de estados (contagem de objetos), sem a trajetória medida frame a frame | Medir a ponta de cada objeto animado em frames consecutivos (item 10 da ficha), animar o progresso contínuo e conferir em tira de frames seguidos e em vídeo |
+| Objeto com a forma certa, mas branco, grosso ou "de plástico" | Material escolhido de olho, espessura não medida | Medir a espessura em pixels relativa a uma medida conhecida e a cor na luz e na sombra (item 11 da ficha) |
+| Detalhe que no original está limpo aparece coberto (pelos, poeira, partículas) | Sistema espalhado pela superfície inteira, sem máscara da área | Mascarar pelo mapa da região (ferida, rosto, logotipo) e conferir no recorte |
 | Personagens "simples, sem textura, sem contorno" | Aparência desenhada em código, sem usar as imagens aprovadas | Recortar a pele das imagens aprovadas e prender ao esqueleto; código só para pose, rosto e membros |
 
 ## D6. Checklist antes do primeiro render
@@ -1094,6 +1113,62 @@ Percorra a tabela inteira para cada plano. Marque os sinais presentes. O método
 - [ ] Nenhum caminho escolhido gasta créditos sem permissão do dono?
 - [ ] Textura, material e detalhe de cada superfície (chão, objetos, personagens) foram comparados em recortes de tamanho real com o original?
 - [ ] Personagens e cenários foram conferidos contra o padrão aprovado (`assets/estilo/` e as imagens aprovadas do projeto), e não só contra a referência?
+- [ ] Cada objeto que se move ou se forma tem uma tabela frame a frame da trajetória e do progresso (item 10 da ficha)?
+- [ ] Cada superfície tem espessura, cor na luz e na sombra, brilho, translucidez, relevo e cobertura medidos em recorte de tamanho real (item 11 da ficha)?
+- [ ] A prova lado a lado inclui uma tira de frames consecutivos e o vídeo em movimento, e não só frames soltos?
+
+## D7. Movimento e material: medir como cada coisa se move e do que é feita
+
+**Princípio.** Medir onde as coisas estão (câmera, posição, enquadramento) não basta. Uma recriação com só essas medidas bate em cada frame congelado e falha quando o vídeo roda: o movimento sai em saltos e os materiais parecem "de outro filme". O objetivo é que este estudo baste para recriar um vídeo. Por isso, para cada coisa visível, responda a três perguntas, todas com números:
+
+1. **Onde está?** Posição, escala, câmera (itens 1 a 8 da ficha).
+2. **Como se move?** Trajetória e progresso frame a frame (itens 9 e 10).
+3. **Do que é feita?** Material medido em recorte (item 11).
+
+### D7.1 Como medir o movimento
+
+1. **Liste tudo o que muda entre dois frames seguidos**, e não só os personagens: ferramentas, fios, líquidos, tecidos, desenhos que se formam, cores que se espalham, sombras.
+2. **Faça uma tira de frames consecutivos** (12 a 24 seguidos, recortados e ampliados na região do movimento) nos momentos-chave: início, meio e fim de cada gesto.
+3. **Para cada objeto, preencha uma tabela por frame:**
+   - posição da ponta ou do contorno, em pixels;
+   - quanto já se formou (por exemplo, 0,4 do terceiro ponto);
+   - estado das partes que seguem por inércia (a sobra de um fio, uma ponta de pano);
+   - frame de início e de fim de cada etapa.
+4. **Leia o ritmo na tabela, não no olho.** Quantos frames cada etapa leva, se há pausa entre elas, se acelera ou desacelera, se o ritmo muda ao longo do plano.
+5. **Anime a partir da tabela.** Um parâmetro contínuo de progresso por frame, nunca uma contagem inteira que liga estados prontos. As partes soltas seguem a ponta com atraso e gravidade.
+
+### D7.2 Como medir o material
+
+1. **Recorte em tamanho real** a mesma região no original e na recriação, lado a lado.
+2. **Meça a espessura** em pixels e divida por uma medida conhecida da cena, como o passo entre pontos ou a largura de um dedo. Esse número vai direto para o modelo.
+3. **Amostre a cor** na parte iluminada, na sombra e no brilho. Não use a média da região.
+4. **Classifique:**
+   - o brilho: fosco, acetinado ou úmido, e o tamanho do reflexo;
+   - a translucidez: a luz atravessa ou não;
+   - o relevo: liso, granulado ou irregular, e a escala do grão;
+   - a borda: nítida ou difusa, e a largura da transição em pixels.
+5. **Registre o que cobre e o que não cobre a superfície** (pelos, poeira, roupa, sombra de contato). Cada sistema espalhado pela cena precisa de uma máscara para as áreas onde o original não o tem.
+
+### D7.3 Como conferir
+
+1. **Frame congelado**: posição e enquadramento.
+2. **Recorte em tamanho real**: material, espessura, cor, cobertura.
+3. **Tira de frames consecutivos**, lado a lado com a do original, para cada objeto que se move. É ela que mostra saltos, atrasos e etapas que faltam.
+4. **Vídeo rodando** lado a lado, na velocidade real.
+
+Uma prova só passa quando passa nos quatro. Passar só no primeiro foi a causa da rejeição registrada no histórico (edição 2.4).
+
+### D7.4 Caso que originou esta seção
+
+Recriação de um vídeo de animação médica sobre pontos de sutura. Câmera e posição dos pontos batiam frame a frame. O dono rejeitou: "não ficou um movimento fluido". As diferenças, com a medição que faltou em cada uma:
+
+| Diferença | Medição que faltou |
+|---|---|
+| Os pontos apareciam prontos a cada 7 frames; no original o fio contínuo desenha cada ponto em 4–5 frames, e a sobra pende em curva e balança | Item 10: trajetória da ponta do fio e progresso por frame |
+| O fio saiu branco e grosso; no original é fino e acinzentado, e as alças de trás ficam na sombra | Item 11: espessura relativa ao passo entre os pontos e cor na luz e na sombra |
+| Os pelos cobriam a inflamação; no original o tecido inchado não tem pelo | Item 11: cobertura (máscara) |
+| A inflamação era chapada e clara; no original tem relevo, vermelho profundo e brilho úmido | Item 11: relevo, cor e brilho |
+| A inflamação começava tarde | Item 9: frame de início de cada etapa, lido em tira |
 
 ---
 
@@ -1105,4 +1180,5 @@ Percorra a tabela inteira para cada plano. Marque os sinais presentes. O método
 | 2.0 | Mapa da Bíblia e resposta à pergunta “o que separa o amador do profissional”. Sete critérios permanentes novos na seção 1. Novos campos de perfil na seção 2. Ação e comédia na seção 3. Ordem de trabalho na seção 4. Estudo C completo: 40 invariantes, 15 controles variáveis, fichas por gênero, público, formato e meio, regra de prioridade, investimento com poucos recursos, ciclo de revisão, estudos de caso, pacote de produção e checklist integrado. |
 | 2.1 | Ficha obrigatória de medição frame a frame com 9 itens (esqueleto, rosto, modelo dos personagens, luz, lente e acabamento, câmera em 3D, cenário, áudio em faixas e tempo da animação) no Estudo A, seção 1, passo 5. Referência a ela na seção 4 e novo passo de separação de faixas no Estudo B. |
 | 2.3 | Estudo D: a aparência dos personagens vem das imagens aprovadas (pele presa ao esqueleto); o código controla só pose, rosto e membros. Novo sintoma no D5 e novo item no D6. |
+| 2.4 | Ficha de medição passa de 9 para 11 itens: movimento de cada objeto (item 10) e material de cada superfície (item 11). Estudo D ganha a seção D7 (como medir movimento e material e como conferir em quatro níveis: frame congelado, recorte, tira de frames consecutivos e vídeo rodando), duas linhas na tabela D2, três sintomas no D5 e três itens no D6. Origem: rejeição de uma recriação com enquadramento certo e movimento em saltos. |
 | 2.2 | Estudo D: do levantamento ao método de recriação (tabela de decisão sinal → capacidade → caminho, ordem de trabalho com a câmera medida primeiro, técnicas de medição 3D, sintomas de método errado e checklist antes do primeiro render). Passo 6 na ordem de trabalho da seção 4. |

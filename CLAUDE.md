@@ -9,7 +9,7 @@ Antes de qualquer trabalho, leia este arquivo, a `Biblia_de_Producao_Audiovisual
    - extraia **todos os frames**, na taxa nativa do vídeo (por exemplo, 30 fps = 30 frames por segundo), sem amostragem, sem pular frames e sem agrupar por plano ou por cena;
    - meça e registre cada frame: câmera (posição, escala, rotação, velocidade), personagens (posição, pose, expressão), luz e cor, cortes e transições, texto na tela;
    - desmonte o áudio no mesmo eixo de tempo (palavra a palavra e evento a evento), indicando em qual frame cada som começa e termina;
-   - a medição de cada frame inclui obrigatoriamente os 9 itens abaixo (sem eles a recriação não sai igual ao original):
+   - a medição de cada frame inclui obrigatoriamente os 11 itens abaixo (sem eles a recriação não sai igual ao original):
      1. **Esqueleto em cada frame:** posição de ombros, cotovelos, mãos, quadril, joelhos e pés, além da direção do corpo e da cabeça.
      2. **Rosto em cada frame:** sobrancelhas, olhos (incluindo os frames de piscada) e formato da boca em cada sílaba.
      3. **Modelo dos personagens em medidas:** proporção entre cabeça, corpo e membros, espessura do contorno, tipo de material (fosco ou brilhante) e paleta exata.
@@ -19,6 +19,9 @@ Antes de qualquer trabalho, leia este arquivo, a `Biblia_de_Producao_Audiovisual
      7. **Cenário inventariado:** cada objeto com tamanho, posição, cor e textura, e um mapa de profundidade em cada frame.
      8. **Áudio separado em faixas desde o início:** voz, música e efeitos isolados; andamento, escala e grade de batidas em frames; nível relativo de cada faixa; lista de efeitos com frame de início e de fim.
      9. **Tempo da animação:** antecipação, pausas e curvas de aceleração de cada gesto, contadas em frames.
+     10. **Movimento de cada objeto que muda, e não só dos personagens** (fio, ferramenta, líquido, tecido, desenho que se forma): trajetória da ponta e progresso por frame, em tabela, lidos em tiras de frames consecutivos. Anima-se por progresso contínuo, nunca trocando estados prontos.
+     11. **Material de cada superfície, em recorte de tamanho real:** espessura relativa a uma medida conhecida, cor na luz e na sombra, brilho, translucidez, relevo, borda e o que cobre ou não cobre a superfície.
+   - a conferência lado a lado tem quatro níveis, e a prova só passa nos quatro: frame congelado, recorte em tamanho real, tira de frames consecutivos e vídeo rodando (Bíblia, Estudo D, D7).
    - só depois desse levantamento completo, resuma em planos, cenas e padrões.
 3. **Referência do projeto: canal Rick Clips.** A recriação segue os vídeos do Rick Clips, com a Bíblia aplicada a eles. Personagens, marcas d'água e nome do canal de terceiros não são copiados; recria-se a linguagem (câmera, movimento, tempo, som, estrutura) com material próprio.
 4. **Referências complementares da Bíblia (S01 e S02, seção 5)** enriquecem a Bíblia, mas não são referência deste projeto.
