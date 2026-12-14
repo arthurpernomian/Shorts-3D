@@ -55,7 +55,7 @@ def material_pele(ob):
     # cor: base bronzeada + manchas avermelhadas + variação fina
     n1 = N.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 60; n1.inputs['Detail'].default_value = 6
     L.new(tc.outputs['Object'], n1.inputs['Vector'])
-    cr = N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (0.36, 0.15, 0.085, 1); cr.color_ramp.elements[1].color = (0.46, 0.21, 0.12, 1)
+    cr = N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (0.50, 0.19, 0.11, 1); cr.color_ramp.elements[1].color = (0.60, 0.26, 0.16, 1)
     L.new(n1.outputs['Fac'], cr.inputs['Fac'])
     n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 900; n2.inputs['Detail'].default_value = 3
     L.new(tc.outputs['Object'], n2.inputs['Vector'])
@@ -66,16 +66,16 @@ def material_pele(ob):
     r4 = N.new('ShaderNodeValToRGB'); r4.color_ramp.elements[0].position = 0.5; r4.color_ramp.elements[1].position = 0.68
     L.new(n4.outputs['Fac'], r4.inputs['Fac'])
     mv = N.new('ShaderNodeMix'); mv.data_type = 'RGBA'; mv.blend_type = 'MIX'
-    mv.inputs['B'].default_value = (0.42, 0.11, 0.07, 1)
+    mv.inputs['B'].default_value = (0.58, 0.17, 0.12, 1)
     L.new(r4.outputs['Color'], mv.inputs['Factor']); L.new(mr.outputs['Result'], mv.inputs['A'])
     mf = N.new('ShaderNodeMath'); mf.operation = 'MULTIPLY'; mf.inputs[1].default_value = 0.55
     L.new(r4.outputs['Color'], mf.inputs[0]); L.new(mf.outputs['Value'], mv.inputs['Factor'])
     L.new(mv.outputs['Result'], b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = 0.42
-    b.inputs['Subsurface Weight'].default_value = 0.25
+    b.inputs['Roughness'].default_value = 0.55
+    b.inputs['Subsurface Weight'].default_value = float(os.environ.get('SSS', 0.25))
     b.inputs['Subsurface Radius'].default_value = (0.010, 0.004, 0.002)
     b.inputs['Subsurface Scale'].default_value = 0.4
-    b.inputs['Specular IOR Level'].default_value = 0.45
+    b.inputs['Specular IOR Level'].default_value = 0.3
     # relevo: poros (voronoi) + pele fina
     vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 2200; vo.feature = 'F1'
     L.new(tc.outputs['Object'], vo.inputs['Vector'])
@@ -83,7 +83,7 @@ def material_pele(ob):
     L.new(tc.outputs['Object'], n3.inputs['Vector'])
     ad = N.new('ShaderNodeMath'); ad.operation = 'ADD'
     L.new(vo.outputs['Distance'], ad.inputs[0]); L.new(n3.outputs['Fac'], ad.inputs[1])
-    bm = N.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = 0.35; bm.inputs['Distance'].default_value = 0.0004
+    bm = N.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = float(os.environ.get('RELEVO', 0.15)); bm.inputs['Distance'].default_value = 0.0004
     L.new(ad.outputs['Value'], bm.inputs['Height']); L.new(bm.outputs['Normal'], b.inputs['Normal'])
     # ---- corte: mapas de cor e relevo projetados pelo objeto vazio 'ferida'
     tf = N.new('ShaderNodeTexCoord'); tf.name = 'tc_ferida'
@@ -99,7 +99,7 @@ def material_pele(ob):
     mc = N.new('ShaderNodeMix'); mc.data_type = 'RGBA'
     L.new(ic.outputs['Alpha'], mc.inputs['Factor']); L.new(mv.outputs['Result'], mc.inputs['A']); L.new(ic.outputs['Color'], mc.inputs['B'])
     L.new(mc.outputs['Result'], b.inputs['Base Color'])
-    mr2 = N.new('ShaderNodeMapRange'); mr2.inputs['To Min'].default_value = 0.42; mr2.inputs['To Max'].default_value = 0.22
+    mr2 = N.new('ShaderNodeMapRange'); mr2.inputs['To Min'].default_value = 0.55; mr2.inputs['To Max'].default_value = 0.6
     L.new(ic.outputs['Alpha'], mr2.inputs['Value']); L.new(mr2.outputs['Result'], b.inputs['Roughness'])
     dp = N.new('ShaderNodeDisplacement'); dp.inputs['Midlevel'].default_value = 0.5; dp.inputs['Scale'].default_value = 0.006
     L.new(ih.outputs['Color'], dp.inputs['Height']); L.new(dp.outputs[0], N['Material Output'].inputs['Displacement'])
@@ -157,6 +157,71 @@ def fios(f, sup, H, mat):
         o = bpy.data.objects.new(f'fio{k}', cu); o.data.materials.append(mat)
         bpy.context.scene.collection.objects.link(o)
 
+# ---------------------------------------------------------------- tesoura (frames 158-197)
+# chaves medidas no original, em px do frame (1080x1920): pivô x, y, direção das lâminas na imagem (graus, anti-horário
+# a partir da direita), abertura (graus)
+TESOURA = [(156, -350, 2250, 35, 34), (165, 660, 1580, 40, 34), (171, 642, 1535, 14, 30), (175, 640, 1530, 12, 2),
+           (178, 636, 1545, 16, 2), (185, 610, 1755, 30, 2), (197, -420, 2350, 32, 2)]
+
+def _metal():
+    m = bpy.data.materials.new('metal'); m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.70, 0.76, 0.86, 1); b.inputs['Metallic'].default_value = 1.0
+    b.inputs['Roughness'].default_value = 0.22
+    return m
+
+def cria_tesoura():
+    mat = _metal(); partes = []
+    for lado in (1, -1):
+        raiz = bpy.data.objects.new(f'tes{lado}', None); bpy.context.scene.collection.objects.link(raiz)
+        # lâmina: prisma achatado afinando até a ponta
+        perfil = [(0.0, 0.0), (0.012, 0.0045), (0.05, 0.0012), (0.054, 0.0), (0.05, -0.0004), (0.0, -0.001),
+                  (-0.022, -0.002), (-0.022, 0.004)]
+        perfil = [(x, y * lado) for x, y in perfil]
+        n = len(perfil); e = 0.0008
+        V = [(x, y, -e * lado) for x, y in perfil] + [(x, y, e - e * lado) for x, y in perfil]
+        F = [list(range(n)), list(range(2 * n - 1, n - 1, -1))] + [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
+        me = bpy.data.meshes.new('lamina'); me.from_pydata(V, [], F); me.materials.append(mat)
+        lb = bpy.data.objects.new('lamina', me); bpy.context.scene.collection.objects.link(lb); lb.parent = raiz
+        bv = lb.modifiers.new('bv', 'BEVEL'); bv.width = 0.0004; bv.segments = 2
+        # argola
+        cu = bpy.data.curves.new('argola', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.0018; cu.bevel_resolution = 4
+        sp = cu.splines.new('NURBS'); k = 16; sp.points.add(k - 1); sp.use_cyclic_u = True; sp.order_u = 4
+        for i in range(k):
+            a = 2 * math.pi * i / k
+            sp.points[i].co = (-0.034 + 0.012 * math.cos(a), lado * (0.011 + 0.008 * math.sin(a)), 0, 1)
+        cu.materials.append(mat)
+        ar = bpy.data.objects.new('argola', cu); bpy.context.scene.collection.objects.link(ar); ar.parent = raiz
+        partes.append(raiz)
+    return partes
+
+def poe_tesoura(partes, f, cam, C0, ex, ey, nn):
+    fs = [t[0] for t in TESOURA]
+    vis = fs[0] < f < fs[-1]
+    for r in partes:
+        for c in [r] + list(r.children): c.hide_render = not vis
+    if not vis: return
+    x, y, ang, ab = (float(np.interp(f, fs, [t[i] for t in TESOURA])) for i in (1, 2, 3, 4))
+    # raio da câmera pelo pixel até o plano 8 mm acima da pele
+    bpy.context.view_layer.update()
+    cd = cam.data; mw = cam.matrix_world
+    larg = cd.sensor_width; alt = larg * 1920 / 1080
+    d = Vector(((x / 1080 - 0.5) * larg, (0.5 - y / 1920) * alt, -cd.lens))
+    d = (mw.to_3x3() @ d).normalized(); o = mw.translation
+    P0 = C0 + nn * 0.008
+    t = (P0 - o).dot(nn) / d.dot(nn)
+    piv = o + d * t
+    # direção na imagem -> direção no plano (eixos da câmera projetados)
+    cx = (mw.to_3x3() @ Vector((1, 0, 0))); cy = (mw.to_3x3() @ Vector((0, 1, 0)))
+    a = math.radians(ang)
+    dirx = (cx * math.cos(a) + cy * math.sin(a)); dirx = (dirx - nn * dirx.dot(nn)).normalized()
+    diry = nn.cross(dirx)
+    for r, lado in zip(partes, (1, -1)):
+        b = math.radians(ab / 2) * -lado
+        bx = dirx * math.cos(b) + diry * math.sin(b); by = nn.cross(bx)
+        r.matrix_world = Matrix((list(bx) + [0], list(by) + [0], list(nn) + [0], [0, 0, 0, 1])).transposed()
+        r.location = piv; r.scale = (0.72, 0.72, 0.72)
+
 def material_fio():
     m = bpy.data.materials.new('fio'); m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']
@@ -164,7 +229,7 @@ def material_fio():
     b.inputs['Subsurface Weight'].default_value = 0.2; b.inputs['Subsurface Radius'].default_value = (0.001, 0.001, 0.001)
     return m
 
-def pelos(ob, J, n=int(os.environ.get('NPELOS', 30000)), semente=3, corte=None):
+def pelos(ob, J, n=int(os.environ.get('NPELOS', 90000)), semente=3, corte=None):
     """Pelos curtos fio a fio (curvas), da avaliação da malha com subdivisão: deitados para baixo, 3-7 mm."""
     dg = bpy.context.evaluated_depsgraph_get()
     me = ob.evaluated_get(dg).to_mesh()
@@ -176,7 +241,7 @@ def pelos(ob, J, n=int(os.environ.get('NPELOS', 30000)), semente=3, corte=None):
     a, b, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
     cen = (a + b + c) / 3
     area = 0.5 * np.linalg.norm(np.cross(b - a, c - a), axis=1)
-    w = area * ((cen[:, 2] > az + 0.03) & (cen[:, 2] < jz + 0.05)) * (1 + 0 * cen[:, 0])
+    w = area * ((cen[:, 2] > az + 0.075) & (cen[:, 2] < jz + 0.05)) * (1 + 0 * cen[:, 0])
     w = w * (np.abs(cen[:, 0]) > 0.03)
     if corte is not None:
         C0, ex, ey = (np.array(x) for x in corte)
@@ -218,10 +283,57 @@ def pelos(ob, J, n=int(os.environ.get('NPELOS', 30000)), semente=3, corte=None):
     o = bpy.data.objects.new('pelos', hc); bpy.context.scene.collection.objects.link(o)
     return o
 
+# ---------------------------------------------------------------- roupa: bermuda, meia, tênis
+def _mat_tecido(nome, cor, rug, escala_dobra, forca):
+    m = bpy.data.materials.new(nome); m.use_nodes = True
+    nt = m.node_tree; N = nt.nodes; L = nt.links; b = N['Principled BSDF']
+    b.inputs['Base Color'].default_value = cor + (1,); b.inputs['Roughness'].default_value = rug
+    b.inputs['Specular IOR Level'].default_value = 0.25
+    tc = N.new('ShaderNodeTexCoord')
+    n1 = N.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = escala_dobra; n1.inputs['Detail'].default_value = 3
+    L.new(tc.outputs['Object'], n1.inputs['Vector'])
+    n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 900; n2.inputs['Detail'].default_value = 2
+    L.new(tc.outputs['Object'], n2.inputs['Vector'])
+    ad = N.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = 0.15
+    L.new(n2.outputs['Fac'], ad.inputs[0]); L.new(n1.outputs['Fac'], ad.inputs[2])
+    bm = N.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = forca; bm.inputs['Distance'].default_value = 0.004
+    L.new(ad.outputs['Value'], bm.inputs['Height']); L.new(bm.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+def veste(ob, REP, nome, sel, desloca, mat, espessura=0.002, achata=None):
+    """Peça de roupa a partir das faces da perna: escolhe faces pela posição de repouso, empurra pela normal."""
+    me = ob.data
+    P = np.array([v.co[:] for v in me.vertices]); Nn = np.array([v.normal[:] for v in me.vertices])
+    faces = [list(p.vertices) for p in me.polygons if all(sel(REP[i]) for i in p.vertices)]
+    us = sorted({i for f in faces for i in f}); mp = {i: k for k, i in enumerate(us)}
+    Q = np.array([P[i] + Nn[i] * desloca(REP[i]) for i in us])
+    if achata is not None: Q[:, 2] = np.maximum(Q[:, 2], achata)
+    m2 = bpy.data.meshes.new(nome); m2.from_pydata([tuple(q) for q in Q], [], [[mp[i] for i in f] for f in faces])
+    m2.polygons.foreach_set('use_smooth', [True] * len(m2.polygons))
+    o = bpy.data.objects.new(nome, m2); bpy.context.scene.collection.objects.link(o)
+    so = o.modifiers.new('esp', 'SOLIDIFY'); so.thickness = espessura; so.offset = 1
+    sb = o.modifiers.new('sub', 'SUBSURF'); sb.levels = 1; sb.render_levels = 2
+    m2.materials.append(mat)
+    return o
+
+def roupas(ob, REP, J):
+    kz = J['joint-l-knee'][2]; az = J['joint-l-ankle'][2]
+    bainha = kz + float(os.environ.get('BAINHA', 0.035))
+    # bermuda lilás-acinzentada (#DCCDD5 no original), larga na barra
+    mb = _mat_tecido('bermuda', (0.50, 0.45, 0.58), 0.85, 9, 0.9)
+    veste(ob, REP, 'bermuda', lambda r: r[2] > bainha,
+          lambda r: 0.012 + 0.022 * np.clip((bainha + 0.12 - r[2]) / 0.12, 0, 1), mb, 0.003)
+    # meia azul-clara
+    mm = _mat_tecido('meia', (0.30, 0.38, 0.80), 0.95, 60, 0.25)
+    veste(ob, REP, 'meia', lambda r: az - 0.05 < r[2] < az + 0.065, lambda r: 0.0028, mm, 0.0015)
+    # tênis branco: pé inflado, sola achatada no chão
+    mt = _mat_tecido('tenis', (0.80, 0.80, 0.78), 0.55, 30, 0.15)
+    veste(ob, REP, 'tenis', lambda r: r[2] < az - 0.02, lambda r: 0.011 if r[2] > 0.02 else 0.016, mt, 0.004)
+
 # ---------------------------------------------------------------- câmera, luz, mundo
 def mundo():
     w = bpy.data.worlds.new('mundo'); bpy.context.scene.world = w; w.use_nodes = True
-    bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = (0.35, 0.62, 1.0, 1); bg.inputs['Strength'].default_value = 0.15
+    bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = (0.35, 0.62, 1.0, 1); bg.inputs['Strength'].default_value = float(os.environ.get('MUNDO', 0.08))
 
 def luzes(alvo):
     def area(nome, pos, cor, e, tam):
@@ -230,8 +342,9 @@ def luzes(alvo):
         o.location = pos
         d = Vector(alvo) - Vector(pos); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
         return o
-    area('chave', (alvo[0] + 0.3, alvo[1] - 1.5, alvo[2] + 0.7), (1.0, 0.86, 0.72), float(os.environ.get('CHAVE', 150)), 0.25)
-    area('recorte', (alvo[0] - 0.6, alvo[1] + 1.2, alvo[2] + 0.4), (0.55, 0.75, 1.0), 40, 1.5)
+    area('chave', (alvo[0] + 1.1, alvo[1] - 1.1, alvo[2] + 0.6), (1.0, 0.86, 0.72), float(os.environ.get('CHAVE', 120)), 0.25)
+    area('preench', (alvo[0] + 1.2, alvo[1] + 0.9, alvo[2] + 0.2), (1.0, 0.80, 0.68), float(os.environ.get('PREENCH', 8)), 1.2)
+    area('recorte', (alvo[0] - 0.6, alvo[1] + 1.2, alvo[2] + 0.4), (0.85, 0.88, 1.0), float(os.environ.get('RECORTE', 15)), 1.5)
 
 def camera():
     c = bpy.data.cameras.new('cam'); c.lens = LENTE; c.sensor_fit = 'HORIZONTAL'; c.sensor_width = SENSOR
@@ -240,8 +353,19 @@ def camera():
     bpy.context.scene.camera = o
     return o
 
-def poe_camera(o, f, C0, eixo_x, eixo_y, normal):
-    r = CAM[f]
+_AJ = f'{RAIZ}/desmontagens/dados/stitches_camera_ajuste.json'
+AJUSTE = json.load(open(_AJ)) if os.path.exists(_AJ) and os.environ.get('SEM_AJUSTE') != '1' else None
+
+def cam_frame(f):
+    """Câmera encadeada do frame f, corrigida pela régua dos pontos (stitches_camera_ajuste.json)."""
+    r = dict(CAM[f])
+    if AJUSTE:
+        a = AJUSTE['frames'][f]
+        r['esc'] *= a['k']; r['cx0'] += a['dx']; r['cy0'] += a['dy']
+    return r
+
+def poe_camera(o, f, C0, eixo_x, eixo_y, normal, r=None):
+    r = r or cam_frame(f)
     k = W0 / 1080.0
     alvo = C0 + eixo_x * (r['cx0'] - 540) * k - eixo_y * (r['cy0'] - 960) * k
     D0 = (W0 / 2) / math.tan(math.atan(SENSOR / 2 / LENTE))
@@ -253,6 +377,58 @@ def poe_camera(o, f, C0, eixo_x, eixo_y, normal):
     o.data.dof.focus_distance = D
     o.data.dof.aperture_fstop = float(os.environ.get('FSTOP', 5.6))
     return alvo
+
+def projeta_pontos(cam, sup):
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene; bpy.context.view_layer.update()
+    P = []
+    for vp in FE.V_PONTOS:
+        q = world_to_camera_view(sc, cam, sup.ponto(float(FE.centro_u(vp)), float(vp), 0.0))
+        P.append((q.x * 1080, (1 - q.y) * 1920))
+    return np.array(P)
+
+def resolve_camera(cam, sup, C0, ex, ey, nn):
+    """Para cada frame medido na régua, ajusta zoom e centro até os pontos projetados terem o mesmo passo e o
+    mesmo centro (mediana dos pontos visíveis) que no original. Grava a correção suavizada."""
+    from scipy.ndimage import median_filter, gaussian_filter1d
+    sc = bpy.context.scene; sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
+    REG = json.load(open(f'{RAIZ}/desmontagens/dados/stitches_regua.json'))
+    fs = sorted(int(k) for k in REG if int(k) <= 730)
+    K, DX, DY = [], [], []
+    for f in fs:
+        o = REG[str(f)]; r = dict(CAM[f]); r0 = dict(r)
+        Po = np.array(o['pts'])
+        for _ in range(10):
+            poe_camera(cam, f, C0, ex, ey, nn, r)
+            P = projeta_pontos(cam, sup)
+            # alinha a lista de pontos do original com a do modelo (deslocamento inteiro de índice)
+            melhor = None
+            for s0 in range(-len(Po) + 2, len(P) - 1):
+                idx = [(i, i + s0) for i in range(len(Po)) if 0 <= i + s0 < len(P)]
+                if len(idx) < max(3, len(Po) - 2): continue
+                a = Po[[i for i, _ in idx]]; b = P[[j for _, j in idx]]
+                d = a - b; err = float(np.mean(np.hypot(*(d - d.mean(0)).T)))
+                tot = err + 0.02 * float(np.hypot(*d.mean(0)))
+                if melhor is None or tot < melhor[0]: melhor = (tot, a, b)
+            if melhor is None: break
+            _, a, b = melhor
+            pa = float(np.median(np.hypot(*np.diff(a, axis=0).T))); pb = float(np.median(np.hypot(*np.diff(b, axis=0).T)))
+            r['esc'] *= pa / pb
+            d = (b - a).mean(0)
+            r['cx0'] += d[0] / r['esc']; r['cy0'] += d[1] / r['esc']
+        K.append(r['esc'] / r0['esc']); DX.append(r['cx0'] - r0['cx0']); DY.append(r['cy0'] - r0['cy0'])
+        print(f, round(K[-1], 3), round(DX[-1], 1), round(DY[-1], 1), flush=True)
+    fs = np.array(fs); n = len(CAM)
+    def suaviza(a, neutro):
+        a = gaussian_filter1d(median_filter(np.array(a), 9, mode='nearest'), 3, mode='nearest')
+        tudo = np.interp(np.arange(n), fs, a)
+        # fora da régua volta ao encadeado: entra entre 60 e 100, sai entre 730 e 790
+        w = np.clip((np.arange(n) - 60) / 40, 0, 1) * np.clip((790 - np.arange(n)) / 60, 0, 1)
+        return neutro + (tudo - neutro) * w
+    k, dx, dy = suaviza(K, 1.0), suaviza(DX, 0.0), suaviza(DY, 0.0)
+    json.dump({'nota': 'correção da câmera encadeada pela régua dos pontos: esc*k, cx0+dx, cy0+dy (px do frame 0)',
+               'frames': [{'f': i, 'k': round(float(k[i]), 4), 'dx': round(float(dx[i]), 2), 'dy': round(float(dy[i]), 2)} for i in range(n)]},
+              open(_AJ, 'w'))
 
 def rot_x(P, c, ang):
     a = math.radians(ang); ca, sa = math.cos(a), math.sin(a)
@@ -318,6 +494,7 @@ def main():
     ob, V, J = perna()
     material_pele(ob)
     sub = ob.modifiers.new('sub', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
+    REP = np.array([v.co[:] for v in ob.data.vertices])
     pose_perna_tras(ob, J)
     if os.environ.get('CAL') == '1':   # calibração da silhueta: só a perna da frente
         bm = bmesh.new(); bm.from_mesh(ob.data)
@@ -337,6 +514,7 @@ def main():
     cam = camera()
     if os.environ.get('SILHUETA', '1') != '0':
         deforma_silhueta(ob, cam, J, C0, eixo_x, eixo_y, normal)
+    if os.environ.get('ROUPA', '1') != '0': roupas(ob, REP, J)
     if os.environ.get('PELOS', '1') != '0': pelos(ob, J, corte=(C0, eixo_x, eixo_y))
     emp = bpy.data.objects.new('ferida', None); bpy.context.scene.collection.objects.link(emp)
     emp.matrix_world = Matrix((list(eixo_x) + [0], list(eixo_y) + [0], list(normal) + [0], [0, 0, 0, 1])).transposed()
@@ -346,12 +524,16 @@ def main():
     try: sc.cycles.feature_set = 'EXPERIMENTAL'
     except Exception: pass
     sup = Superficie(ob, C0, eixo_x, eixo_y, normal)
+    if os.environ.get('RESOLVE') == '1':
+        resolve_camera(cam, sup, C0, eixo_x, eixo_y, normal); return
     mfio = material_fio()
     pasta_m = f'{RAIZ}/_trab/zack/mapas'; os.makedirs(pasta_m, exist_ok=True)
     os.makedirs(a.saida, exist_ok=True)
     lst = [int(x) for x in a.frames.split(',')] if a.frames else range(a.ini, a.fim + 1, a.passo)
+    tes = cria_tesoura()
     for f in lst:
         poe_camera(cam, f, C0, eixo_x, eixo_y, normal)
+        poe_tesoura(tes, f, cam, C0, eixo_x, eixo_y, normal)
         H = mapas_frame(f, pasta_m)
         fios(f, sup, H, mfio)
         sc.render.filepath = f'{a.saida}/{f:05d}.png'

@@ -24,8 +24,8 @@ def centro_u(v):
     y = 960 - np.asarray(v) / PXM
     return (np.interp(y, _LC[:, 0], _LC[:, 1]) - 540) * PXM
 
-N_PONTOS = 13
-V_PONTOS = np.linspace(V_TOPO - 0.004, V_BASE + 0.004, N_PONTOS)
+N_PONTOS = 12   # contados no original (frames 280-400)
+V_PONTOS = np.linspace(V_TOPO - 0.0008, V_BASE + 0.0008, N_PONTOS)   # passo 9 mm = 39 px no frame 0 (régua)
 
 def suave(t, a, b):
     x = np.clip((t - a) / (b - a), 0, 1)
@@ -35,11 +35,11 @@ def estado(f):
     """Parâmetros de cada fase no frame f."""
     s = {}
     # meia abertura do corte (m)
-    s['abre'] = 0.0019 * (1 - suave(f, 108, 158)) + 0.00012 + 0.0006 * suave(f, 448, 530) * (1 - suave(f, 700, 770)) \
-                - 0.00012 * suave(f, 770, 900)
-    s['fundo'] = 0.0004 * (1 - suave(f, 108, 158)) + 0.0004
+    s['abre'] = 0.0024 * (1 - suave(f, 108, 158)) + 0.0011 + 0.0006 * suave(f, 448, 530) * (1 - suave(f, 700, 770)) \
+                - 0.0011 * suave(f, 700, 900)
+    s['fundo'] = 0.0006 * (1 - suave(f, 108, 158)) + 0.0007
     s['incha'] = suave(f, 298, 440) * (1 - 0.7 * suave(f, 700, 800)) * (1 - suave(f, 800, 925))
-    s['colageno'] = suave(f, 450, 520) * (1 - suave(f, 562, 600))
+    s['colageno'] = suave(f, 430, 465) * (1 - suave(f, 562, 600))
     s['vasos'] = suave(f, 572, 680)
     s['escurece'] = suave(f, 678, 705)
     s['preenche'] = suave(f, 695, 760)
@@ -66,12 +66,12 @@ def _vasos(cresce):
     for k in range(9):
         v0 = V_TOPO - (k + 0.5) * (V_TOPO - V_BASE) / 9
         ramos = [(centro_u(v0), v0, rng.uniform(-1, 1) * 0.6 - math.pi / 2, 1.0)]
-        comp = 0.0035 * cresce
+        comp = 0.0075 * cresce
         for _ in range(4):
             novos = []
             for (u, v, a, e) in ramos:
                 u2, v2 = u + comp * math.cos(a) * 0.35, v + comp * math.sin(a)
-                cv2.line(img, px(u, v), px(u2, v2), 255, max(1, int(5 * e)))
+                cv2.line(img, px(u, v), px(u2, v2), 255, max(3, int(34 * e)))
                 novos.append((u2, v2, a + rng.uniform(-0.6, 0.6), e * 0.8))
                 if rng.random() < 0.6: novos.append((u2, v2, a + rng.choice([-1, 1]) * rng.uniform(0.6, 1.2), e * 0.65))
             ramos = novos
@@ -100,12 +100,12 @@ def mapas(f):
     if s['incha'] > 0:
         fase = np.ones_like(VV)
         for vp in V_PONTOS: fase = np.minimum(fase, np.abs(VV - vp) / ((V_TOPO - V_BASE) / (N_PONTOS - 1) / 2))
-        perfil = 0.55 + 0.45 * np.clip(fase, 0, 1) ** 0.7
-        lado = np.exp(-((np.abs(du) - (a + 0.0016)) / 0.0018) ** 2) + 0.5 * np.exp(-(du / 0.004) ** 2)
-        gomos = 0.0021 * s['incha'] * perfil * lado * dentro * (1 + 0.15 * _RUIDO[1])
+        perfil = 0.72 + 0.28 * np.clip(fase, 0, 1) ** 0.7
+        lado = np.exp(-((np.abs(du) - (a + 0.0022)) / 0.0026) ** 2) + 0.5 * np.exp(-(du / 0.004) ** 2)
+        gomos = 0.0017 * s['incha'] * perfil * lado * dentro * (1 + 0.04 * _RUIDO[2])
     # tecido novo preenche o sulco
     enche = s['preenche'] * (-sulco) * 0.9
-    H = sulco + labio + gomos + enche + 0.00003 * _RUIDO[0] * dentro
+    H = sulco + labio + gomos + enche + 0.00001 * _RUIDO[0] * dentro
     H = H * _BORDA
     # ---------------- cor
     rgb = np.zeros((NV, NU, 3), np.float32); al = np.zeros((NV, NU), np.float32)
@@ -116,8 +116,8 @@ def mapas(f):
     # inflamação: vermelho-rosado nas bordas
     if s['incha'] > 0 or s['cicatriz'] > 0:
         inf = np.clip(np.exp(-(du / 0.0055) ** 2) * dentro * 1.2, 0, 1)
-        cor_inf = np.array([0.78, 0.36, 0.36]) * (1 - s['incha']) + np.array([0.70, 0.20, 0.24]) * s['incha']
-        cor_inf = cor_inf * (1 + 0.08 * _RUIDO[1][..., None])
+        cor_inf = np.array([0.78, 0.36, 0.36]) * (1 - s['incha']) + np.array([0.55, 0.15, 0.24]) * s['incha']
+        cor_inf = cor_inf * (1 + 0.025 * _RUIDO[2][..., None])
         k = (inf * max(s['incha'], s['cicatriz'] * 0.7))[..., None]
         rgb = rgb * (1 - k) + cor_inf * k; al = np.maximum(al, k[..., 0])
     # colágeno: faixa amarela no fundo do sulco
@@ -131,7 +131,7 @@ def mapas(f):
         rosa = np.array([0.88, 0.55, 0.50])
         rgb = rgb * (1 - k) + rosa * k; al = np.maximum(al, k[..., 0])
     if s['vasos'] > 0:
-        vm = _vasos(s['vasos']) * np.exp(-(du / 0.0045) ** 2)
+        vm = _vasos(s['vasos']) * np.exp(-(du / 0.006) ** 2)
         cor_v = np.array([1.0, 0.10, 0.0]) * (1 - s['escurece']) + np.array([0.45, 0.06, 0.08]) * s['escurece']
         k = vm[..., None] * (1 - 0.8 * s['preenche'])
         rgb = rgb * (1 - k) + cor_v * k; al = np.maximum(al, k[..., 0])
@@ -151,11 +151,11 @@ def pontos(f):
     """Curvas do fio em coordenadas locais (u, v, altura acima da pele, raio)."""
     s = estado(f)
     if s['pontos_vis'] <= 0: return []
-    R = 0.00042 * s['pontos_vis']
+    R = 0.0006 * s['pontos_vis']
     cur = []
     aperto = suave(f, 110, 158)
-    meio = 0.0058 * (1 - aperto) + 0.0025 * aperto
-    arco = 0.0016 * (1 - aperto) + 0.0008 * aperto
+    meio = 0.0058 * (1 - aperto) + 0.0036 * aperto
+    arco = 0.0022 * (1 - aperto) + 0.0019 * aperto
     n = s['n_pontos']
     for i in range(n):
         vp = V_PONTOS[i]; uc = float(centro_u(vp))
@@ -163,29 +163,29 @@ def pontos(f):
         pts = []
         for t in np.linspace(0, 1, 9):
             u = uc - meio + 2 * meio * t
-            v = vp - 0.0012 + 0.0024 * t
-            h = arco * math.sin(math.pi * t) ** 0.8 - 0.00015
+            v = vp - 0.0032 + 0.0064 * t
+            h = arco * math.sin(math.pi * t) ** 0.8 + 0.00005   # pontas na pele: fio sob a pele brilha pelo SSS
             pts.append((u, v, h))
         cur.append((pts, R))
         # alça solta pendurada à direita (até o aperto)
         if s['alca'] > 0 and i < n - 1:
             al = s['alca']
-            u0, v0 = uc + meio, vp + 0.0012
-            u1, v1 = float(centro_u(V_PONTOS[i + 1])) - meio, V_PONTOS[i + 1] - 0.0012
+            u0, v0 = uc + meio, vp + 0.0032
+            u1, v1 = float(centro_u(V_PONTOS[i + 1])) - meio, V_PONTOS[i + 1] - 0.0032
             pts = []
             for t in np.linspace(0, 1, 18):
                 # alça que pende para a direita e para baixo e volta à entrada do ponto seguinte
                 b = math.sin(math.pi * t)
-                u = u0 + (u1 - u0) * t + al * 0.012 * b ** 0.8
-                v = v0 + (v1 - v0) * t - al * 0.006 * b ** 1.5
+                u = u0 + (u1 - u0) * t + al * 0.05 * b ** 0.8
+                v = v0 + (v1 - v0) * t - al * 0.018 * b ** 1.5
                 pts.append((u, v, 0.00035 + 0.0002 * math.sin(math.pi * t)))
             cur.append((pts, R))
     # fio que segue para a agulha (sai do último ponto para a direita) até o corte da tesoura
     if n and s['cauda'] > 0 and f >= 100:
-        vp = V_PONTOS[n - 1] + 0.0012; u0 = float(centro_u(vp)) + meio
+        vp = V_PONTOS[n - 1] + 0.0032; u0 = float(centro_u(vp)) + meio
         cur.append(([(u0 + 0.0008 * k, vp - 0.0004 * min(k, 3) / 3, 0.0004 + 0.00005 * k) for k in range(0, 80, 4)], R * 0.9))
     elif n and f >= 176:   # ponta cortada
-        vp = V_PONTOS[n - 1] + 0.0012; u0 = float(centro_u(vp)) + meio
+        vp = V_PONTOS[n - 1] + 0.0032; u0 = float(centro_u(vp)) + meio
         cur.append(([(u0 + 0.0008 * k, vp, 0.0004) for k in range(0, 8)], R * 0.9))
     # antes de 100: fio sai do ponto atual para a esquerda (para a agulha, fora do quadro)
     if f < 100:
