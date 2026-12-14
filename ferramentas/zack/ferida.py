@@ -38,7 +38,7 @@ def estado(f):
     s['abre'] = 0.0031 * (1 - suave(f, 108, 158)) + 0.0011 + 0.0006 * suave(f, 448, 530) * (1 - suave(f, 700, 770)) \
                 - 0.0011 * suave(f, 700, 900)
     s['fundo'] = 0.0006 * (1 - suave(f, 108, 158)) + 0.0007
-    s['incha'] = suave(f, 298, 440) * (1 - 0.7 * suave(f, 700, 800)) * (1 - suave(f, 800, 925))
+    s['incha'] = suave(f, 300, 345) * (1 - 0.7 * suave(f, 700, 800)) * (1 - suave(f, 800, 925))
     s['colageno'] = suave(f, 430, 465) * (1 - suave(f, 562, 600))
     s['vasos'] = suave(f, 572, 680)
     s['escurece'] = suave(f, 678, 705)
@@ -101,8 +101,8 @@ def mapas(f):
         fase = np.ones_like(VV)
         for vp in V_PONTOS: fase = np.minimum(fase, np.abs(VV - vp) / ((V_TOPO - V_BASE) / (N_PONTOS - 1) / 2))
         perfil = 0.72 + 0.28 * np.clip(fase, 0, 1) ** 0.7
-        lado = np.exp(-((np.abs(du) - (a + 0.0022)) / 0.0026) ** 2) + 0.5 * np.exp(-(du / 0.004) ** 2)
-        gomos = 0.0017 * s['incha'] * perfil * lado * dentro * (1 + 0.04 * _RUIDO[2])
+        lado = np.exp(-((np.abs(du) - (a + 0.0026)) / 0.0032) ** 2) + 0.5 * np.exp(-(du / 0.004) ** 2)
+        gomos = 0.0022 * s['incha'] * perfil * lado * dentro * (1 + 0.04 * _RUIDO[2])
     # tecido novo preenche o sulco
     enche = s['preenche'] * (-sulco) * 0.9
     H = sulco + labio + gomos + enche + 0.00001 * _RUIDO[0] * dentro
@@ -115,11 +115,18 @@ def mapas(f):
     rgb += c_fundo * fundo_m[..., None]; al = np.maximum(al, fundo_m)
     # inflamação: vermelho-rosado nas bordas
     if s['incha'] > 0 or s['cicatriz'] > 0:
-        inf = np.clip(np.exp(-(du / 0.0055) ** 2) * dentro * 1.2, 0, 1)
-        cor_inf = np.array([0.78, 0.36, 0.36]) * (1 - s['incha']) + np.array([0.55, 0.15, 0.24]) * s['incha']
+        # gomos rosados de borda nítida, mais largos entre os pontos (medido no original, frames 340-449)
+        fase = np.ones_like(VV)
+        for vp in V_PONTOS: fase = np.minimum(fase, np.abs(VV - vp) / ((V_TOPO - V_BASE) / (N_PONTOS - 1) / 2))
+        larg = 0.0046 + 0.0018 * np.clip(fase, 0, 1) ** 0.8 + 0.0003 * _RUIDO[2]
+        inf = np.clip(np.exp(-(du / larg) ** 6) * dentro * 1.25, 0, 1)
+        cor_inf = np.array([0.78, 0.36, 0.36]) * (1 - s['incha']) + np.array([0.72, 0.20, 0.28]) * s['incha']
         cor_inf = cor_inf * (1 + 0.025 * _RUIDO[2][..., None])
         k = (inf * max(s['incha'], s['cicatriz'] * 0.7))[..., None]
         rgb = rgb * (1 - k) + cor_inf * k; al = np.maximum(al, k[..., 0])
+        # halo amarelado na borda dos gomos
+        halo = (np.exp(-((np.abs(du) - larg * 1.02) / 0.0011) ** 2) * dentro * 0.55 * s['incha'])[..., None]
+        rgb = rgb * (1 - halo) + np.array([0.86, 0.62, 0.32]) * halo; al = np.maximum(al, halo[..., 0])
     # colágeno: faixa amarela no fundo do sulco
     if s['colageno'] > 0:
         k = (np.clip(1 - (du / (a * 0.8)) ** 2, 0, 1) ** 0.4 * ponta * s['colageno'])[..., None]

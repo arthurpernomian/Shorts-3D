@@ -36,3 +36,9 @@ Estilo: render 3D quase fotográfico, um plano só (930 frames a 29,97 fps), câ
 ## Tempos (4 núcleos, CPU)
 - Montagem da cena ~40 s (pelos 90k, subdivisão adaptativa).
 - 540×960 com 16 amostras: ~15 s por frame, ~4 h para 930 frames. Teste a 270 px com 12 amostras: ~3–5 s por frame.
+
+## 15. Inflamação: medir início e cor no original, frame a frame
+- No primeiro corte de 15 s, a inflamação começava tarde e com uma cor escura demais. O valor sRGB da imagem de cor (0.55,0.15,0.24) ficava quase invisível por baixo dos pelos.
+- O original mostra gomos já fortes no frame 340. Eles são rosados (~200,80,95), têm borda nítida, alargam entre os pontos e têm um halo amarelado.
+- Correção: incha = suave(300,345); máscara exp(-(du/larg)^6), com larg mais larga entre os pontos; cor (0.72,0.20,0.28); halo (0.86,0.62,0.32).
+- Lição: antes do render longo, conferir lado a lado um frame de cada fase (não só os frames de câmera).
