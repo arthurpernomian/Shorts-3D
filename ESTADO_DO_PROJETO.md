@@ -21,7 +21,7 @@
 ## 2. Situação atual
 
 **Samurai 15 s (recriação do Rick Clips): v4 entregue. Avaliação do dono: "quase perfeito". Depois: "os bonecos ainda não estão no padrão: muito simples, sem textura, sem contorno".**
-- v4.1 (14/12): pele das imagens aprovadas aplicada e conferida em 7 frames de teste (12, 80, 170, 230, 320, 390, 420), com o antes e o depois enviados ao dono. **Falta:** a aprovação do dono, o render do vídeo inteiro com a pele e o lado a lado com o original (o vídeo original ainda não foi reenviado nesta sessão).
+- v4.1 (14/12): pele das imagens aprovadas aplicada e conferida em 7 frames de teste (12, 80, 170, 230, 320, 390, 420), com o antes e o depois enviados ao dono. Vídeo inteiro renderizado (469 frames, plano 2 com vala, bomba e chão corrigidos) e entregue: `entrega/samurai15/samurai15_v4.1.mp4` e `samurai15_v4.1_lado_a_lado.mp4` (939 frames, 31,3 s: áudio do original, depois o da recriação). O original foi baixado do Drive do dono (id 12jDPjIFffBaw8vDWRnV7inZXqFvRFmYz). **Falta:** a avaliação do dono. Diferença ainda visível: a vala do plano 2 sai mais escura e marcada que a do original.
 - Entregues: `entrega/samurai15/samurai15_v4.mp4` e `samurai15_v4_lado_a_lado.mp4` (fora do git; o dono já recebeu os dois).
 - Diferenças que ainda restam, a atacar se o dono pedir ajustes:
   1. Céu com nuvens mais fortes que as do original (o original é azul-acinzentado, suave).
@@ -68,6 +68,6 @@ Antes de rodar, confira os argumentos aceitos no `main()` de cada script.
 
 - Mostrar ao dono o antes e o depois da pele e esperar a aprovação.
 - Com o vídeo original em `_videos/`, extrair os frames (passo 2) e montar o lado a lado de cada frame de teste.
-- Aprovada a pele: compor o vídeo inteiro (renders completos, passos 5 a 8) e montar o lado a lado v4.1.
+- Ler a avaliação do dono sobre o lado a lado v4.1 e ajustar o que ele apontar (candidatos: vala do plano 2 mais suave, luz noturna na roupa e no cabelo).
 - Se o dono quiser os personagens mais integrados à luz da noite, testar um tom leve da cena só na roupa e no cabelo (o rosto continua branco).
 - Próxima recriação: aplicar o Estudo D desde o início (levantamento → `METODO.md` → câmera → prova de um plano → vídeo inteiro).
