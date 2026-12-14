@@ -107,10 +107,13 @@ import pyloudnorm as pyln
 med = pyln.Meter(SR)
 def a_lufs(x, alvo): return x * 10 ** ((alvo - med.integrated_loudness(x.T)) / 20)
 norm = lambda x: x / (np.abs(x).max() + 1e-9)
-voz_n = a_lufs(voz, -13.6)
+SEM_VOZ = np.abs(voz).max() < 1e-6      # sem narração (voz paga não autorizada): fundo sobe ~20 dB, mantendo o equilíbrio
+voz_n = voz * 0 if SEM_VOZ else a_lufs(voz, -13.6)
+if SEM_VOZ: duck = np.ones_like(duck)
 mus_n = a_lufs(mus, -37.0) * duck
 fx_n = a_lufs(fx, -36.0); amb_n = a_lufs(amb, -42.0)
 mix = voz_n + mus_n + fx_n + amb_n
+if SEM_VOZ: mix = a_lufs(mix, -16.0)
 pico = np.abs(mix).max(); mix = mix / max(1.0, pico / 0.89)
 print('LUFS mix', round(med.integrated_loudness(mix.T), 1), 'pico', round(20 * np.log10(np.abs(mix).max()), 1))
 sf.write(os.path.join(saida, 'mix.wav'), mix.T, SR)
