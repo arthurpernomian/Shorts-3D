@@ -109,3 +109,9 @@
 - **Bomba do original:** ferro escuro brilhante, facetado e amassado, com uma placa quadrada rebitada. Não é uma esfera lisa.
 - **Chão do original:** liso e escuro, quase sem textura. Textura de terra forte (Poly Haven) deixou o chão enrugado demais; ela entra com 22% de mistura e relevo de 0,15.
 - **Lição geral:** conferir a **superfície** (textura, material, detalhe) lado a lado em recortes de tamanho real, e não só posição, câmera e cor média. A miniatura engana: uma vala tampada parece "fina".
+
+## v4.1: avaliação do dono
+
+- **Pernas tortas.** O joelho dobrado do esqueleto medido, desenhado com traço grosso, lê como perna torta. O padrão do canal é perna reta: ligar quadril ao pé numa linha só (ou travar o joelho na reta) mesmo quando a medição mostra dobra.
+- **Proporção.** Nos próximos prompts de personagem: cabeça menor e tronco um pouco maior que nas imagens B1n a B4n.
+- **Bomba da última cena (tenda) saiu da imagem aprovada, não do modelo 3D.** Depois que um objeto vira modelo 3D num plano, ele tem de ser o mesmo modelo em todos os planos. Conferir objeto por objeto, plano por plano, antes do render final.

@@ -1,3 +1,5 @@
+> **Nota do dono (14/12, depois do v4.1):** nos próximos prompts, a cabeça dos personagens deve ser **menor** e o tronco **um pouco maior**. Pernas retas.
+
 # Samurai 15 s: prompts v3 (acampamento na distância medida)
 
 **Por que refazer.** Na rodada v2, personagens, F2c, F3m e F3n entraram no vídeo. A F2m não entrou: o acampamento saiu mais perto que na F2b.

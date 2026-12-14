@@ -16,12 +16,14 @@
 | Imagens no padrão aprovado: o dono gera no ChatGPT a partir dos meus prompts | Regra do dono | `CLAUDE.md`, regra 7; `producoes/samurai15/PROMPTS_CHATGPT*.md` |
 | **Pele dos personagens vem das imagens aprovadas** (B1n, B2n, B3n, B4n), presa ao esqueleto; código só para pose, rosto e membros (traço grosso marrom-escuro) | O dono rejeitou os bonecos lisos: "muito simples, sem textura, sem contorno" | `ferramentas/v4/pele.py`, `boneco.py` (`PELE_ON`, `ESP_MEMBRO`) |
 | Personagens com **design próprio** no estilo do canal (rosto branco, contorno preto): herói de laranja com faixa vermelha, capitão de azul com chapéu largo | Não copiar personagens de terceiros | `ferramentas/v4/boneco.py` (`ELENCO`) |
+| **Pernas dos bonecos retas** (sem joelho dobrado) | Avaliação do dono do v4.1: "a perna dos bonecos está torta" | a aplicar em `ferramentas/v4/boneco.py` (`membro()`) quando o samurai for retomado |
+| **Próximos prompts de personagem: cabeça menor e tronco um pouco maior** | Pedido do dono depois do v4.1 | `producoes/samurai15/PROMPTS_CHATGPT_v3.md` (nota no topo) |
 | Vocabulário: sempre "frame" e "frame a frame" | Regra do dono | `CLAUDE.md`, regra 1 |
 
 ## 2. Situação atual
 
 **Samurai 15 s (recriação do Rick Clips): v4 entregue. Avaliação do dono: "quase perfeito". Depois: "os bonecos ainda não estão no padrão: muito simples, sem textura, sem contorno".**
-- v4.1 (14/12): pele das imagens aprovadas aplicada e conferida em 7 frames de teste (12, 80, 170, 230, 320, 390, 420), com o antes e o depois enviados ao dono. Vídeo inteiro renderizado (469 frames, plano 2 com vala, bomba e chão corrigidos) e entregue: `entrega/samurai15/samurai15_v4.1.mp4` e `samurai15_v4.1_lado_a_lado.mp4` (939 frames, 31,3 s: áudio do original, depois o da recriação). O original foi baixado do Drive do dono (id 12jDPjIFffBaw8vDWRnV7inZXqFvRFmYz). **Falta:** a avaliação do dono. Diferença ainda visível: a vala do plano 2 sai mais escura e marcada que a do original.
+- v4.1 (14/12): pele das imagens aprovadas aplicada e conferida em 7 frames de teste (12, 80, 170, 230, 320, 390, 420), com o antes e o depois enviados ao dono. Vídeo inteiro renderizado (469 frames, plano 2 com vala, bomba e chão corrigidos) e entregue: `entrega/samurai15/samurai15_v4.1.mp4` e `samurai15_v4.1_lado_a_lado.mp4` (939 frames, 31,3 s: áudio do original, depois o da recriação). O original foi baixado do Drive do dono (id 12jDPjIFffBaw8vDWRnV7inZXqFvRFmYz). Avaliação do dono (14/12): "A perna dos bonecos está torta. Quero pernas retas. Nos próximos prompts a cabeça deles deve ser menor e o tronco um pouco maior. Pontos que faltaram, mas não quero que você refaça o vídeo. Usou a imagem da bomba na última cena e não o modelo 3D." **O samurai fica como está**; o dono passou para a recriação de um vídeo do Zack D Films.
 - Entregues: `entrega/samurai15/samurai15_v4.mp4` e `samurai15_v4_lado_a_lado.mp4` (fora do git; o dono já recebeu os dois).
 - Diferenças que ainda restam, a atacar se o dono pedir ajustes:
   1. Céu com nuvens mais fortes que as do original (o original é azul-acinzentado, suave).
