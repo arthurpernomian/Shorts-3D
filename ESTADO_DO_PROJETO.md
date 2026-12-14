@@ -99,3 +99,13 @@ Antes de rodar, confira os argumentos aceitos no `main()` de cada script.
 - Se o dono quiser os personagens mais integrados à luz da noite, testar um tom leve da cena só na roupa e no cabelo (o rosto continua branco).
 - Zack: terminar o render, compor, montar `entrega/zack/stitches_recriacao.mp4` e o lado a lado (áudio do original) e enviar ao dono.
 - Zack: ler a avaliação do dono e atacar as diferenças listadas na seção 2.
+
+### Zack stitches: entrega de 15 s (14/12)
+- Entregue: `entrega/zack/stitches_lado_a_lado.mp4` e `stitches_recriacao.mp4`, com os frames 0–449 (540 px, 16 amostras, áudio original). Aguardando a avaliação do dono.
+- Renders em `_trab/zack/final` e composição em `_trab/zack/comp`, frames 0–449.
+- Os frames 0–125 usam as alças novas; os frames 298–449 usam a inflamação nova (ferida.py: incha suave(300,345), gomos rosados com halo).
+- Para o vídeo inteiro: `/tmp/blend/bin/python ferramentas/zack/cena.py 450 929 --res 540 --amostras 16 --saida _trab/zack/final` (~3 h). Depois, `compoe.py ... 450 929` e `video.sh _trab/zack/comp` (31 s).
+- Diferenças que ainda restam:
+  - alças do fio mais brancas e grossas que no original;
+  - pelos por cima dos gomos (no original os gomos não têm pelo);
+  - gomos um pouco mais claros e uniformes.
