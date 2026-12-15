@@ -1,5 +1,7 @@
 # Cachorro-quente: prompts para o ChatGPT
 
+> **Substituído pela v2** (`PROMPTS_CHATGPT_v2.md`): o dono achou as imagens desta versão "muito ruins".
+
 **Como usar**
 1. Abra uma conversa nova no ChatGPT e anexe a folha de estilo aprovada `assets/estilo/padrao_folha_personagens_pelotao.png`.
    - Ela serve **só como referência de estilo**: traço, forma de cápsula, cabeça branca e textura pintada.

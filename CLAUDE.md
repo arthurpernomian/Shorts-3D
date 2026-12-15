@@ -33,6 +33,7 @@ Antes de qualquer trabalho, leia este arquivo, a `Biblia_de_Producao_Audiovisual
    - Registre o que aprendeu, para a próxima recriação sair melhor.
    - **Nunca gaste créditos pagos** (APIs, geradores, conectores) sem permissão explícita do dono.
    - As imagens no padrão aprovado (`assets/estilo/`) o dono gera no ChatGPT a partir dos prompts que eu entrego.
+   - Todo prompt de imagem segue o guia fixo `assets/estilo/GUIA_PROMPTS_RICK.md`, com frames do Rick Clips anexados como referência visual. O dono quer: contorno preto grosso, personagens magros (não "bolinha"), textura e riqueza de detalhes, e o mundo em 3D estilizado (não fotorrealista).
 8. **O método é decisão minha, tomada a partir do levantamento.** O dono pode não saber o método, e não precisa dizer. Em toda recriação:
    - depois do levantamento frame a frame, percorro a tabela de decisão do **Estudo D da Bíblia** (sinal medido → capacidade exigida → caminho) para cada plano;
    - escolho o caminho que cobre todos os sinais medidos, e não o mais rápido. Gravo a decisão e o porquê em `producoes/<projeto>/METODO.md` antes do primeiro render, e explico ao dono em poucas linhas;
