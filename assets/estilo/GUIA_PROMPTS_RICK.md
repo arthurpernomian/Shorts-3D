@@ -53,6 +53,7 @@ STYLE — WORLD: match the attached reference frames in rendering: stylized high
 ```
 
 ## Regras dos pedidos
+0. **Entrega ao dono:** sempre um pacote .zip com o arquivo de prompts e os frames de referência citados nele. Nunca colar os prompts no chat (pedido do dono, 15/12).
 1. **Folha de aprovação:** personagem com rosto, braços e pernas, para o dono aprovar o visual.
 2. **Peças para animar:**
    - só cabeça e tronco;
