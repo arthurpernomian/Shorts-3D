@@ -53,7 +53,12 @@ STYLE — WORLD: match the attached reference frames in rendering: stylized high
 ```
 
 ## Regras dos pedidos
-0. **Entrega ao dono:** sempre um pacote .zip com o arquivo de prompts e os frames de referência citados nele. Nunca colar os prompts no chat (pedido do dono, 15/12).
+0. **Entrega ao dono:** arquivos soltos que o ChatGPT abre (pedido do dono, 15/12). O `.zip` e o `.md` não abriram no ChatGPT. Monte com `python3 ferramentas/prompts/pacote_gpt.py PROMPTS.md PASTA_REFS SAIDA`, que gera:
+   - um `.txt` por prompt;
+   - os `R_*.jpg` soltos;
+   - um `00_GUIA.pdf` com a ordem e as miniaturas do que anexar.
+
+   Nunca colar os prompts no chat.
 1. **Folha de aprovação:** personagem com rosto, braços e pernas, para o dono aprovar o visual.
 2. **Peças para animar:**
    - só cabeça e tronco;
