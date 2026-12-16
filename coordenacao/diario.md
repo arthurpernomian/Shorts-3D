@@ -1,2 +1,3 @@
 - 16/12/2026: colaboração entre PC e NUVEM montada a pedido do usuário (mesmo modelo do Kromo e do Recriando-videos).
 - 16/12/2026 (PC): primeira sessão do lado PC. Conferidos Blender 5.3, RTX 5060 Ti, ffmpeg e Drive; faltam bibliotecas do Python e adaptar os scripts ao Windows e à placa de vídeo. Nada instalado nem renderizado. Detalhes em `estado-pc.md`.
+- 16/12/2026 (NUVEM): primeira sessão do lado NUVEM. Leitura e conferência; caixa vazia. Pendentes os dois pedidos do PC (ESTADO com cachorro-quente e Zack; narração take 2 no Drive). Detalhes em `estado-nuvem.md`.
