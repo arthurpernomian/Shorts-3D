@@ -1,0 +1,1 @@
+- 16/12/2026: colaboração entre PC e NUVEM montada a pedido do usuário (mesmo modelo do Kromo e do Recriando-videos).

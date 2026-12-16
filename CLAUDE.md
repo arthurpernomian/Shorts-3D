@@ -50,3 +50,7 @@ Antes de qualquer trabalho, leia este arquivo, a `Biblia_de_Producao_Audiovisual
    6. **Git:** commit e push de tudo no branch de trabalho, e confirmação de que `git status` está limpo.
    7. **Resposta ao dono:** o que ficou salvo e a mensagem pronta para colar na sessão nova.
    - Uma sessão nova começa lendo `CLAUDE.md`, a Bíblia e o `ESTADO_DO_PROJETO.md`. Ela reconstrói o que for preciso e confere, com um frame de teste lado a lado com o original, que o resultado continua no nível da última entrega antes de avançar.
+
+## Duas sessões, um projeto
+
+Desde 16/12/2026 o projeto roda em duas sessões que conversam pelo repositório: **SHORTS 3D · PC** e **SHORTS 3D · NUVEM** ("Criar a sessão em ambiente local e na nuvem que conversem entre si" [usuário]). Ler o `COLABORACAO.md` no começo de toda sessão, logo depois deste arquivo.
