@@ -42,3 +42,13 @@
 ## Versão 07 (17/12): abertura da REVENGE
 33. **Elemento de tela preso ao personagem precisa de limite na tela.** A barra seguia a cabeça e, no soco, ia para trás do balão e para fora da borda. Agora a posição é limitada no espaço da câmera (`luta3.py`, bloco da barra, frames 0 a 61). Conferir balão e barra em tira de frames consecutivos.
 34. **Refazer só um trecho sem perder o antigo:** pasta nova com links dos frames que não mudam, mais o trecho novo. Custou cerca de 1 min de render.
+
+## Boneco polido e prova dos takes (17/12, entrega 08)
+35. **Corpo de uma peça só** (`corpo3.py`): cápsulas afuniladas unidas por voxel, presas a uma armação. Mesmas poses de `corpo.py`. O osso gira a partir do pai, pelo menor giro, para a malha não torcer.
+36. **Rosto por números contínuos** (`ROSTOS`): íris, pupila, pálpebra, boca, dentes e marcas. A malha muda de forma por frame; por isso `rosto_em(f)` é chamado antes de cada render.
+37. **Perna nua perto da lente fica com formato impróprio.** Em todo plano do chão, o boneco usa tênis. Conferir silhueta de membro em primeiro plano antes do render final.
+38. **No retrato de perfil, o braço tapa o olho.** Levantar o braço mais longe da câmera.
+39. **Raio chapado** (`tinta.py`): halo, contorno preto, cor e miolo, com grossura que some em trechos. Novo a cada 2 frames. A luz da cena fica firme; só o raio pisca, para não virar estrobo.
+40. **Faixa de velocidade é desenho na tela**, e não objeto que anda: cabeça chega em 2 frames e a cauda some em 5.
+41. **Tempos:** 207 frames em 1080x1920, 40 amostras, 3 processos: cerca de 4 min.
+42. **Ainda fraco:** o herói some atrás da faísca nos 2 primeiros frames do choque; a fumaça do final cobre o vilão caído; a prova não tem cabelo nem roupa, que na referência ajudam muito a mostrar velocidade (aqui, só o cachecol).

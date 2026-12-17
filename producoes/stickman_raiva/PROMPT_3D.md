@@ -118,3 +118,10 @@ Cada etapa só começa depois da aprovação da anterior. Não gastar créditos.
 
 ## Para a versão 2D, depois
 Mantêm-se história, barra, linha do tempo, música e regras de movimento. Mudam o desenho (formas chapadas, como na segunda imagem) e a câmera (perspectiva desenhada, com mais smear e impact frames). Usar a mesma música e a mesma luta permite comparar só o visual.
+
+## Vídeo 2 (pedido do dono em 17/12)
+- "Vamos fazer outro vídeo do estilo boneco 3D lutando." Referência: Zenitsu contra Kaigaku (`desmontagens/luta_zenitsu.md`), com seis takes escolhidos por ele.
+- Pedidos: foco na **expressão em momentos-chave, como na respiração**; **câmera dinâmica**, com muitos ângulos; **efeitos de poder, velocidade e movimento** da referência; **modelos um pouco mais polidos**.
+- **Método:** 3D no Blender, porque a câmera se desloca e a luz do poder ilumina o corpo; rosto, raio, faixa e faísca são desenho chapado dentro do 3D; negativo, borda de pincel e estouro são feitos na montagem. Sem créditos.
+- **Prova 08** (6,9 s, os seis takes em sequência): `bash ferramentas/stickman/prova4.sh 08`. Esperando a avaliação do dono.
+- **Roteiro proposto [sugestão], cerca de 40 s, REVENGE 4.0:** o chefe do vídeo 1 volta com poder próprio, azul e frio. O menino perde a primeira troca (take do perfil ferido). A barra de raiva não sobe: ele fecha os olhos e respira, e a barra vira **FOCO**. Olho acende, raio, negativo e disparo no drop. Luta de igual para igual, com troca de golpes, choque de punhos e estouro. Final: o chefe no chão, o menino estende a mão.

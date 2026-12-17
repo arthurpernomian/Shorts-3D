@@ -1248,6 +1248,29 @@ Some estes itens aos 11 do Estudo A:
 
 **Como conferir.** Trace o caminho do punho (0 na carga, 1 no contato) da referência e do seu vídeo no mesmo gráfico. Se a sua linha for uma rampa e a da referência um degrau, o movimento ainda está de boneco.
 
+## E7. Respiração: o rosto antes do golpe
+
+Aprendido com a luta de referência de 17/12/2026 (`desmontagens/luta_zenitsu.md`, 9.127 frames medidos).
+
+1. **O golpe maior começa parado.** Sequência: mão ou pé (0,5 a 1 s) → um olho enchendo a tela (1 a 1,6 s) → dois olhos (cerca de 1 s) → negativo (0,1 a 0,3 s) → disparo. Em vídeo curto, escolha duas ou três etapas e encurte.
+2. **No close, o corpo não se mexe.** Mudam a luz, a íris, o vento, os raios e as marcas na pele.
+3. **Olho tem íris, pupila e brilho.** Medo: íris pequena no olho aberto. Foco: pálpebra baixa e íris grande.
+4. **Negativo** é o desenho em uma cor saturada e preto, por 2 ou 3 frames, com 1 frame preto no meio.
+
+## E8. Câmera e velocidade
+
+1. **Troque o tamanho do plano a cada corte:** olho, sala inteira, meio corpo. Evite dois planos seguidos do mesmo tamanho.
+2. **Varie o ângulo:** chão, de cima, por trás do ombro, de lado, invertido.
+3. **Uma câmera por cena que viaja de longe até o rosto, sem corte.**
+4. **Quem corre vira luz:** nas travessias, mostre a faixa e a reação do inimigo, não o corpo.
+5. **Sumir e reaparecer:** 1 frame preto entre um lugar e outro.
+
+## E9. Raio e estouro
+
+1. Raio chapado: miolo branco, cor saturada, contorno escuro e halo; grosso num ponto e fino no outro.
+2. Ele liga e desliga, e o cenário muda de cor junto.
+3. Estouro em 8 desenhos: desfoque radial, silhueta no preto, riscos, bola com anel, silhueta preta no branco, branco, cenário novo. O preto vem antes do branco. Mantenha no máximo três clarões por segundo.
+
 ---
 
 ## Histórico de edições
@@ -1261,3 +1284,4 @@ Some estes itens aos 11 do Estudo A:
 | 2.4 | Ficha de medição passa de 9 para 11 itens: movimento de cada objeto (item 10) e material de cada superfície (item 11). Estudo D ganha a seção D7 (como medir movimento e material e como conferir em quatro níveis: frame congelado, recorte, tira de frames consecutivos e vídeo rodando), duas linhas na tabela D2, três sintomas no D5 e três itens no D6. Origem: rejeição de uma recriação com enquadramento certo e movimento em saltos. |
 | 2.2 | Estudo D: do levantamento ao método de recriação (tabela de decisão sinal → capacidade → caminho, ordem de trabalho com a câmera medida primeiro, técnicas de medição 3D, sintomas de método errado e checklist antes do primeiro render). Passo 6 na ordem de trabalho da seção 4. |
 | 2.5 | Estudo E: luta, articulação e poder. Tempo do golpe em frames, oito regras de articulação, pacote de impacto com escala de força, câmera de luta, efeitos de poder e ficha extra de medição. Origem: avaliação do dono ("A luta precisa de mais ação") e três vídeos de referência de luta. |
+| 2.6 | Estudo E ganha E7 (respiração: o rosto antes do golpe), E8 (câmera e velocidade) e E9 (raio e estouro). Origem: luta de referência enviada pelo dono em 17/12/2026, com pedido de usar expressão facial, câmera dinâmica e efeitos de poder nos vídeos de boneco. |

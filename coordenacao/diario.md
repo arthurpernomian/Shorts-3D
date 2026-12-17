@@ -13,3 +13,8 @@
 - 17/12/2026 (PC): o dono escolheu o Buffer para postar sozinho no TikTok e no YouTube. Programa pronto e testado sem internet; espera a conta e a chave dele.
 - 17/12/2026 (PC): vídeo 1 do stickman agendado pelo Buffer no TikTok @o_kubo11, 18:00. A conta era do KuBo e o dono vai trocar o nome.
 - 17/12/2026 (PC): nome da sessão corrigido para SHORTS 3D · PC e regra do nome fixo no `CLAUDE.md` (regra 10), a pedido do dono. Vale também para a NUVEM.
+
+### 17/12/2026, noite · PC
+- Vídeo 1 publicado pelo Buffer às 18:00: https://tiktok.com/@o_kubo11/video/7720380820636175634 (falta o dono ver se está público e com música).
+- Sessão da pasta Instagram modelo renomeada para "INSTAGRAM MODELO · PC", a pedido do dono.
+- Vídeo 2 começou: luta de referência desmontada, boneco polido (`corpo3.py`), efeitos chapados (`tinta.py`) e prova 08 entregue. Próximo passo: avaliação do dono sobre a prova e o roteiro (fim do `PROMPT_3D.md`).
