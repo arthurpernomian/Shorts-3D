@@ -89,6 +89,8 @@ Golpes sem peso, pés deslizando, membros atravessando corpos, câmera tremendo 
 
 - **Música escolhida: REVENGE 4.0 Super Slowed** ("Pode ficar com a Revenge"). Vale sobre as escolhas anteriores.
 
+- **Vídeo 1 aprovado pelo dono em 17/12, na versão 07 da REVENGE 4.0** ("Aprovado"). É o padrão de qualidade para os próximos.
+
 ### Linha do tempo do vídeo inteiro (vale esta, não a de cima)
 
 | Frames | O que acontece | Barra |

@@ -40,7 +40,7 @@ Originais que já estão no Drive, dentro dessa pasta (não precisa pedir ao don
 - Depois: "Termine suas tarefas e mude de sessão".
 
 ### O que foi entregue
-**Versão que vale agora: `entrega/stickman/07_video_revenge_com_musica.mp4`** (também `_so_efeitos` e `07_celular_revenge.mp4`). É a 06 com a abertura corrigida: a barra de raiva aparece inteira, abaixo do balão (frames 0 a 61). Dos frames 62 em diante, imagem e som são idênticos aos da 06. 44,53 s. O dono começou a escrever a avaliação dos vídeos 06, mas ela chegou em branco; nenhuma avaliação da 07 ainda. Render em `_trab/stickman/luta3_revenge_07`.
+**Versão que vale agora: `entrega/stickman/07_video_revenge_com_musica.mp4`** (também `_so_efeitos` e `07_celular_revenge.mp4`). É a 06 com a abertura corrigida: a barra de raiva aparece inteira, abaixo do balão (frames 0 a 61). Dos frames 62 em diante, imagem e som são idênticos aos da 06. 44,53 s. **Avaliação do dono (17/12): "Aprovado".** O vídeo 1 está fechado; ele não disse se já postou. Render em `_trab/stickman/luta3_revenge_07`.
 
 Entrega anterior:
 `entrega/stickman/06_video_<musica>_com_musica.mp4` e `_so_efeitos.mp4`, para `royalty`, `todo` e `revenge`. **O dono escolheu a REVENGE 4.0 em 17/12: "Pode ficar com a Revenge".** Versão da época: `06_video_revenge_com_musica.mp4`. Ele não pediu mudança na imagem nem disse que já postou.
@@ -71,7 +71,7 @@ Conferidos: 1080x1920, 30 fps. Royalty 47,67 s e −8,5 LUFS; TODO TERMINÓ 44,5
 - Na royalty e na TODO, no chute para o alto (frames 1040–1056 e 970–978), o céu vira uma faixa lilás lisa. Já corrigido no código; só aparece se esse trecho for renderizado de novo (a REVENGE já saiu corrigida).
 
 ### Próximos passos, em ordem
-1. Ler a avaliação do dono e aplicar os ajustes só na REVENGE, a partir da 07.
+1. Vídeo 1 aprovado na versão 07: não mexer sem pedido do dono.
 2. Perguntar o que vem agora: segundo vídeo em 3D ou a versão 2D.
 3. Se for a 2D: versão 2D da mesma história (fim do `PROMPT_3D.md`).
 
