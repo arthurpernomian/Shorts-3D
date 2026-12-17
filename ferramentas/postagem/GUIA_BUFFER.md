@@ -29,4 +29,4 @@ Nunca colar a chave no chat nem pôr no repositório.
 ## Ainda não confirmado
 - Se a publicação automática funciona com conta **pessoal** do TikTok. A página de preços do Buffer só cita conta comercial.
 - Se o TikTok silencia a REVENGE 4.0, que é música comercial, sem licença registrada. O primeiro post serve de teste.
-- O programa passou nos testes sem internet. O envio de verdade só pode ser testado com a chave.
+- O agendamento de verdade funcionou em 17/12/2026 (TikTok @o_kubo11, modo automático). Falta ver a publicação sair.

@@ -72,7 +72,10 @@ Conferidos: 1080x1920, 30 fps. Royalty 47,67 s e −8,5 LUFS; TODO TERMINÓ 44,5
 
 ### Postagem automática (pedido do dono em 17/12)
 - "Quero automatizar com o tiktok também" e "Sim, use o Buffer". Programa e passo a passo em `ferramentas/postagem/` (`postar_buffer.py`, `GUIA_BUFFER.md`); pacote do vídeo 1 em `producoes/stickman_raiva/postagens/video1.json`.
-- Espera do dono: conta no Buffer, TikTok conectado, chave guardada no PC, nome dos canais e horário. Depois: `--canais`, preencher o pacote, mostrar e só agendar com o "aprovado" dele. Nada foi enviado.
+- Chave guardada neste PC, cifrada (vence em até 30 dias se o dono deixou o prazo padrão). Testada com envio de verdade.
+- **Vídeo 1 agendado para 17/12/2026, 18:00, no TikTok @o_kubo11** ("Hoje as 18:00"). Conferir com `python ferramentas/postagem/postar_buffer.py producoes/stickman_raiva/postagens/video1.json --situacao`. Ver também se a REVENGE não foi silenciada.
+- **O TikTok do KuBo vira o do stickman:** o dono vai trocar o nome da conta ("eu vou renomear a conta. Em vez de KuBo trocar o nome"). Depois da troca, usar `--canais` para ver o nome novo e pô-lo nos próximos pacotes.
+- YouTube não está conectado no Buffer; textos guardados em `para_depois`, no pacote.
 
 ### Próximos passos, em ordem
 1. Vídeo 1 aprovado na versão 07: não mexer sem pedido do dono.
