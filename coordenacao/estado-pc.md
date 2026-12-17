@@ -75,6 +75,8 @@ Conferidos: 1080x1920, 30 fps. Royalty 47,67 s e −8,5 LUFS; TODO TERMINÓ 44,5
 - Chave guardada neste PC, cifrada (vence em até 30 dias se o dono deixou o prazo padrão). Testada com envio de verdade.
 - **Vídeo 1 agendado para 17/12/2026, 18:00, no TikTok @o_kubo11** ("Hoje as 18:00"). Conferir com `python ferramentas/postagem/postar_buffer.py producoes/stickman_raiva/postagens/video1.json --situacao`. Ver também se a REVENGE não foi silenciada.
 - **O TikTok do KuBo vira o do stickman:** o dono vai trocar o nome da conta ("eu vou renomear a conta. Em vez de KuBo trocar o nome"). Depois da troca, usar `--canais` para ver o nome novo e pô-lo nos próximos pacotes.
+- Texto do vídeo 1 trocado pelo de SEO, com ok do dono. Pesquisa e receita em `producoes/stickman_raiva/SEO.md`; fazer a mesma pesquisa para cada vídeo.
+- O conector **Buffer** do Claude também funciona nesta conta (editar, apagar e listar posts), sem precisar da chave. O programa continua útil pela trava de aprovação e pelo envio do arquivo.
 - YouTube não está conectado no Buffer; textos guardados em `para_depois`, no pacote.
 
 ### Próximos passos, em ordem

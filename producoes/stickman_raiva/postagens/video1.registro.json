@@ -1,8 +1,9 @@
 {
- "video:6b242bcabbdcf506d6b90449:b646506628": "6b243186b827d191679fd217",
- "agendado:tiktok": {
-  "codigo": "b646506628",
-  "post": "6b24318badff9e63dda512f0",
-  "para": "2026-12-17 18:00"
- }
+  "video:6b242bcabbdcf506d6b90449:b646506628": "6b243186b827d191679fd217",
+  "agendado:tiktok": {
+    "codigo": "603df6598d",
+    "post": "6b24318badff9e63dda512f0",
+    "para": "2026-12-17 18:00",
+    "observacao": "texto trocado no Buffer em 17/12, com ok do dono"
+  }
 }

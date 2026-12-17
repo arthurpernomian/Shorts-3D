@@ -18,7 +18,7 @@ Medido em 17/12/2026, a pedido do dono ("E o SEO, você também consegue fazer?"
 3. Nome do perfil com a palavra "stickman".
 4. Comparar depois de alguns vídeos; um só não prova nada.
 
-## Vídeo 1 [proposta]
+## Vídeo 1 (texto do TikTok aprovado pelo dono em 17/12: "Sim, pode trocar"; o resto é [proposta])
 - **TikTok:** Ele sofreu bullying na escola... até a raiva chegar a 100% ⚡ Animação de luta: stickman com poderes. Você teria parado? #stickman #stickmanfight #animacao #luta #phonk
 - **YouTube, título:** Stickman sofre bullying na escola e LIBERA O PODER ⚡
 - **Nome do perfil (até 30):** `NOME | Stickman Lutas`
