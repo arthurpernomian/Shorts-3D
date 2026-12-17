@@ -31,3 +31,10 @@
 25. **Drama vem da altura da câmera:** a vítima vista do olho do agressor, o agressor visto do chão. No final, os mesmos dois enquadramentos trocam de dono.
 26. **Conferir com prévia do vídeo inteiro a 34%** (22 min) antes do render final: mostra corpo na frente da lente, pedra gigante e brasa borrada que os frames soltos não mostravam.
 27. **Vídeo 1 entregue (17/12/2026).** Royalty: 1430 frames, 47,67 s, −9,0 LUFS. TODO TERMINÓ: 1337 frames, 44,57 s, −10,7 LUFS. Render final de cerca de 30 min por versão, com 3 trechos em paralelo. O Blender avisou "Error: Shadow..." em alguns trechos da luta; nos 24 frames vizinhos olhados (505–516 e 608–619, royalty) não há falha visível. Ponto conhecido: no chute para o alto (royalty, frames 1040–1056) o céu perto do horizonte vira uma faixa lilás lisa.
+
+## Versões 06 (17/12): música desde o frame 0, fala no frame 0 e REVENGE 4.0
+28. **Short começa com tudo ligado:** fala legível, ação e música cheia no frame 0. O fade in de 1,5 s foi percebido na hora pelo dono ("Parece que tem um fade in dela"). Balão do frame 0 entra sem animação.
+29. **Introdução curta demais?** Repetir um bloco de compassos inteiros da própria música, com cruzamento de 30 ms, em vez de deixar silêncio (TODO TERMINÓ: abre 28 tempos adiante). Cuidado para o bloco não cair numa pausa da música: a primeira tentativa quase sumia aos 3 s. Não comparado de ouvido.
+30. **Medir o compasso, não só o período mais forte.** Na REVENGE 4.0 o período medido (0,3275 s) era quase o da TODO TERMINÓ, mas o compasso é de 8 colcheias de 7,363 frames (122,2 BPM, drop em 24,135 s). Com tempos iguais, 2 em cada 3 golpes cairiam 2 a 3 frames fora. Solução: os tempos da luta caem nas colcheias 0, 1, 3, 4, 5, 7 (`frames_de`).
+31. **Tela lisa de uma cor = chave de câmera repetida.** Duas chaves no mesmo frame dão divisão por zero. Ao trocar de música, conferir se as chaves de cada câmera são crescentes e procurar frames lisos no vídeo pronto (desvio de cor quase zero).
+32. **Música sem pausa depois da luta:** pular para a parte calma dela num começo de compasso, logo depois da explosão (REVENGE: do compasso 11 para o 16).

@@ -85,6 +85,8 @@ Golpes sem peso, pés deslizando, membros atravessando corpos, câmera tremendo 
 - Mais drama no menino apanhando: ele **pede desculpas** e o outro boneco **manda ajoelhar**.
 - Pode ficar a "TODO TERMINÓ" **Ultra Slowed**. Quer também **o teste com a música royalty**: "Royalty Funk", de LXNGVX e Maestro Chives (NCS), que ele pôs no Drive.
 
+- Depois de ver o vídeo inteiro: **a música aparece desde o começo, sem fade in**; **a fala do valentão aparece no alto já no primeiro segundo**; testar também com a **"REVENGE 4.0" Super Slowed** (1HXSX), que está no Drive. As frases "ME DÁ A MOCHILA!" e "FRACOTE!" são [sugestão].
+
 ### Linha do tempo do vídeo inteiro (vale esta, não a de cima)
 
 | Frames | O que acontece | Barra |

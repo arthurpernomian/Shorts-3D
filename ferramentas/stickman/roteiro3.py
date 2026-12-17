@@ -1,7 +1,8 @@
 """História completa do vídeo 1 (44 a 48 s): tempo, golpes, falas, roteiros e câmeras. Usado por luta3.py.
 Frames 0 a 449: humilhação. 450: drop. 64 tempos de luta. Depois, a pausa da música: agora é o chefe que se ajoelha.
 Os 20 primeiros tempos da luta são os da luta v2 (luta2.py), aprovada pelo dono em 17/12/2026, sem mudar a coreografia.
-A variável de ambiente MUSICA escolhe o relógio: royalty (1 tempo = 11,25 frames) ou todo (9,7975 frames)."""
+A variável de ambiente MUSICA escolhe o relógio: royalty (1 tempo = 11,25 frames), todo (9,7975 frames)
+ou revenge (compasso de 8 colcheias de 7,363 frames; os tempos da luta caem nas colcheias 0, 1, 3, 4, 5, 7)."""
 import math, os
 import numpy as np
 import luta2 as A2
@@ -11,12 +12,18 @@ from cena import V
 from luta import suave
 
 MUSICA = os.environ.get('MUSICA', 'royalty')
-MUS = dict(royalty=dict(h=11.25, drop=48.17, arq='royalty_funk.mp4'), todo=dict(h=9.7975, drop=11.935, arq='todo_termino.mp4'))[MUSICA]
+MUS = dict(royalty=dict(h=11.25, drop=48.17, arq='royalty_funk.mp4'), todo=dict(h=9.7975, drop=11.935, arq='todo_termino.mp4'),
+           revenge=dict(h=9.8175, colcheia=7.3631, drop=24.135, arq='revenge.mp4'))[MUSICA]
 H_, DROP, D0 = MUS['h'], 450, 378                     # D0: onde entra o frame 0 da luta v2
-h = lambda n: round(DROP + H_ * n)
+def frames_de(n):
+    """Frames desde o drop até o tempo n. Na revenge cada grupo de 3 tempos ocupa meio compasso, encaixado nas colcheias."""
+    if 'colcheia' not in MUS: return H_ * n
+    k = math.floor(n / 3); return MUS['colcheia'] * (4 * k + float(np.interp(n - 3 * k, [0, 1, 2, 3], [0, 1, 3, 4])))
+h = lambda n: round(DROP + frames_de(n))
 EPI = h(64); FIM = EPI + 259
-hv = lambda n: round(72 + H_ * n)                     # no relógio da luta v2
-NOVO = lambda f: D0 + (f if f <= 72 else 72 + (f - 72) * H_ / 9.7975)     # frame da v2 -> frame do vídeo
+hv = lambda n: round(72 + frames_de(n))                     # no relógio da luta v2
+NOVO = lambda f: D0 + (f if f <= 72 else 72 + frames_de((f - 72) / 9.7975))     # frame da v2 -> frame do vídeo
+_x = np.arange(0, 700, .25); _y = np.array([NOVO(x) for x in _x]); VELHO = lambda f: float(np.interp(f, _y, _x))      # o contrário
 
 GOLPES = {8: 2, 84: 1, 106: 1, 357: 2, 384: 1, 392: 1, DROP: 3, h(4): 1, h(4) + 5: 1, h(5): 2, h(5) + 5: 1, h(6): 3, h(7): 2, h(7) + 5: 1, h(8): 2, h(9): 2, h(10): 3, h(10) + 3: 3, h(12): 2, h(13): 1, h(13) + 5: 2, h(14): 2, h(15) + 2: 3, h(18): 3,
           h(23): 2, h(24): 2, h(25): 2, h(26): 3, h(27): 2, h(27) + 4: 3, h(32): 2, h(33): 2, h(34): 2, h(37): 3, h(40): 3, h(42): 2, **{h(42.5 + .5 * i): 1 for i in range(1, 8)}, h(47): 3, h(48.5): 3, h(50.5): 3, h(52): 1, h(52.5): 1, h(53): 2, h(58.6): 2, h(60): 3}
@@ -32,7 +39,7 @@ _T = np.concatenate([[0], np.cumsum(_v) / N])
 def tau(f): x = min(max(f, 0) * N, len(_T) - 2); i = int(x); return float(_T[i] + (_T[i + 1] - _T[i]) * (x - i))
 
 # ---------- falas: (início, fim, quem, texto, posição na tela (x, y de -1 a 1), tamanho) ----------
-FALAS = [(66, 122, 'menino', 'PARA...|POR FAVOR...', (.05, -.52), 1.), (134, 184, 'menino', 'DESCULPA!|EU NÃO FIZ NADA!', (-.02, -.55), 1.), (194, 239, 'chefe', 'AJOELHA.', (-.12, -.42), 1.5), (276, 314, 'menino', 'ME DESCULPA...', (-.05, -.55), 1.),
+FALAS = [(0, 33, 'chefe', 'ME DÁ|A MOCHILA!', (.0, .74), 1.2), (36, 61, 'chefe', 'FRACOTE!', (.16, .66), 1.35), (66, 122, 'menino', 'PARA...|POR FAVOR...', (.05, -.52), 1.), (134, 184, 'menino', 'DESCULPA!|EU NÃO FIZ NADA!', (-.02, -.55), 1.), (194, 239, 'chefe', 'AJOELHA.', (-.12, -.42), 1.5), (276, 314, 'menino', 'ME DESCULPA...', (-.05, -.55), 1.),
          (318, 344, 'chefe', 'NÃO OUVI!', (-.05, -.45), 1.3), (347, 377, 'menino', 'ME DESCULPA!!', (.0, -.50), 1.15), (h(28.7), h(30.3), 'chefe', 'PEGUEM ELE!', (0, -.42), 1.2),
          (EPI + 54, EPI + 98, 'heroi', 'AJOELHA.', (.0, -.46), 1.5), (EPI + 122, EPI + 170, 'chefe', 'DESCULPA!|ME DESCULPA!', (.0, -.50), 1.1), (EPI + 184, EPI + 224, 'heroi', 'NUNCA MAIS.', (.0, -.52), 1.25)]
 _niv = [(0, .05), (8, .05), (13, .18), (84, .18), (89, .27), (106, .27), (111, .36), (140, .36), (180, .42), (200, .42), (235, .52), (276, .52), (314, .62), (357, .62), (362, .72), (384, .72), (388, .80), (392, .80), (396, .90), (D0 + 36, .90), (D0 + 64, .99), (D0 + 67, 1.), (EPI + 178, 1.), (EPI + 222, 0.), (FIM + 9, 0.)]
@@ -192,7 +199,7 @@ def esfera(f):
 def planos(H, Bs):
     A, B, C_, D, E = Bs; peito = lambda a, f: a.esqueleto(tau(f))['e2']
     A2.h = lambda n: round(72 + 9.7975 * n); A2.tau = lambda f: tau(NOVO(f)); velhos = A2.planos(H, Bs)
-    inv = lambda f: f - D0 if f - D0 <= 72 else 72 + (f - D0 - 72) * 9.7975 / H_
+    inv = VELHO
     def segue(*quem, janela=5):
         def g(f, f0): fs = [max(f0, f + k) for k in range(-janela, 3)]; p = [sum((peito(a, x) for a in quem), V((0, 0, 0))) / len(quem) for x in fs]; return sum(p, V((0, 0, 0))) / len(p)
         return g
@@ -215,7 +222,7 @@ def planos(H, Bs):
            polar(segue(A, janela=2), [(h(22.65), -38, .60, 2.5, 25, -8, .0), (h(23) + 3, -30, .45, 2.4, 25, -10, .05), (h(23.65), -22, .5, 3.1, 23, -6, .1)]),
            polar(segue(C_, janela=1), [(h(23.65), 30, .35, 2.6, 23, 10, .45), (h(24) + 3, 26, .30, 2.5, 24, 8, .30), (h(24.65), 20, .34, 2.9, 23, 5, .30)]),
            polar(segue(E, janela=2), [(h(24.65), -66, .30, 2.4, 24, 8, .05), (h(25) + 3, -58, .26, 2.5, 23, 10, .15), (h(25.65), -50, .25, 2.9, 22, 6, .2)]),
-           polar(segue(H, D, janela=2), [(h(25.65), -12, .75, 2.3, 25, 8, .0), (h(26) + 4, -20, .60, 2.1, 26, 10, .05), (h(26.65), -30, .50, 2.9, 23, 6, .05)]),
+           polar(segue(H, D, janela=2), [(max(h(25.65), h(26) - 3), -12, .75, 2.3, 25, 8, .0), (h(26) + (4 if h(26) + 4 < h(26.65) else 2), -20, .60, 2.1, 26, 10, .05), (h(26.65), -30, .50, 2.9, 23, 6, .05)]),
            polar(segue(E, janela=1), [(h(26.65), -58, 3.0, 2.8, 22, -9, .15), (h(27) + 1, -50, 2.6, 2.7, 22, -7, .1), (h(27) + 5, -18, .9, 3.3, 22, -3, .5), (h(28.5), -10, .6, 3.5, 22, 2, .7)]),
            polar(fixo(n + V((8.6, 3.6, 1.25))), [(h(28.5), -42, .55, 2.3, 24, -7, .0), (h(30.4), -50, .45, 1.9, 25, -9, .05)]),
            polar(fixo(n + V((.35, 0, .95))), [(h(30.4), 30, .30, 2.7, 22, 6, .05), (h(31.6), 12, .34, 3.1, 21, 3, .1)]),

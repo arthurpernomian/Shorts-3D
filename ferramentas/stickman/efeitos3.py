@@ -5,7 +5,7 @@ import sys, os, json, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from musica import SR, T, filtro, pico, soma, reverb, gravar, sopro, pancada, trovao, coracao, estrondo
-d = json.load(open(sys.argv[2])); h = {float(k): v for k, v in d['ks'].items()}; DROP, EPI, FIM = d['drop'], d['epi'], d['fim']; rng = np.random.default_rng(5); H = lambda n: round(DROP + d['h'] * n)
+d = json.load(open(sys.argv[2])); h = {float(k): v for k, v in d['ks'].items()}; DROP, EPI, FIM = d['drop'], d['epi'], d['fim']; rng = np.random.default_rng(5); H = lambda n: d['tempos'][n]
 
 def trechos(n=110):
     ini = 0; c = d['cortes'] + [FIM + 1]
@@ -58,13 +58,29 @@ def efeitos():
     for a, z, quem, texto in d['falas']: fala(b, a, z, quem, texto)
     return b + .12 * reverb(b, 1.3)
 
+ABRE = dict(royalty=.95, todo=.72, revenge=.60); FECHA = dict(royalty=.50, todo=.50, revenge=1.3)
+def trilha(mus, m, n):
+    """Música montada sobre o vídeo, sempre tocando desde o frame 0. Cada emenda cai em começo de compasso, com cruzamento de 30 ms."""
+    nome = os.path.basename(sys.argv[2])[6:-5]; s0 = m['drop'] - DROP / 30; partes = [(0., s0)]      # (segundo do vídeo, segundo da música)
+    if nome == 'todo': L = 28 * d['h'] / 30; e = (DROP - 36 * d['h']) / 30; partes = [(0., s0 + L), (e, s0 + e)]      # a introdução é curta: abre logo depois da pausa dela e emenda no começo
+    if nome == 'revenge': c = 8 * m['colcheia'] / 30; e = DROP / 30 + 11 * c; partes.append((e, m['drop'] + 16 * c))             # depois da explosão, a parte calma
+    x = np.zeros((n, 2)); cz = int(.03 * SR)
+    for i, (v, s) in enumerate(partes):
+        a = int(v * SR); b = int(partes[i + 1][0] * SR) + cz if i + 1 < len(partes) else n; p = mus[round(s * SR):round(s * SR) + min(b, n) - a].copy(); r = np.linspace(0, 1, cz)[:, None]
+        assert s >= 0 and len(p) == min(b, n) - a, ('música curta demais', i, s, len(p))
+        if i: p[:cz] *= r
+        else: p[:200] *= np.linspace(0, 1, 200)[:, None]
+        if i + 1 < len(partes): p[-cz:] *= r[::-1]
+        x[a:a + len(p)] += p
+    return x
+
 def montar(pasta):
     m = d['musica']; nome = os.path.basename(sys.argv[2])[6:-5]; n = int((FIM + 1) / 30 * SR); dur = (FIM + 1) / 30; tmp = os.path.dirname(sys.argv[2]); fx = efeitos()[:n]; fx /= np.abs(fx).max()
     raiz = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{raiz}/_videos/stickman/{m["arq"]}', '-vn', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-    mus = np.frombuffer(raw, np.float32).reshape(-1, 2); ini = round((m['drop'] - DROP / 30) * SR); x = np.zeros((n, 2)); a = max(0, -ini); p = mus[max(0, ini):max(0, ini) + n - a]; x[a:a + len(p)] = p; f = np.arange(n) / SR * 30; af = a / SR * 30
-    # volume da música: baixa na humilhação, some antes do raio, cheia na luta, recua para as falas do fim
-    vol = np.interp(f, [0, af, af + 45, 400, 432, DROP - 2, DROP - .5, h[60], EPI, EPI + 20, EPI + 180, EPI + 230, FIM - 24, FIM], [0, 0, .34, .50, .50, .16, .80, .80, .80, .50, .50, .70, .70, 0])
-    for i, z, *_ in d['falas']: vol *= 1 - (.38 if i < DROP or i >= EPI else .25) * np.clip((f - i + 4) / 5, 0, 1) * np.clip((z + 4 - f) / 6, 0, 1)
+    mus = np.frombuffer(raw, np.float32).reshape(-1, 2); f = np.arange(n) / SR * 30; x = trilha(mus, m, n)
+    # volume da música: presente desde o frame 0 (pedido do dono), some um instante antes do raio, cheia na luta, recua para as falas do fim
+    v0, v1 = ABRE[nome], FECHA[nome]; vol = np.interp(f, [0, 432, DROP - 2, DROP - .5, h[60], EPI, EPI + 20, EPI + 180, EPI + 230, FIM - 24, FIM], [v0, v0, .16, .80, .80, .80, v1, v1, v1 * 1.4, v1 * 1.4, 0])
+    for i, z, *_ in d['falas']: vol *= 1 - (.22 if i < DROP else .38 if i >= EPI else .25) * np.clip((f - i + 4) / 5, 0, 1) * np.clip((z + 4 - f) / 6, 0, 1)
     env = np.abs(fx).max(1); env = np.convolve(env, np.ones(2400) / 2400, 'same'); vol *= 1 - .30 * np.minimum(1, env * 3)      # os golpes abrem espaço na música
     g = np.interp(f, [0, DROP - 1, DROP, FIM], [1.35, 1.35, .95, .95]); y = x * vol[:, None] + fx * g[:, None]; fim = np.clip((FIM + 1 - f) / 8, 0, 1)[:, None]
     gravar(f'{tmp}/som/mistura3_{nome}.wav', np.tanh(y * 1.05) * fim, .88); gravar(f'{tmp}/som/so_efeitos3_{nome}.wav', np.tanh(fx * g[:, None] * 1.1) * fim, .85)

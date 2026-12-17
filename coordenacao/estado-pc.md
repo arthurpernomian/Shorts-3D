@@ -1,6 +1,6 @@
 # Estado do lado PC
 
-Atualizado em 16/12/2026 pela primeira sessão SHORTS 3D · PC. Só conferência: nada foi instalado, renderizado nem gasto.
+Atualizado em 17/12/2026, na troca da primeira sessão SHORTS 3D · PC. Nada foi instalado e nenhum crédito foi gasto.
 
 ## O que este PC tem
 
@@ -13,7 +13,7 @@ Atualizado em 16/12/2026 pela primeira sessão SHORTS 3D · PC. Só conferência
 | Python | 3.12.10, **sem nenhuma biblioteca** além do pip. O Python de dentro do Blender tem numpy |
 | Disco C: | 791 GB livres |
 | Drive em G: | montado. A pasta `G:\Meu Drive\Canais\Shorts Histórias 3D` abre (leitura; gravação ainda não testada) |
-| `_videos/`, `_trab/`, `entrega/` | não existem aqui. Os renders e entregas antigos ficaram na nuvem |
+| `_videos/`, `_trab/`, `entrega/` | aqui só têm o stickman. Os renders e entregas antigos dos outros projetos ficaram na nuvem |
 
 Originais que já estão no Drive, dentro dessa pasta (não precisa pedir ao dono):
 - `Rick Clips/`: Why Samurai Feared The Flying Thunder, The Spike Effect, Why Astronauts Can't Flush in Space.
@@ -29,8 +29,50 @@ Originais que já estão no Drive, dentro dessa pasta (não precisa pedir ao don
 ## Feito
 - Leitura dos documentos e conferência do PC.
 
-## Fazendo
-- **Stickman com barra de raiva** (prioridade do dono): luta v2 aprovada ("Gostei, mas o vídeo está muito curto"). Vídeo inteiro em `entrega/stickman/05_video_royalty_*.mp4` e `05_video_todo_*.mp4`, esperando a avaliação. Comando: `MUSICA=royalty bash ferramentas/stickman/video3.sh` (ou `MUSICA=todo`). O dono aceitou a TODO TERMINÓ Ultra Slowed e pediu o teste com a Royalty Funk (NCS). Detalhes em `producoes/stickman_raiva/`.
+## Fazendo: stickman com barra de raiva (prioridade do dono)
+
+**Ler primeiro:** `producoes/stickman_raiva/PROMPT_3D.md` (decisões e linha do tempo) e `APRENDIZADOS.md` (mesma pasta).
+
+### Avaliação mais recente do dono (17/12, com as palavras dele)
+- Sobre a luta v2: "Gostei, mas o vídeo está muito curto".
+- Sobre o vídeo inteiro (05): "A música já precisa aparecer no começo do vídeo. Parece que tem um fade in dela. Quero testar com outro phonk também. Revenge 4.0 super slowed".
+- "Precisa no primeiro segundo aparecer a fala do personagem. Em cima o valentão tem que ter alguma legenda já na começo do vídeo."
+- Depois: "Termine suas tarefas e mude de sessão".
+
+### O que foi entregue
+`entrega/stickman/06_video_<musica>_com_musica.mp4` e `_so_efeitos.mp4`, para `royalty`, `todo` e `revenge`. **Esperando a avaliação do dono e a escolha da música.**
+Conferidos: 1080x1920, 30 fps. Royalty 47,67 s e −8,5 LUFS; TODO TERMINÓ 44,57 s; REVENGE 44,53 s e −9,9 LUFS. REVENGE vista em 1 a cada 8 frames; nas outras, só a abertura mudou. Cópias leves para celular: `06_celular_<musica>.mp4`.
+
+### Decisões em vigor
+| Decisão | Onde está aplicada |
+|---|---|
+| Vídeo de 30 a 50 s | `roteiro3.py` |
+| Fala do valentão em balão, no alto, já no frame 0 ("ME DÁ A MOCHILA!") | `FALAS` em `roteiro3.py` |
+| Música cheia desde o frame 0, sem fade in | `trilha()` e `ABRE` em `efeitos3.py` |
+| Menino pede desculpas e o valentão manda ajoelhar | `FALAS` e roteiros em `roteiro3.py` |
+| Três músicas em teste: Royalty Funk, TODO TERMINÓ Ultra Slowed, REVENGE 4.0 Super Slowed | `MUS` em `roteiro3.py` |
+| Não gastar créditos (voz real só com o ok do dono); não publicar nada | regra 7 do `CLAUDE.md` |
+
+### Como retomar (fora do git: `_videos/`, `_trab/`, `entrega/`; todos estão neste PC)
+- **Músicas:** em `_videos/stickman/`. Se sumirem, copiar de `G:\Meu Drive\Canais\Shorts Histórias 3D\Músicas` como `royalty_funk.mp4`, `todo_termino.mp4` e `revenge.mp4`.
+- **Vídeo inteiro:** no Git Bash, na raiz, `MUSICA=revenge PARALELO=3 bash ferramentas/stickman/video3.sh` (cerca de 30 min por música).
+- **Só refazer um trecho:** `MUSICA=todo ESCALA=100 AMOSTRAS=40 SAIDA=_trab/stickman/luta3_todo bash ferramentas/stickman/trecho3.sh 0 61`. Início e fim têm de ser um par de `_trab/stickman/trechos_todo.txt`.
+- **Só remontar som e vídeo:** `SO_MONTAR=1 PREFIXO=entrega/stickman/06 MUSICA=todo bash ferramentas/stickman/video3.sh` (cerca de 2 min).
+- **Mudou fala, golpe ou tempo:** o JSON `_trab/stickman/luta3_<musica>.json` precisa ser regravado antes de remontar. Basta renderizar 1 frame com `luta3.py`.
+- **Git:** o PC não tem autor configurado. Passar `GIT_AUTHOR_NAME=Claude GIT_AUTHOR_EMAIL=noreply@anthropic.com` e os `GIT_COMMITTER_*` iguais só no comando.
+- **Não editar `ferramentas/stickman/` com render em andamento**, e não fechar Blender que a sessão não abriu.
+
+### O que ainda falta ou pode melhorar
+- Som conferido só por medição; nunca ouvido. Na TODO TERMINÓ há uma pausa de meio segundo aos 8,5 s do vídeo, que é da própria música.
+- No começo, o balão do valentão cobre parte da barra de raiva entre os frames 8 e 20.
+- Na royalty e na TODO, no chute para o alto (frames 1040–1056 e 970–978), o céu vira uma faixa lilás lisa. Já corrigido no código; só aparece se esse trecho for renderizado de novo (a REVENGE já saiu corrigida).
+
+### Próximos passos, em ordem
+1. Ler a avaliação do dono sobre os vídeos 06 e perguntar, se ele não disser, qual música fica.
+2. Aplicar as mudanças na versão escolhida. Se for royalty ou TODO, renderizar de novo o trecho do céu lilás.
+3. Só depois de aprovado o 3D: versão 2D da mesma história (fim do `PROMPT_3D.md`).
+
+## Outros trabalhos, parados
 
 ## Próximo (com o ok do usuário)
 1. Instalar as bibliotecas num ambiente separado, só deste projeto.

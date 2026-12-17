@@ -25,7 +25,7 @@ def montar(I0, I1):
     s = bpy.context.scene; dentro = lambda f: I0 - 1 <= f <= I1 + 1; fora = lambda a, b: b < I0 - 2 or a > I1 + 2; vz = lambda z: V((0, 0, z))
     # ---------- céu, luzes ----------
     C.mundo(True); n, l = s.world.node_tree.nodes, s.world.node_tree.links; bg = n['Background']; r2 = next(x for x in n if x.type == 'VALTORGB'); r1 = no(n, 'ShaderNodeValToRGB'); l.new(r2.inputs[0].links[0].from_socket, r1.inputs[0])
-    for rp, cs in ((r1, [(0, (1, .42, .1)), (.14, (.85, .2, .035)), (.36, (.28, .05, .035)), (.7, (.045, .015, .035))]), (r2, [(0, (.15, .09, .25)), (.12, (.13, .10, .34)), (.34, (.035, .04, .15)), (.7, (.006, .008, .035))])):
+    for rp, cs in ((r1, [(0, (1, .42, .1)), (.14, (.85, .2, .035)), (.36, (.28, .05, .035)), (.7, (.045, .015, .035))]), (r2, [(0, (.035, .028, .10)), (.12, (.075, .065, .23)), (.34, (.035, .04, .15)), (.7, (.006, .008, .035))])):
         e = rp.color_ramp.elements
         while len(e) > 2: e.remove(e[1])
         e[0].position, e[0].color = cs[0][0], (*cs[0][1], 1); e[1].position, e[1].color = cs[-1][0], (*cs[-1][1], 1)
@@ -48,7 +48,7 @@ def montar(I0, I1):
     her = mat('heroi', (.008, .007, .009), .42, borda=(1, .20, .06), forca_borda=1.5); bul = mat('valentao', (.13, .13, .17), .5, borda=(.50, .60, 1), forca_borda=.9); ob = mat('olho_branco', (1, 1, 1), .5, 1.8); oa = mat('olho_amarelo', (1, .66, .08), .5, 1.8); az = mat('cachecol', (.02, .12, .75), .7)
     H = Ator(1.32, S.heroi(), tau, her, ob, ('medo', 'susto', 'raiva', 'calmo'), 1.05, 1.22); cach = Cachecol(az, (1.05, .80), .06); Bs = [Ator(b['alt'], b['ks'], tau, bul, oa, b['hum']) for b in S.valentoes()]; A_, B_, C_, D_, E_ = Bs; J = lambda at, f: at.esqueleto(tau(f))
     cam = C.camera((0, -3, 1), (0, 0, 1), 27); cam.data.clip_start = .05; cam.data.clip_end = 200; PL = S.planos(H, Bs); corte = sorted({p[0] for p in PL[1:]}); cams = {}
-    json.dump(dict(golpes=sorted(GOLPES.items()), drop=DROP, cortes=corte, saltos=sorted(SALTOS), falas=[f[:4] for f in FALAS], fim=FIM, epi=EPI, h=S.H_, musica=S.MUS, ks={str(k): h(k) for k in (14, 16, 18, 20, 28, 30.4, 36, 38.2, 40, 47, 48.5, 49.2, 50.5, 54, 58, 60, 63.6)}), open(os.path.join(RAIZ, f'_trab/stickman/luta3_{S.MUSICA}.json'), 'w'))
+    json.dump(dict(golpes=sorted(GOLPES.items()), drop=DROP, cortes=corte, saltos=sorted(SALTOS), falas=[f[:4] for f in FALAS], fim=FIM, epi=EPI, h=S.H_, musica=S.MUS, tempos=[h(n) for n in range(65)], ks={str(k): h(k) for k in (14, 16, 18, 20, 28, 30.4, 36, 38.2, 40, 47, 48.5, 49.2, 50.5, 54, 58, 60, 63.6)}), open(os.path.join(RAIZ, f'_trab/stickman/luta3_{S.MUSICA}.json'), 'w'))
     for f in range(I0 - 2, I1 + 3):
         i = max(k for k, p in enumerate(PL) if p[0] <= max(0, f)); cp, al, mm, rr = PL[i][1](max(0, f)); rng = random.Random(f * 17 + 3); tr = sum({1: .022, 2: .045, 3: .10}[g] * math.exp(-(f - k) / 4) for k, g in GOLPES.items() if 0 <= f - k < 40) + .012 * suave(h(55), h(57.5), f) * (f < h(58)) + .05 * (h(58.6) <= f < h(60))
         sac = lambda: V((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * tr; cp = cp + sac() * .5; cp.z = max(.13, cp.z); q = (al + sac() - cp).to_track_quat('-Z', 'Y') @ Quaternion((0, 0, 1), math.radians(rr + rng.uniform(-22, 22) * tr))
@@ -273,7 +273,7 @@ def montar(I0, I1):
         for a, b, quem, e, partes, px, py in falas:
             on = a <= f < b; hf = .11 * 18 / mm
             for o in partes: ver(o, f, on)
-            if on: pop = (.6, 1.12, 1.04)[f - a] if f - a < 3 else 1; tr = .003 if quem == 'menino' else .012 * max(0, 1 - (f - a) / 8); chave(e, f, V(((px * 9 / 16 + rng.uniform(-1, 1) * tr) * hf, (py + rng.uniform(-1, 1) * tr) * hf, -.11)), None, (hf * pop,) * 3)
+            if on: pop = (.6, 1.12, 1.04)[f - a] if 0 < a and f - a < 3 else 1; tr = .003 if quem == 'menino' else .012 * max(0, 1 - (f - a) / 8); chave(e, f, V(((px * 9 / 16 + rng.uniform(-1, 1) * tr) * hf, (py + rng.uniform(-1, 1) * tr) * hf, -.11)), None, (hf * pop,) * 3)
         for k, (e, L) in enumerate(raios):
             for o in L: ver(o, f, DROP <= f < DROP + 18 and (f - DROP) // 3 % 5 == k)
         for e, f0, p, rot in rachas: chave(e, f, p, rot, (max(.001, suave(f0 - .5, f0 + 4, f)),) * 3)
