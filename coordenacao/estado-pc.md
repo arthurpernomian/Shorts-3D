@@ -30,7 +30,7 @@ Originais que já estão no Drive, dentro dessa pasta (não precisa pedir ao don
 - Leitura dos documentos e conferência do PC.
 
 ## Fazendo
-- Nada. Esperando o usuário.
+- **Stickman com barra de raiva** (prioridade do dono em 16/12): imagens paradas entregues em `entrega/stickman/`, esperando a avaliação. Depois: prova de 5 s em volta do drop, quando houver o arquivo da música. Não depende das bibliotecas do Python. Detalhes em `producoes/stickman_raiva/PROMPT_3D.md`.
 
 ## Próximo (com o ok do usuário)
 1. Instalar as bibliotecas num ambiente separado, só deste projeto.
