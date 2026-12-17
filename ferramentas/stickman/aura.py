@@ -34,7 +34,7 @@ def aura(T, A, cam, pts, cor, forca, f, alto=1.7, raios=True):
 
 def olhos(ovo, c, r, cor, nome='olhos'):
     """Duas fendas em amêndoa coladas na frente do ovo, na mesma malha dele, com material próprio. Devolve o material: anima-se Emission Strength."""
-    m = bpy.data.materials.new(nome); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; n.clear(); o, e = n.new('ShaderNodeOutputMaterial'), n.new('ShaderNodeEmission'); e.inputs[0].default_value = (*(PALETA[cor][0] if cor == 'branco' else PALETA[cor][1]), 1)      # no corpo branco, o olho é azul-gelo para aparecer; e.inputs[1].default_value = 0.; l.new(e.outputs[0], o.inputs[0])
+    m = bpy.data.materials.new(nome); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; n.clear(); o, e = n.new('ShaderNodeOutputMaterial'), n.new('ShaderNodeEmission'); e.inputs[0].default_value = (*(PALETA[cor][0] if cor == 'branco' else PALETA[cor][1]), 1); e.inputs[1].default_value = 0.; l.new(e.outputs[0], o.inputs[0])      # no corpo branco, o olho é azul-gelo para aparecer
     me = ovo.data; me.materials.append(m); k = len(me.materials) - 1; import bmesh; bm = bmesh.new(); bm.from_mesh(me)
     def sup(x, z): y = math.sqrt(max(.01, 1 - x * x - z * z)); return V((c[0] + x * r[0] * 1.022, c[1] - y * r[1] * 1.022, c[2] + z * r[2] * 1.022))
     for s in (-1, 1):
