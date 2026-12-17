@@ -49,7 +49,7 @@ Crie um vídeo curto vertical de luta (9:16, 1080x1920, 30 fps, cerca de 24 s **
 - Tremor só no impacto. A qualquer momento dá para entender quem bate em quem e para onde vai.
 
 ### Música e som
-- **Duas músicas possíveis.** (1) "TODO TERMINÓ (Super Slowed)", do DJ Asul, comercial: falta o arquivo e a confirmação do direito de uso. (2) Phonk original do projeto, pedido pelo dono em 16/12 ("quero que faça uma versão do phonk da música royalt também"): sintetizado por `ferramentas/stickman/musica.py`, sem samples e sem a melodia da outra. 100 BPM, 1 batida = 18 frames, drop no frame 288 (9,6 s).
+- **Decisão do dono (16/12): usar a (1).** O phonk original fica de reserva. (1) "TODO TERMINÓ (Super Slowed)", do DJ Asul, comercial: falta o arquivo e a confirmação do direito de uso. (2) Phonk original do projeto, pedido pelo dono em 16/12 ("quero que faça uma versão do phonk da música royalt também"): sintetizado por `ferramentas/stickman/musica.py`, sem samples e sem a melodia da outra. 100 BPM, 1 batida = 18 frames, drop no frame 288 (9,6 s).
 - Marcar na música os frames das batidas e do drop **antes** de animar. Os golpes importantes caem nessas marcas.
 - Pouco antes do drop, a música some por cerca de meio segundo: só respiração e um zumbido grave.
 - Efeitos sonoros: passagem de ar, impacto grave, pedras, energia. Eles reforçam o phonk sem encobrir a batida.
