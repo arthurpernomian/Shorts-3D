@@ -124,4 +124,20 @@ Mantêm-se história, barra, linha do tempo, música e regras de movimento. Muda
 - Pedidos: foco na **expressão em momentos-chave, como na respiração**; **câmera dinâmica**, com muitos ângulos; **efeitos de poder, velocidade e movimento** da referência; **modelos um pouco mais polidos**.
 - **Método:** 3D no Blender, porque a câmera se desloca e a luz do poder ilumina o corpo; rosto, raio, faixa e faísca são desenho chapado dentro do 3D; negativo, borda de pincel e estouro são feitos na montagem. Sem créditos.
 - **Prova 08** (6,9 s, os seis takes em sequência): `bash ferramentas/stickman/prova4.sh 08`. Esperando a avaliação do dono.
-- **Roteiro proposto [sugestão], cerca de 40 s, REVENGE 4.0:** o chefe do vídeo 1 volta com poder próprio, azul e frio. O menino perde a primeira troca (take do perfil ferido). A barra de raiva não sobe: ele fecha os olhos e respira, e a barra vira **FOCO**. Olho acende, raio, negativo e disparo no drop. Luta de igual para igual, com troca de golpes, choque de punhos e estouro. Final: o chefe no chão, o menino estende a mão.
+- *Substituído pela história abaixo.* Roteiro proposto [sugestão], cerca de 40 s, REVENGE 4.0:** o chefe do vídeo 1 volta com poder próprio, azul e frio. O menino perde a primeira troca (take do perfil ferido). A barra de raiva não sobe: ele fecha os olhos e respira, e a barra vira **FOCO**. Olho acende, raio, negativo e disparo no drop. Luta de igual para igual, com troca de golpes, choque de punhos e estouro. Final: o chefe no chão, o menino estende a mão.
+
+### História do vídeo 2: Motivação x Constância (decisão do dono, 17/12)
+"Faça assim. Um é a constância e o outro a motivação. No começo a motivação começa ganhando, mas depois a constância vence. A primeira cena da luta são os dois cara a cara com raios vermelhos saindo de um e branco saindo do outro. Em cima o nome deles; motivação e constancia"
+
+| Segundos | O que acontece |
+|---|---|
+| 0–2,2 | Cara a cara, raios vermelhos e brancos, nomes em cima. Close de cada um |
+| 2,2–6,6 | A Motivação ataca primeiro e bate à vontade: "HOJE EU TÔ IMPARÁVEL!", "DESISTE!" |
+| 6,6–9,6 | "AMANHÃ VOCÊ NEM VOLTA!" A Constância fecha os olhos, respira: "SÓ MAIS UM DIA." |
+| 9,6–12,8 | Olho acende, raios brancos, câmera no chão, negativo |
+| 12,8 | Virada da música: a Constância vira luz e acerta três vezes |
+| 12,8–30 | Luta de igual para igual; último surto da Motivação ("AGORA VAI!!"); ela vai perdendo força; golpe final |
+| 30–38 | "CANSEI..." A Constância estende a mão: "VEM COMIGO. TODO DIA." Frase final: "MOTIVAÇÃO COMEÇA. CONSTÂNCIA TERMINA." |
+
+Vermelho para a Motivação e branco para a Constância segue a ordem da frase do dono. **[sugestão]** minhas: corpo vermelho da Motivação, as falas, as barras (a da Motivação começa cheia e acaba; a da Constância sobe igual em todo frame) e o final com a mão estendida.
+Comando: `bash ferramentas/stickman/video4.sh` (coreografia em `roteiro4.py`, cena em `video4.py`, letreiros em `letreiros4.py`, acabamento e som em `final4.py`).

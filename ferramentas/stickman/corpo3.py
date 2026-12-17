@@ -67,6 +67,9 @@ ROSTOS = dict(   # ab abertura, ba pálpebra de baixo, inc inclinação (raiva >
     sopro=dict(ab=.9, ba=.8, inc=.30, cor=.03, ir=.13, pu=.4, bl=.07, bo=.055, bc=0, de=0),
     grito=dict(ab=1.1, ba=.9, inc=.62, cor=.12, ir=.085, pu=.4, bl=.26, bo=.20, bc=-.03, de=1),
     apagado=dict(ab=.80, ba=.8, inc=.62, cor=.06, ir=.028, pu=.5, bl=.15, bo=0, bc=-.05, de=0),
+    fechado=dict(ab=.05, ba=.30, inc=.06, cor=-.16, ir=.10, pu=.4, bl=.12, bo=0, bc=.0, de=0),
+    sopro_f=dict(ab=.05, ba=.30, inc=.12, cor=-.16, ir=.10, pu=.4, bl=.07, bo=.055, bc=0, de=0),
+    gentil=dict(ab=.98, ba=.82, inc=-.10, cor=.17, ir=.14, pu=.52, bl=.19, bo=.0, bc=.055, de=0),
     dor=dict(ab=.35, ba=.35, inc=-.35, cor=.08, ir=.10, pu=.5, bl=.22, bo=.06, bc=-.06, de=2))
 for _v in ROSTOS.values(): _v.setdefault('ox', 0); _v.setdefault('oz', 0); _v.setdefault('mk', 0); _v.setdefault('fg', 0)
 def mistura(a, b, k): return {q: a[q] + (b[q] - a[q]) * k for q in a}
@@ -81,7 +84,7 @@ for _s in (-1, 1):      # marcas que crescem a partir do canto do olho
 class Rosto:
     """Desenho chapado colado na cabeça, com cor por vértice."""
     def __init__(s, rc, mat_, iris=(.10, .22, .95), poder=(1, .10, .03)):
-        s.rc, s.iris, s.poder = rc, np.array(iris), np.array(poder); s.fs = []; s.n = 0; s.lay = []
+        s.rc, s.iris, s.poder = rc, np.array(iris), np.array(poder); s.claro = np.array([1.5, .72, .16]); s.fs = []; s.n = 0; s.lay = []
         for _ in range(2): [s._disco() for _ in range(5)]      # esclera, aro, íris, pupila, brilho
         [s._disco() for _ in range(3)]                          # lábio, boca, dentes
         for L in MARCAS: s._faixa(len(L))
@@ -107,7 +110,7 @@ class Rosto:
                 X, Z = disco(cx, cz, cx + r * ct, cz + r * 1.16 * st); X = np.clip(X, -W * .995, W * .995); Z = np.minimum(np.maximum(Z, baixo(X)), cima(X)); junta(X0 + X, Z0 + Z, cor(X, Z) if callable(cor) else np.array(cor), nv)
             b = s.iris * (1 - g) + s.poder * g
             redondo(r * 1.0, b * .12, 1)
-            def deg(X, Z): k = np.clip((iz + r * .25 - Z) / (r * 1.3), 0, 1)[:, None]; claro = (b * .75 + .42) * (1 - g) + np.array([1.5, .72, .16]) * g; return b * (.35 + .15 * g) * (1 - k) + claro * k
+            def deg(X, Z): k = np.clip((iz + r * .25 - Z) / (r * 1.3), 0, 1)[:, None]; claro = (b * .75 + .42) * (1 - g) + s.claro * g; return b * (.35 + .15 * g) * (1 - k) + claro * k
             redondo(r * .82, deg, 2); redondo(r * p['pu'], (.004, .004, .008) if g < .6 else tuple(b * .10), 3); redondo(max(.010, r * .24), (1.5, 1.5, 1.5), 4, ix - r * .34, iz + r * .46)
         # boca
         w, a, c = p['bl'], p['bo'], p['bc']; z0 = -.47; x = w * ct; cu = c * ((x / w) ** 2 - .35) * 2.2; ee = np.sqrt(np.maximum(0, 1 - (x / w) ** 2)) ** .7; al = a + .008
