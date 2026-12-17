@@ -1,0 +1,30 @@
+"""Monta producoes/stickman_raiva/GRAFICOS_MOVIMENTO.html a partir das medições em _trab/stickman/ref/."""
+import json
+R = '_trab/stickman/ref/'; g = json.load(open(R + 'gravacao.json')); o = json.load(open(R + 'ougi.json')); n = json.load(open(R + 'nossos.json'))
+ref = [.06, 0, 0, 0, .06, 0, 1, .94, 1, 1, .88]      # punho lido frame a frame, gravação, frames 212 a 222 (contato no 218)
+D = dict(soco=dict(x=list(range(-6, 5)), s=[['Referência', ref], ['Versão 1', n['v1']], ['Versão 2', n['v2']]]), acao=dict(x=[a['f'] for a in g if a['f'] < 494], y=[round(a['acao'], 2) for a in g if a['f'] < 494], c=[a['f'] for a in g if a['corte'] and a['f'] < 494]),
+         brilho=dict(x=[a['f'] for a in o[20:104]], y=[round(a['brilho'], 1) for a in o[20:104]]))
+H = '''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gráficos de movimento: luta</title><style>
+:root{color-scheme:light;--s:#fff;--p:#191919;--q:#666;--g:#e6e6e6;--a:#257de0;--b:#f47230;--c:#00b894}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--s:#191919;--p:#efefef;--q:#9c9c9c;--g:#333;--a:#338ced;--b:#e76624;--c:#00a888}}
+body{background:var(--s);color:var(--p);font:16px/1.5 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:24px 16px}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 2px}p{margin:4px 0 10px;color:var(--q)}svg{width:100%;height:auto;display:block;overflow:visible}text{fill:var(--q);font-size:12px}
+.l{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin:6px 0}.l i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle}#t{position:fixed;display:none;background:var(--s);border:1px solid var(--g);border-radius:6px;padding:6px 10px;font-size:13px;pointer-events:none;white-space:pre}
+table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{padding:3px 9px;border-bottom:1px solid var(--g);text-align:right}th:first-child,td:first-child{text-align:left}details{margin-top:8px;overflow-x:auto}summary{cursor:pointer;color:var(--q);font-size:14px}</style></head><body>
+<h1>Gráficos de movimento da luta</h1><p>Medidos frame a frame nos vídeos de referência, a 30 frames por segundo.</p>
+<h2>O punho atravessa o golpe em 1 frame</h2><p>Caminho do punho: 0 é o braço carregado, 1 é o contato. Na referência, ele fica parado, dispara e segura o impacto.</p><div class="l" id="lg"></div><div id="g1"></div><details><summary>Ver em tabela</summary><div id="tb"></div></details>
+<h2>Quase tudo é pose parada, com rajadas curtas</h2><p>Movimento do personagem em cada frame da gravação, descontada a câmera, em % da largura da tela. Os traços em cima são os cortes.</p><div id="g2"></div>
+<h2>O cenário escurece para o poder brilhar</h2><p>Brilho médio da tela (0 a 255) no vídeo da Akatsuki, do começo da aura ao fim do fogo.</p><div id="g3"></div><div id="t"></div>
+<script>const D=__D__,N='http://www.w3.org/2000/svg',T=document.getElementById('t');
+function ch(id,x,ss,o){const W=820,H=o.h||250,l=44,r=14,t=16,b=34,s=document.createElementNS(N,'svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('role','img');s.setAttribute('aria-label',o.al);const X=v=>l+(v-x[0])/(x[x.length-1]-x[0])*(W-l-r),Y=v=>H-b-(v-o.y0)/(o.y1-o.y0)*(H-t-b);
+const e=(n,a,c)=>{const q=document.createElementNS(N,n);for(const k in a)q.setAttribute(k,a[k]);if(c!=null)q.textContent=c;s.appendChild(q);return q};
+o.ty.forEach(v=>{e('line',{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:'var(--g)'});e('text',{x:l-8,y:Y(v)+4,'text-anchor':'end'},v)});o.tx.forEach(v=>e('text',{x:X(v),y:H-b+18,'text-anchor':'middle'},v));e('text',{x:(W+l)/2,y:H-1,'text-anchor':'middle'},o.lx);
+(o.cortes||[]).forEach(v=>e('line',{x1:X(v),x2:X(v),y1:2,y2:10,stroke:'var(--q)'}));
+ss.forEach(([n,y,c])=>{if(o.barra)y.forEach((v,i)=>v>.05&&e('line',{x1:X(x[i]),x2:X(x[i]),y1:Y(0),y2:Y(Math.min(v,o.y1)),stroke:c,'stroke-width':1.3}));else{e('path',{d:y.map((v,i)=>(i?'L':'M')+X(x[i])+' '+Y(v)).join(''),fill:'none',stroke:c,'stroke-width':2,'stroke-linejoin':'round'});if(x.length<20)y.forEach((v,i)=>e('circle',{cx:X(x[i]),cy:Y(v),r:4,fill:c,stroke:'var(--s)','stroke-width':2}))}});
+(o.notas||[]).forEach(([a,v,n,an])=>e('text',{x:X(a),y:Y(v),'text-anchor':an||'middle',style:'fill:var(--p)'},n));const m=e('line',{y1:t,y2:H-b,stroke:'var(--q)',visibility:'hidden'});
+s.onpointermove=v=>{const q=s.getBoundingClientRect(),u=(v.clientX-q.left)/q.width*W,i=Math.max(0,Math.min(x.length-1,Math.round((u-l)/(W-l-r)*(x.length-1))));m.setAttribute('x1',X(x[i]));m.setAttribute('x2',X(x[i]));m.setAttribute('visibility','visible');T.style.display='block';T.textContent='Frame '+x[i]+'\\n'+ss.map(([n,y])=>n+': '+y[i].toLocaleString('pt-BR')).join('\\n');T.style.left=Math.min(innerWidth-190,v.clientX+14)+'px';T.style.top=v.clientY+14+'px'};s.onpointerleave=()=>{T.style.display='none';m.setAttribute('visibility','hidden')};document.getElementById(id).appendChild(s)}
+const cs=['var(--a)','var(--b)','var(--c)'],S=D.soco.s.map((a,i)=>[...a,cs[i]]);document.getElementById('lg').innerHTML=S.map(a=>`<span><i style="background:${a[2]}"></i>${a[0]}</span>`).join('');
+ch('g1',D.soco.x,S,{y0:-.15,y1:1.15,ty:[0,.5,1],tx:D.soco.x,lx:'Frames em relação ao contato',al:'Caminho do punho'});
+document.getElementById('tb').innerHTML='<table><tr><th>Frame</th>'+D.soco.x.map(v=>`<th>${v}</th>`).join('')+'</tr>'+D.soco.s.map(a=>`<tr><td>${a[0]}</td>`+a[1].map(v=>`<td>${v.toLocaleString('pt-BR')}</td>`).join('')+'</tr>').join('')+'</table>';
+ch('g2',D.acao.x,[['Movimento',D.acao.y,'var(--a)']],{y0:0,y1:8,ty:[0,2,4,6,8],tx:[0,100,200,300,400],lx:'Frame da gravação',barra:1,cortes:D.acao.c,al:'Movimento por frame'});
+ch('g3',D.brilho.x,[['Brilho',D.brilho.y,'var(--a)']],{y0:0,y1:140,ty:[0,50,100],tx:[20,40,60,80,100],lx:'Frame do vídeo',notas:[[37,128,'aura acende'],[72,18,'cenário apagado, só o fogo']],al:'Brilho por frame'});</script></body></html>'''
+open('producoes/stickman_raiva/GRAFICOS_MOVIMENTO.html', 'w', encoding='utf-8', newline='\n').write(H.replace('__D__', json.dumps(D)))

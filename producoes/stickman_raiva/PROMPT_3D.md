@@ -73,7 +73,8 @@ Golpes sem peso, pés deslizando, membros atravessando corpos, câmera tremendo 
 
 ### Entrega em etapas
 1. Imagens paradas do bullying e do raio. **Feitas em 16/12. Avaliação do dono: "Os bonecos estão bons".** Gerador: `ferramentas/stickman/cena.py` (cabeçalho explica o uso; saída em `_trab/stickman/`, ~20 s por imagem na placa de vídeo, Blender 5.3, Eevee).
-2. Prova de 5,4 s em volta do drop (frames 240 a 401): último golpe, silêncio, raio, letreiro e três golpes com speed ramping, sincronizada com a música. **Feita em 16/12, esperando a avaliação do dono.** Comando: `bash ferramentas/stickman/prova.sh` (música, render, impact frames e montagem).
+2. Prova de 5,4 s em volta do drop (frames 240 a 401): último golpe, silêncio, raio, letreiro e três golpes com speed ramping, sincronizada com a música. **Feita em 16/12, avaliação do dono: "A luta precisa de mais ação".** Comando: `bash ferramentas/stickman/prova.sh` (música, render, impact frames e montagem).
+   Luta v2, de 10 s, refeita a partir de três referências (`desmontagens/luta_naruto.md`). **Esperando a avaliação do dono.** Comando: `bash ferramentas/stickman/prova2.sh`.
 3. Vídeo inteiro em versão simples (formas cinzas, sem efeitos), para aprovar luta e câmera.
 4. Vídeo final com luz, efeitos e som.
 

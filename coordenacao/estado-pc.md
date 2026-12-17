@@ -30,7 +30,7 @@ Originais que já estão no Drive, dentro dessa pasta (não precisa pedir ao don
 - Leitura dos documentos e conferência do PC.
 
 ## Fazendo
-- **Stickman com barra de raiva** (prioridade do dono em 16/12): bonecos aprovados ("Os bonecos estão bons"); phonk original composto por código; prova animada de 5,4 s em `entrega/stickman/`, esperando a avaliação. Depois: vídeo inteiro de 24 s. Roda só com o Blender e o ffmpeg deste PC. Detalhes em `producoes/stickman_raiva/PROMPT_3D.md`.
+- **Stickman com barra de raiva** (prioridade do dono): luta v2 de 10 s entregue em `entrega/stickman/04_luta_com_musica.mp4` e `04_luta_so_efeitos.mp4`, esperando a avaliação. Comando: `bash ferramentas/stickman/prova2.sh`. Música: o arquivo no Drive é a versão **Ultra Slowed** (92 BPM, drop em 11,913 s), e não a Super Slowed. Depois: vídeo inteiro. Detalhes em `producoes/stickman_raiva/`.
 
 ## Próximo (com o ok do usuário)
 1. Instalar as bibliotecas num ambiente separado, só deste projeto.

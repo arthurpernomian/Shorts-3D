@@ -1,7 +1,7 @@
 # Bíblia de produção audiovisual
-**Edição 2.4 · História, processo, imagem e som para qualquer estilo**
+**Edição 2.5 · História, processo, imagem e som para qualquer estilo**
 
-Use esta Bíblia para analisar referências, planejar uma gravação ou animação e revisar o vídeo entregue. Comece pelo perfil da obra. Em seguida, use os quatro estudos completos ao final como repertório de decisões. Os exemplos de Kromo, do herói e dos grandes filmes ilustram escolhas locais.
+Use esta Bíblia para analisar referências, planejar uma gravação ou animação e revisar o vídeo entregue. Comece pelo perfil da obra. Em seguida, use os cinco estudos completos ao final como repertório de decisões. Os exemplos de Kromo, do herói e dos grandes filmes ilustram escolhas locais.
 
 ### Mapa da Bíblia
 
@@ -16,6 +16,7 @@ Use esta Bíblia para analisar referências, planejar uma gravação ou animaç�
 | Estudo B · Direção de áudio | Como decidir e verificar cada som? | Em cada evento sonoro, transição e mixagem. |
 | Estudo C · Além da imagem e do som | O que separa o amador do altíssimo nível? Quais itens são fixos e quais variam por público, gênero, formato e meio? | Do roteiro à entrega, e sempre que a obra parecer “amadora” sem um defeito visível. |
 | Estudo D · Do levantamento ao método | Com que ferramenta e em que ordem reproduzir o que foi medido? | Em toda recriação, depois do levantamento frame a frame e antes do primeiro render. |
+| Estudo E · Luta, articulação e poder | Como dar naturalidade ao corpo, impacto ao golpe e força ao efeito? | Em toda cena de luta, perseguição ou poder, na análise e na criação. |
 
 **Resposta curta à pergunta central.** Uma produção amadora costuma falhar menos na câmera e no microfone do que em quatro pontos invisíveis: a história não tem causa e consequência, as escolhas não foram tomadas de propósito, ninguém testou o resultado com olhos frescos antes de entregar e a obra não se mantém consistente do primeiro ao último frame. Produções como *Vingadores* ou os filmes da Pixar investem anos em roteiro, pré-visualização, revisões e testes com público. A imagem e o som de alto nível são consequência desse processo. O Estudo C detalha cada um desses pontos e separa o que é obrigatório em qualquer obra do que muda conforme público, gênero, formato e meio.
 
@@ -1172,6 +1173,83 @@ Recriação de um vídeo de animação médica sobre pontos de sutura. Câmera e
 
 ---
 
+# Estudo integral E · Luta, articulação e poder
+
+**Use este estudo em toda cena de luta, perseguição ou poder.** Ele completa a ficha de 11 itens do Estudo A com o que só aparece em ação rápida. As medidas vêm de três referências de luta de anime, 14.447 frames medidos por programa, dos quais 1.809 também lidos um a um (`desmontagens/luta_naruto.md`). São pontos de partida para esse estilo, a 30 fps. Meça de novo quando a referência for outra.
+
+## E1. A regra que separa boneco de personagem
+
+**Fluidez não é movimento constante.** O corpo passa quase todo o tempo em poses fortes e atravessa de uma para a outra em 1 ou 2 frames. Movimento em velocidade constante é o sinal mais comum de animação de boneco.
+
+| Fase do golpe | Duração medida | O que acontece |
+|---|---|---|
+| Carga | 5 a 6 frames (2 a 4 em sequência rápida) | Corpo torcido e segurado, com um deslocamento mínimo para não congelar |
+| Travessia | 1 frame, 2 no máximo | O punho percorre o caminho inteiro; rastro e desfoque contam o trajeto |
+| Contato | 3 a 4 frames | A pose de impacto fica parada, para o olho ler |
+| Recolhida | 3 a 4 frames | Já é a carga do próximo golpe |
+
+## E2. O que dá articulação a um boneco
+
+1. **Bacia e ombros giram separados.** Na carga, o peito torce para trás; no contato, para a frente. A torção soma 100° ou mais.
+2. **O golpe nasce no quadril.** Ordem: pé, quadril, peito, ombro, cotovelo, punho. Cada parte se adianta cerca de meio frame em relação à seguinte.
+3. **Pé plantado não desliza.** Prenda o pé em coordenadas do mundo e só o solte quando houver um passo.
+4. **Coluna que dobra.** Encolhe na carga, estica no gancho, arqueia ao voar.
+5. **Cabeça atrasa e mira.** Ela segue o corpo um pouco depois e aponta para o adversário.
+6. **O outro braço compensa.** Quando um vai, o outro volta.
+7. **Quem apanha conta metade do golpe.** A reação começa no frame seguinte ao contato, na direção da força, e é diferente para cabeça, barriga, queixo e lado.
+8. **Tecido, cabelo e cauda chegam por último**, com inércia.
+
+## E3. Pacote de impacto
+
+Um golpe só pesa quando estes elementos acontecem juntos, nesta ordem:
+
+| Frame | Elemento |
+|---|---|
+| −6 a −1 | Câmera lenta, só nos golpes maiores |
+| −1 a 0 | Rastro em meia-lua no caminho real do punho ou do pé |
+| 0 | Contato, trava de 1 a 4 frames conforme a força, soco de zoom na lente |
+| 0 a 3 | Estrela chapada que muda de desenho a cada frame, clarão de luz, desfoque radial |
+| 1 | Negativo ou alto contraste, só nos golpes maiores, no máximo três clarões por segundo |
+| 1 a 7 | Riscos que se abrem, faíscas com gravidade, tremor que some |
+| depois | Poeira, pedras, rachadura, queda com quique |
+
+**Escala de força.** Dê nota de 1 a 3 a cada golpe. Câmera lenta, trava, zoom, tremor e faíscas saem da nota. Se todos valem 3, nenhum pesa.
+
+## E4. Câmera de luta
+
+- Altura do peito ou mais baixa, lente aberta, inclinada.
+- **Câmera de perfil em relação à linha do golpe.** Atrás do herói, o corpo dele esconde o soco.
+- O rosto de quem luta fica virado para o lado da câmera.
+- Corte a cada 15 a 35 frames, trocando de lado, com o golpe atravessando o corte.
+- Um plano aberto quando alguém voa ou quando o poder é liberado.
+
+## E5. Poder realista e chamativo
+
+1. **Apague o mundo.** Ambiente e luz do cenário caem para 10% a 30% enquanto o poder cresce. O contraste faz o efeito, e não o brilho.
+2. **Cor por temperatura.** Miolo quase branco, depois amarelo, laranja e vermelho-escuro na borda difusa.
+3. **Volume, não malha.** Fogo e aura são fumaça luminosa com ruído que sobe. Chamas em malha parecem pétalas.
+4. **A silhueta fica na frente do fogo.** Queime só atrás do personagem.
+5. **O poder ilumina** o chão, o personagem e quem está perto, com leve variação por frame.
+6. **Roteiro da explosão:** silêncio e close → branco por 2 ou 3 frames → coluna fina → alarga → fios e detritos em volta → poeira e brasas.
+7. **Cenário frio, poder quente**, ou o contrário. Tudo da mesma cor mata o efeito.
+
+## E6. Ficha extra de medição para luta
+
+Some estes itens aos 11 do Estudo A:
+
+- [ ] Frames de carga, travessia, contato e recolhida de cada golpe.
+- [ ] Intervalo entre golpes, em frames e em batidas da música.
+- [ ] Porcentagem de frames quase parados e duração das rajadas.
+- [ ] Lado da câmera em relação à linha do golpe.
+- [ ] Frame de início e de fim de rastro, estrela, desfoque, negativo e tremor.
+- [ ] Reação de quem apanha: primeiro frame, direção e tipo.
+- [ ] Brilho médio do cenário antes, durante e depois do poder.
+- [ ] Sequência de cores do efeito, do miolo à borda, e em que frame muda.
+
+**Como conferir.** Trace o caminho do punho (0 na carga, 1 no contato) da referência e do seu vídeo no mesmo gráfico. Se a sua linha for uma rampa e a da referência um degrau, o movimento ainda está de boneco.
+
+---
+
 ## Histórico de edições
 
 | Edição | Mudanças |
@@ -1182,3 +1260,4 @@ Recriação de um vídeo de animação médica sobre pontos de sutura. Câmera e
 | 2.3 | Estudo D: a aparência dos personagens vem das imagens aprovadas (pele presa ao esqueleto); o código controla só pose, rosto e membros. Novo sintoma no D5 e novo item no D6. |
 | 2.4 | Ficha de medição passa de 9 para 11 itens: movimento de cada objeto (item 10) e material de cada superfície (item 11). Estudo D ganha a seção D7 (como medir movimento e material e como conferir em quatro níveis: frame congelado, recorte, tira de frames consecutivos e vídeo rodando), duas linhas na tabela D2, três sintomas no D5 e três itens no D6. Origem: rejeição de uma recriação com enquadramento certo e movimento em saltos. |
 | 2.2 | Estudo D: do levantamento ao método de recriação (tabela de decisão sinal → capacidade → caminho, ordem de trabalho com a câmera medida primeiro, técnicas de medição 3D, sintomas de método errado e checklist antes do primeiro render). Passo 6 na ordem de trabalho da seção 4. |
+| 2.5 | Estudo E: luta, articulação e poder. Tempo do golpe em frames, oito regras de articulação, pacote de impacto com escala de força, câmera de luta, efeitos de poder e ficha extra de medição. Origem: avaliação do dono ("A luta precisa de mais ação") e três vídeos de referência de luta. |
