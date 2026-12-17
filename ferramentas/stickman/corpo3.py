@@ -3,7 +3,7 @@
 - mão com dedos (punho ou aberta) e pé com forma;
 - rosto com íris, pupila, brilho, pálpebras, boca e marcas de poder, tudo por números contínuos (ROSTOS).
 Ator3 entra no lugar de Ator: por(f, t, treme, rosto). O rosto é uma malha recalculada por frame: chame Ator3.rosto_em(f) antes de cada render."""
-import math
+import math, bisect
 import numpy as np
 import bpy
 import cena as C
@@ -138,7 +138,17 @@ def mat_pele(nome, cor, borda, forca, rug=.36):
 SEG = [('tronco0', 'q', 'e1', None), ('tronco1', 'e1', 'e2', 'tronco0'), ('tronco2', 'e2', 'pe', 'tronco1')]
 for _k in 'ed': SEG += [('br' + _k, 'o' + _k, 'c' + _k, 'tronco2'), ('an' + _k, 'c' + _k, 'm' + _k, 'br' + _k), ('cx' + _k, 'h' + _k, 'j' + _k, 'tronco0'), ('pn' + _k, 'j' + _k, 'f' + _k, 'cx' + _k), ('pe' + _k, 'f' + _k, 'b' + _k, 'pn' + _k)]
 
+class CurvaPlano:
+    """Curva que não enxerga o plano vizinho: o adianto do quadril e o atraso da cabeça param no corte."""
+    def __init__(s, c, cortes): s.c, s.cortes, s.lim = c, sorted(cortes), (-1e9, 1e9); s.v, s.t = c.v, c.t
+    def plano(s, t): i = bisect.bisect_right(s.cortes, t + 1e-6); s.lim = (s.cortes[i - 1] if i else -1e9, s.cortes[i] - .03 if i < len(s.cortes) else 1e9)
+    def __call__(s, t): return s.c(min(max(t, s.lim[0]), s.lim[1]))
+    def onde(s, t): return s.c.onde(min(max(t, s.lim[0]), s.lim[1]))
+
 class Ator3(K.Ator):
+    def esqueleto(s, t):
+        if isinstance(s.c, CurvaPlano): s.c.plano(t)
+        return super().esqueleto(t)
     def __init__(s, alt, chaves, tau, pele, rosto, iris=(.10, .22, .95), poder=(1, .10, .03), esp=1., cab=1., calcado=None):
         super().__init__(alt, chaves, tau, None, None, (), esp, cab); r, a = s.r, alt
         # descanso: braços e pernas abertos, para os pesos não se misturarem
@@ -177,7 +187,8 @@ class Ator3(K.Ator):
 
     def face(s, t):
         h = s.hum; i = max([k for k, (a, _) in enumerate(h) if a <= t + 1e-6] or [0]); b = ROSTOS[h[i][1]]
-        return b if i == 0 else mistura(ROSTOS[h[i - 1][1]], b, min(1, max(0, (t - h[i][0]) / 2.2)))
+        corte = isinstance(s.c, CurvaPlano) and any(abs(h[i][0] - x) < .05 for x in s.c.cortes)      # no corte a expressão já começa pronta
+        return b if i == 0 or corte else mistura(ROSTOS[h[i - 1][1]], b, min(1, max(0, (t - h[i][0]) / 2.2)))
 
     def por(s, f, t, treme=None, rosto=None, maos=(0, 0), some=False):
         J = s.esqueleto(t)
@@ -192,8 +203,8 @@ class Ator3(K.Ator):
             if nome in s.ult and qq.dot(s.ult[nome]) < 0: qq = -qq
             s.ult[nome] = qq; pb.location = B.translation; pb.rotation_quaternion = qq; pb.keyframe_insert('location', frame=f); pb.keyframe_insert('rotation_quaternion', frame=f)
         for n, k in enumerate('ed'):
-            d = (J['m' + k] - J['c' + k]).normalized(); up = V(J['Rh'] @ V((0, 0, 1))); fr = V(J['Rh'] @ V((0, 1, 0))); y = up if abs(d.dot(up)) < .8 else fr; y = (y - d * y.dot(d)).normalized(); rot = Matrix((y.cross(d), y, d)).transposed().to_quaternion()
-            for ab in (0, 1): o = s.maos[k, ab]; chave(o, f, J['m' + k], rot); ver(o, f, maos[n] == ab and not some)
+            d = (J['m' + k] - J['c' + k]).normalized(); up = V(J['Rh'] @ V((0, 0, 1))); fr = V(J['Rh'] @ V((0, 1, 0))); y = up if abs(d.dot(up)) < .8 else fr; y = (y - d * y.dot(d)).normalized() * (-1 if maos[n] == 2 else 1); rot = Matrix((y.cross(d), y, d)).transposed().to_quaternion()
+            for ab in (0, 1): o = s.maos[k, ab]; chave(o, f, J['m' + k], rot); ver(o, f, min(1, maos[n]) == ab and not some)      # 0 punho, 1 aberta, 2 aberta com a palma para cima
         for k, L in s.pes.items():
             d = (J['b' + k] - J['f' + k]).normalized(); can = (J['j' + k] - J['f' + k]).normalized(); z = can - d * can.dot(d); z = z.normalized() if z.length > .05 else d.orthogonal().normalized(); rot = Matrix((d.cross(z), d, z)).transposed().to_quaternion()
             for o in L: chave(o, f, J['f' + k] + z * .12 * s.r, rot); ver(o, f, not some)

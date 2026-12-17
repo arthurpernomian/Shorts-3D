@@ -19,7 +19,7 @@ def txt(t, x, y, tam, m, z, al='CENTER', grosso=0): o = C.texto(t, tam, m, al, c
 def rotulo(t, x, y, tam, m, z, al='CENTER'): txt(t, x, y, tam, PR, z, al, tam * .085); txt(t, x, y, tam, m, z + .01, al)
 def hud(f, k):
     """k = 1: nomes grandes da abertura; k = 0: placar da luta."""
-    mo, co = (float(np.interp(f, [x for x, _ in d[n]], [y for _, y in d[n]])) for n in ('motivacao', 'constancia')); y = 1.36 - .06 * k; tam = .118 + .036 * k; larg = .86; alt = .066
+    mo, co = (float(np.interp(f, [x for x, _ in d[n]], [y for _, y in d[n]])) for n in ('motivacao', 'constancia')); y = 1.35 - .05 * k; tam = .128 + .030 * k; larg = .86; alt = .066
     for lado, nome, v, m, b in ((-1, 'CONSTÂNCIA', co, BR, GE), (1, 'MOTIVAÇÃO', mo, VM, RS)):
         rotulo(nome, lado * .49, y, tam, m, .1); x0 = -.92 if lado < 0 else .06; yb = y - .125 - .01 * k; ret(x0 - .012, yb, larg + .024, alt + .024, BR, .0); ret(x0 - .004, yb, larg + .008, alt + .008, PR, .01)
         c = larg * max(0, min(1, v))
@@ -55,6 +55,6 @@ for f in ([int(x) for x in a.frames.split(',')] if a.frames else range(d['fim'] 
         else:
             _, _, l1, l2 = d['final']
             for t, m, y, k in ((l1, VM, 1.30, x[1]), (l2, BR, 1.10, x[2])):
-                if k >= 0: rotulo(t, 0, y, .155 * (1.25 - .25 * min(1, k / 4)), m, .5)
+                if k >= 0: rotulo(t, 0, y, .190 * (1.15 - .15 * min(1, k / 4)), m, .5)
     s.render.filepath = p; bpy.ops.render.render(write_still=True); ant, arq = e, p; feitos += 1
 print('LETREIROS', feitos, 'renders')

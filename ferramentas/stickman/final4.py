@@ -46,7 +46,7 @@ def frame(f):
     else:
         im = ler(f); g = im.mean(2, keepdims=True)
         if pos == 'ferido': im = pincel((g + (im - g) * .62) * np.array([.92, 1, 1.12]), f)
-        elif pos == 'cinza': im = g * .85 + (im - g) * .12
+        elif pos == 'cinza': im = (g * .88 + (im - g) * .20) * np.array([.86, .96, 1.14])
         elif pos.startswith('neg'): im = negativo(im)
         for x, k in FORTES:
             if k and x <= f < x + 3: im = radial(im, k * (1 - (f - x) / 3))
@@ -96,9 +96,9 @@ else: lista = range(FIM + 1); mistura, so = som(); cmd = ['-i', mistura, '-c:a',
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-framerate', '30', '-i', '-'] + cmd, stdin=subprocess.PIPE)
 from concurrent.futures import ThreadPoolExecutor
 faz = lambda f: (frame(f) * 255 + .5).astype(np.uint8).tobytes()
-with ThreadPoolExecutor(4) as ex:      # em ordem, quatro de cada vez
-    for i in range(0, len(lista), 16):
-        for b in ex.map(faz, lista[i:i + 16]): p.stdin.write(b)
+with ThreadPoolExecutor(3) as ex:      # em ordem, três de cada vez
+    for i in range(0, len(lista), 9):
+        for b in ex.map(faz, lista[i:i + 9]): p.stdin.write(b)
 p.stdin.close(); p.wait()
 if len(sys.argv) <= 4: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{saida}_com_musica.mp4', '-i', so, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{saida}_so_efeitos.mp4'], check=True)
 print('OK', saida, len(lista), 'frames')

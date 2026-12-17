@@ -32,6 +32,7 @@ def montar(fr):
     pele, cinza, rs = N.mat_pele('heroi', (.011, .010, .013), (.60, .78, 1), 1.0), N.mat_pele('motivacao', (.30, .018, .014), (1, .30, .12), .9), N.mat_rosto('rosto', 1.2)
     H = N.Ator3(1.52, chaves('her'), tempo, pele, rs, (.10, .24, .95), (.45, .72, 1), 1.05, 1.12, (mat('tenis', (.02, .12, .75), .5), mat('sola', (.80, .80, .84), .6)))
     B = N.Ator3(1.70, chaves('che'), tempo, cinza, rs, (.95, .50, .03), (1, .30, .03), 1.10, 1.06, (mat('tenis2', (.05, .012, .012), .5), mat('sola2', (.85, .60, .50), .6))); B.rosto.claro = np.array([1.6, .95, .15]); H.rosto.claro = np.array([1.35, 1.5, 1.6])
+    lim = {p['a'] for p in PL} | {p['a'] + s_ for p in PL for s_ in p.get('saltos', ())}; H.c, B.c = N.CurvaPlano(H.c, lim), N.CurvaPlano(B.c, lim)
     cach = Cachecol(mat('cachecol', (.02, .12, .75), .7), (1.05, .80), .06); cob = [cach.anel] + [x for x in bpy.data.objects if x.name.startswith('cach') and x.type == 'CURVE']; pd = mat('pedra', (.12, .11, .13), .9)
     pedras = [C.pedra(V((0, 0, 0)), rr.uniform(.02, .075), pd) for _ in range(34)]; orb = [(rr.uniform(0, 6.28), rr.uniform(.45, 1.9), rr.uniform(.1, 1.5), rr.uniform(.4, 1)) for _ in pedras]
     luzes = [C.luz('AREA', (0, 0, 0), (0, 0, 1), (1, 1, 1), 1, 1.2) for _ in range(3)] + [C.luz('POINT', (0, 0, 0), (0, 0, 1), (1, .3, .1), 0, .2)]
@@ -44,7 +45,7 @@ def montar(fr):
         fw = JH['Rh'] @ V((0, 1, 0))
         if f in cortes:
             for x in cach.pontas: x[2] = x[3] = None
-        vt = -V((fw.x, fw.y, 0)) * (.020 if nome in ('acende', 'raio', 'choque', 'frente', 'corrida', 'cometa') else .009) + {'raio': V((0, 0, .004)), 'gigante': V((0, .012, .022)), 'chao': V((-.02, .02, .012)), 'marreta': V((0, 0, .02)), 'sopra': V((.012, .010, .006))}.get(nome, V((0, 0, 0)))
+        vt = -V((fw.x, fw.y, 0)) * (.0095 if nome in ('raio', 'choque', 'corrida', 'cometa') else .0048 if nome in ('cara', 'frente', 'acende') else .0030) + V((.6 * math.sin(f * .31), math.sin(f * .37 + 1), .8 * math.sin(f * .47))) * .0028 + {'raio': V((0, 0, .004)), 'gigante': V((0, .012, .022)), 'chao': V((-.02, .02, .012)), 'marreta': V((0, 0, .010)), 'sopra': V((.012, .010, .006))}.get(nome, V((0, 0, 0)))
         cach.por(f, JH['pe'], 1, vt, f)
         for o in cob: ver(o, f, not sh and nome not in ('olhos', 'punho', 'mao', 'olho2', 'neg2'))
         u = t / max(1, p['b'] - p['a'] - 1); cp, al, mm, ro, dof = p['cam'](u, f, JH, JB); forte = [(p['a'] + g[0], g[-1]) for g in p.get('golpes', [])] + [(p['a'] + g[0], g[-1]) for g in p.get('batidas', [])]
@@ -182,16 +183,17 @@ def cenografia(f, M):
             for j in range(34):
                 tj = t - j * .28
                 if tj < 0: break
-                s0 = min(5.999, tj / 7.3631); i = int(s0); k = suave(0, 1, s0 - i); (x0, y0), (x1, y1) = nos[i], nos[i + 1]; ar = math.sin(math.pi * k) * .34 * s_ * (1 if i % 2 else -1); pt.append(tela(x0 + (x1 - x0) * k + ar * .5, y0 + (y1 - y0) * k + ar, D + s_ * .05)); w.append(.34 * (1 - j / 34) ** .8 * (1.1 - .5 * math.sin(math.pi * k)))
+                s0 = min(5.999, tj / 7.3631); i = int(s0); k = suave(0, 1, s0 - i); (x0, y0), (x1, y1) = nos[i], nos[i + 1]; ar = math.sin(math.pi * k) * .34 * s_ * (1 if i % 2 else -1); pt.append(tela(x0 + (x1 - x0) * k + ar * .5, y0 + (y1 - y0) * k + ar, D + s_ * .05)); w.append((.15, .7, 1)[min(2, j)] * .34 * (1 - j / 34) ** .8 * (1.1 - .5 * math.sin(math.pi * k)))
             if len(pt) > 2: T.fita(pt, [x * 3 for x in w], hal, .40, True); T.fita(pt, w, bor, 1, False, .01); T.fita(pt, [x * .72 for x in w], mei, 1, False, .02); T.fita(pt, [x * .38 for x in w], mio, 1, False, .03)
         for i in range(7): k = round(i * 7.3631); faisca(tela(*nos[i], D), (t - k), 3, 500 + i, 'fogo' if i % 2 else 'azul'); (T.disco(tela(*nos[i], D), 1.0 - .2 * (t - k), (.95, .45, .40), .45) if 0 <= t - k < 4 and i else None)
     if 'persegue' in fx:
-        k = suave(2, 20, t); a = V((-.5, 1.2, .1)); b = JB['q'] + V((-.45, 0, .9)); pt = []; w = []
-        for j in range(22): u = k * (1 - j / 26); x = a.lerp(b, u); x = x + V((.5 * math.sin(u * 9), .4 * math.cos(u * 9), 0)) * (1 - u * .5); pt.append(x); w.append(.13 * (1 - j / 22))
+        k = suave(-4, 20, t); a = V((-.5, 1.2, .1)); b = JB['q'] + V((-.45, 0, .9)); pt = []; w = []
+        for j in range(22): u = k * (1 - j / 26); x = a.lerp(b, u); x = x + V((.30 * math.sin(u * 6), .3 * math.cos(u * 6), 0)) * (1 - u * .5); pt.append(x); w.append((.15, .7, 1)[min(2, j)] * .16 * (1 - j / 22))
         hal, bor, mei, mio = PAL['fogo']; T.fita(pt, [x * 3 for x in w], hal, .45, True); T.fita(pt, w, mei, 1, False, .02); T.fita(pt, [x * .45 for x in w], mio, 1, False, .03)
     if 'cometa' in fx:
-        hal, bor, mei, mio = PAL['fogo']; h0 = JH['e2']; dv = (JH['e2'] - M['H'].esqueleto(f - 1)['e2']); dv = dv.normalized() if dv.length > .03 else V((1, 0, 0)); k = min(1, t / 4) * (1 - suave(24, 29, t) * .4); n = 22; j_ = lambda g: g * (1 + .16 * r1.uniform(-1, 1)); pt = [h0 + dv * (.42 - i * .23) + cima * .03 * math.sin(i * .8 + f) for i in range(n)]
-        pr = lambda g: [j_(g * k * (.04 + .62 * (i / n) ** .62) * (1 - .35 * i / n)) for i in range(n)]; T.fita(pt, pr(2.0), hal, .50, True, -.34); T.fita(pt, pr(1.12), bor, 1, False, -.32); T.fita(pt, pr(.92), mei, 1, False, -.30); T.fita(pt, pr(.62), mio, 1, False, -.28)
+        hal, bor, mei, mio = PAL['fogo']; h0 = JH['e2']; dv = (JH['e2'] - M['H'].esqueleto(f - 1)['e2']); dv = dv.normalized() if dv.length > .03 else V((1, 0, 0)); k = min(1, t / 4) * (1 - suave(24, 29, t) * .4); n = 22; j_ = lambda g: g * (1 + .16 * r1.uniform(-1, 1)); pt = [h0 + dv * (.70 - i * .23) + cima * .03 * math.sin(i * .8 + f) for i in range(n)]
+        pr = lambda g: [j_(g * k * (.05 + .95 * (i / n) ** .55) * (1 - .30 * i / n)) for i in range(n)]; T.fita(pt, pr(2.0), hal, .50, True, -.34); T.fita(pt, pr(1.12), bor, 1, False, -.32); T.fita(pt, pr(.92), mei, 1, False, -.30); T.fita(pt, pr(.62), mio, 1, False, -.28)
+        T.disco(h0 + dv * .62, .34 * k, mei, .55); T.disco(JH['md'], .16 * k, mio, .9)
         for i in range(18): sp = random.Random(i + f * 3); y = sp.uniform(-1, 1); x = sp.uniform(-1.2, 1); A.fita([tela(x, y, 5), tela(x + .4, y, 5), tela(x + .9, y, 5)], [.001, .02, .001], (.66, .82, 1), .5)
         if liga: corpo_raio(JH, VERM, M_V, 4, .03, .9); corpo_raio(JB, AZUL, M_A, 5, .03, 1.)
     A.grava(); T.grava(); M['H'].rosto_em(f); M['B'].rosto_em(f)
