@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import postar_bu
 BASE = json.load(open(os.path.join(B.RAIZ, 'producoes/stickman_raiva/postagens/video1.json'), encoding='utf-8'))
 AGORA = dt.datetime(2026, 12, 17, 12, 0, tzinfo=B.BRASILIA)
 def pacote():
-    p = copy.deepcopy(BASE)
+    p = copy.deepcopy(BASE); p['redes'].update(p.pop('para_depois', {}))
     for d in p['redes'].values(): d.update(canal='@Stick', publicar_em='2026-12-18 18:00')
     return p
 class T(unittest.TestCase):
