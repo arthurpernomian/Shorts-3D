@@ -70,6 +70,10 @@ Conferidos: 1080x1920, 30 fps. Royalty 47,67 s e −8,5 LUFS; TODO TERMINÓ 44,5
 - Na royalty e na TODO, o balão ainda cobre a barra entre os frames 8 e 20. Corrigido no código e na REVENGE (07).
 - Na royalty e na TODO, no chute para o alto (frames 1040–1056 e 970–978), o céu vira uma faixa lilás lisa. Já corrigido no código; só aparece se esse trecho for renderizado de novo (a REVENGE já saiu corrigida).
 
+### Postagem automática (pedido do dono em 17/12)
+- "Quero automatizar com o tiktok também" e "Sim, use o Buffer". Programa e passo a passo em `ferramentas/postagem/` (`postar_buffer.py`, `GUIA_BUFFER.md`); pacote do vídeo 1 em `producoes/stickman_raiva/postagens/video1.json`.
+- Espera do dono: conta no Buffer, TikTok conectado, chave guardada no PC, nome dos canais e horário. Depois: `--canais`, preencher o pacote, mostrar e só agendar com o "aprovado" dele. Nada foi enviado.
+
 ### Próximos passos, em ordem
 1. Vídeo 1 aprovado na versão 07: não mexer sem pedido do dono.
 2. Perguntar o que vem agora: segundo vídeo em 3D ou a versão 2D.
