@@ -1,0 +1,83 @@
+# Stickman com barra de raiva: prompt do teste em 3D
+
+Teste de uma nova identidade, pedido pelo dono em 16/12/2026. Não muda as regras nem os outros projetos. O que está marcado com **[sugestão]** não veio do dono e pode ser trocado.
+
+---
+
+## O prompt
+
+Crie um vídeo curto vertical de luta (9:16, 1080x1920, 30 fps, cerca de 24 s **[sugestão]**) em 3D no Blender, com stickmans simples, sem falas. A música é um phonk, e a montagem inteira segue a batida dela.
+
+**História em uma frase.** Um stickman apanha de um grupo e a barra de raiva sobre a cabeça dele vai enchendo. Quando ela enche, no drop da música, ele perde o controle, ganha poderes psíquicos e derrota todo mundo.
+
+### Personagens
+- **Herói:** stickman 3D preto fosco, cabeça redonda, membros finos de espessura constante, só dois olhos brancos no rosto. A emoção vem do formato dos olhos e da pose. Um cachecol curto azul-escuro mostra a velocidade dos movimentos **[sugestão]**.
+- **Inimigos:** 6 a 8 stickmans de mesma construção, em cinza-escuro e com olhos vermelhos, para nunca se confundirem com o herói **[sugestão]**.
+- **Luz de recorte** forte no contorno de todos, para a silhueta se destacar do fundo.
+- Desenho próprio. As duas imagens enviadas valem como referência de clima (céu laranja, brasas, silhueta preta, câmera inclinada), sem copiar os personagens.
+
+### Barra de raiva
+- Flutua acima da cabeça do herói, acompanha o corpo e está sempre virada para a câmera.
+- Enche um pouco a cada golpe recebido, sempre numa batida da música, e treme quando sobe.
+- Vai de amarelo a laranja e vermelho. Acima de 80%, pulsa e solta faíscas.
+- Em 100%, racha e explode. A energia dela vira a aura do herói.
+
+### Modo fúria
+- Poder psíquico no espírito de Mob Psycho 100, com visual próprio: olhos acesos, aura azul e violeta **[sugestão]**, cachecol flutuando contra a gravidade.
+- Pedras, armas e pedaços do chão se soltam e levitam ao redor dele.
+- Ele flutua, some e reaparece, para golpes sem tocar, arremessa inimigos e pedras com um gesto e fecha com uma onda de choque.
+
+### Cenário
+- Arena 3D simples: chão de pedra, poucas ruínas, céu laranja escuro, fumaça e brasas.
+- Poucos objetos, todos úteis: cada um quebra, levita ou dá noção de velocidade.
+- Contraste de cor: cenário quente, poder frio.
+
+### Movimento
+- **Fluido e com peso:** preparação, golpe rápido, impacto, acompanhamento e recuperação. O corpo se move em arcos, com o golpe nascendo no quadril. Nada de pose trocando em saltos.
+- **Speed ramping nos golpes principais:** velocidade normal na preparação, câmera lenta (20 a 30%) pouco antes do contato, impacto e volta acelerada. Usar em 3 ou 4 golpes, não em todos.
+- **Hit stop:** a imagem congela de 2 a 4 frames no contato.
+- **Impact frame:** 1 ou 2 frames de alto contraste nos golpes mais fortes, com no máximo 3 clarões por segundo.
+- **Smear e desfoque de movimento** nos golpes muito rápidos.
+- O inimigo reage na direção do golpe, e o chão racha ou levanta poeira.
+
+### Câmera
+- Estilo de filme de super-herói: perto da ação, grande-angular, ângulos baixos e inclinados.
+- **Antes do drop:** câmera próxima, instável, um pouco de cima, para o herói parecer fraco.
+- **Na virada:** órbita de 180° em volta dele em câmera lenta, descendo até ficar abaixo dele.
+- **Depois do drop:** um plano contínuo que passa de um inimigo ao outro, seguindo os golpes, com chicotes de câmera.
+- Tremor só no impacto. A qualquer momento dá para entender quem bate em quem e para onde vai.
+
+### Música e som
+- Marcar na música os frames das batidas e do drop **antes** de animar. Os golpes importantes caem nessas marcas.
+- Pouco antes do drop, a música some por cerca de meio segundo: só respiração e um zumbido grave.
+- Efeitos sonoros: passagem de ar, impacto grave, pedras, energia. Eles reforçam o phonk sem encobrir a batida.
+
+### Linha do tempo (ajustar à música escolhida)
+
+| Tempo | O que acontece | Música | Barra |
+|---|---|---|---|
+| 0–2 s | Já começa com o herói levando um soco em câmera lenta. A barra aparece. | Entrada | 10% |
+| 2–8 s | Cercado, ele apanha. Tenta reagir e falha. | Batida cresce | 25% → 80% |
+| 8–9,5 s | Cai de joelhos. Os inimigos avançam para o golpe final. | Subida | 80% → 99% |
+| 9,5–10 s | Tudo para. Close nos olhos. | Silêncio | 100% |
+| **10 s** | **A barra explode, a aura abre e os inimigos são lançados.** | **Drop** | explode |
+| 10–14 s | Sequência de socos e chutes, com teletransporte. | Um golpe por batida forte | — |
+| 14–19 s | Pedras e armas levitam. Ele controla tudo com as mãos. | Segunda parte | — |
+| 19–22 s | Golpe final: rampa de velocidade mais longa e onda de choque. | Último acento | — |
+| 22–24 s | Ele pousa, a aura apaga. Um novo inimigo aparece e a barra volta, vazia. | Corte seco | 0% → recomeça |
+
+### Evitar
+Golpes sem peso, pés deslizando, membros atravessando corpos, câmera tremendo o tempo todo, câmera lenta em todo golpe, efeitos cobrindo a ação, herói e inimigos parecidos.
+
+### Entrega em etapas
+1. Herói, um inimigo e a barra, em imagem parada.
+2. Prova de 5 s em volta do drop: fim da surra, pausa, explosão e três golpes com speed ramping, sincronizada com a música.
+3. Vídeo inteiro em versão simples (formas cinzas, sem efeitos), para aprovar luta e câmera.
+4. Vídeo final com luz, efeitos e som.
+
+Cada etapa só começa depois da aprovação da anterior. Não gastar créditos.
+
+---
+
+## Para a versão 2D, depois
+Mantêm-se história, barra, linha do tempo, música e regras de movimento. Mudam o desenho (formas chapadas, como na segunda imagem) e a câmera (perspectiva desenhada, com mais smear e impact frames). Usar a mesma música e a mesma luta permite comparar só o visual.
