@@ -18,3 +18,4 @@
 - Vídeo 1 publicado pelo Buffer às 18:00: https://tiktok.com/@o_kubo11/video/7720380820636175634 (falta o dono ver se está público e com música).
 - Sessão da pasta Instagram modelo renomeada para "INSTAGRAM MODELO · PC", a pedido do dono.
 - Vídeo 2 começou: luta de referência desmontada, boneco polido (`corpo3.py`), efeitos chapados (`tinta.py`) e prova 08 entregue. Próximo passo: avaliação do dono sobre a prova e o roteiro (fim do `PROMPT_3D.md`).
+- 17/12/2026 (NUVEM): nome da sessão corrigido; ok do dono para as bibliotecas do Python repassado ao PC; Buffer conferido (só o stickman agendado, cachorro-quente não).
