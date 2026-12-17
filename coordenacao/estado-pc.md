@@ -40,7 +40,7 @@ Originais que já estão no Drive, dentro dessa pasta (não precisa pedir ao don
 - Depois: "Termine suas tarefas e mude de sessão".
 
 ### O que foi entregue
-`entrega/stickman/06_video_<musica>_com_musica.mp4` e `_so_efeitos.mp4`, para `royalty`, `todo` e `revenge`. **Esperando a avaliação do dono e a escolha da música.**
+`entrega/stickman/06_video_<musica>_com_musica.mp4` e `_so_efeitos.mp4`, para `royalty`, `todo` e `revenge`. **O dono escolheu a REVENGE 4.0 em 17/12: "Pode ficar com a Revenge".** Versão que vale: `06_video_revenge_com_musica.mp4`. Ele não pediu mudança na imagem nem disse que já postou.
 Conferidos: 1080x1920, 30 fps. Royalty 47,67 s e −8,5 LUFS; TODO TERMINÓ 44,57 s; REVENGE 44,53 s e −9,9 LUFS. REVENGE vista em 1 a cada 8 frames; nas outras, só a abertura mudou. Cópias leves para celular: `06_celular_<musica>.mp4`.
 
 ### Decisões em vigor
@@ -50,7 +50,7 @@ Conferidos: 1080x1920, 30 fps. Royalty 47,67 s e −8,5 LUFS; TODO TERMINÓ 44,5
 | Fala do valentão em balão, no alto, já no frame 0 ("ME DÁ A MOCHILA!") | `FALAS` em `roteiro3.py` |
 | Música cheia desde o frame 0, sem fade in | `trilha()` e `ABRE` em `efeitos3.py` |
 | Menino pede desculpas e o valentão manda ajoelhar | `FALAS` e roteiros em `roteiro3.py` |
-| Três músicas em teste: Royalty Funk, TODO TERMINÓ Ultra Slowed, REVENGE 4.0 Super Slowed | `MUS` em `roteiro3.py` |
+| Música: **REVENGE 4.0 Super Slowed** (Royalty Funk e TODO TERMINÓ ficam de reserva) | `MUS` em `roteiro3.py` |
 | Não gastar créditos (voz real só com o ok do dono); não publicar nada | regra 7 do `CLAUDE.md` |
 
 ### Como retomar (fora do git: `_videos/`, `_trab/`, `entrega/`; todos estão neste PC)
@@ -68,9 +68,9 @@ Conferidos: 1080x1920, 30 fps. Royalty 47,67 s e −8,5 LUFS; TODO TERMINÓ 44,5
 - Na royalty e na TODO, no chute para o alto (frames 1040–1056 e 970–978), o céu vira uma faixa lilás lisa. Já corrigido no código; só aparece se esse trecho for renderizado de novo (a REVENGE já saiu corrigida).
 
 ### Próximos passos, em ordem
-1. Ler a avaliação do dono sobre os vídeos 06 e perguntar, se ele não disser, qual música fica.
-2. Aplicar as mudanças na versão escolhida. Se for royalty ou TODO, renderizar de novo o trecho do céu lilás.
-3. Só depois de aprovado o 3D: versão 2D da mesma história (fim do `PROMPT_3D.md`).
+1. Se o dono pedir ajustes, aplicar só na REVENGE. Ponto conhecido: o balão cobre parte da barra de raiva nos frames 8 a 20.
+2. Perguntar o que vem agora: segundo vídeo em 3D ou a versão 2D.
+3. Se for a 2D: versão 2D da mesma história (fim do `PROMPT_3D.md`).
 
 ## Outros trabalhos, parados
 

@@ -87,6 +87,8 @@ Golpes sem peso, pés deslizando, membros atravessando corpos, câmera tremendo 
 
 - Depois de ver o vídeo inteiro: **a música aparece desde o começo, sem fade in**; **a fala do valentão aparece no alto já no primeiro segundo**; testar também com a **"REVENGE 4.0" Super Slowed** (1HXSX), que está no Drive. As frases "ME DÁ A MOCHILA!" e "FRACOTE!" são [sugestão].
 
+- **Música escolhida: REVENGE 4.0 Super Slowed** ("Pode ficar com a Revenge"). Vale sobre as escolhas anteriores.
+
 ### Linha do tempo do vídeo inteiro (vale esta, não a de cima)
 
 | Frames | O que acontece | Barra |
