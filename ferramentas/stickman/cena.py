@@ -66,7 +66,7 @@ def olho(centro, r, Mrot, lado, humor, m):
     """Desenho do olho projetado na cabeça. humor: medo, raiva, susto."""
     cx, cz, rx, rz = lado * .36, .06, .20, .29
     if humor == 'susto': rx, rz = .2, .33
-    corte = {'raiva': (.08, -.80), 'medo': (.12, .70), 'susto': (9, 0), 'deboche': (.02, -.15)}[humor]
+    corte = {'raiva': (.08, -.80), 'medo': (.12, .70), 'susto': (9, 0), 'deboche': (.02, -.15), 'calmo': (.16, -.08)}[humor]
     cont = []
     for i in range(40):
         t = 2 * math.pi * i / 40; x, z = rx * math.cos(t), rz * math.sin(t)

@@ -6,3 +6,4 @@
 - 16/12/2026 (PC): bonecos aprovados pelo dono. Prontos o phonk original (por código, sem créditos) e a prova animada de 5,4 s em volta do drop. Entregues ao dono, esperando a avaliação.
 - 16/12/2026 (PC): decisão do dono: o stickman usa "TODO TERMINÓ (Super Slowed)", do DJ Asul, e não o phonk original ("não ligo para o dinheiro agora"). Esperando o arquivo no Drive, em `Canais/Shorts Histórias 3D`, para medir batida e drop.
 - 17/12/2026 (PC): três referências de luta desmontadas (`desmontagens/luta_naruto.md`), Bíblia 2.5 com o Estudo E (luta, articulação e poder), corpo articulado novo e luta v2 de 10 s entregue ao dono.
+- 17/12/2026 (PC): o dono gostou da luta v2 e pediu 30 a 50 s, mais drama (desculpas, "ajoelha") e o teste com a música royalty. Vídeo inteiro feito nas duas músicas, com final espelhado.

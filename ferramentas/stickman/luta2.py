@@ -136,7 +136,7 @@ def fumaca(nome, cor):
     r = no(n, 'ShaderNodeMapRange'); r.inputs[1].default_value = .35; r.inputs[2].default_value = .7; oi = no(n, 'ShaderNodeObjectInfo'); k1, k2 = no(n, 'ShaderNodeMath', operation='MULTIPLY'), no(n, 'ShaderNodeMath', operation='MULTIPLY')
     l.new(w.outputs['Facing'], i.inputs[1]); l.new(i.outputs[0], p.inputs[0]); l.new(c.outputs['Object'], t.inputs['Vector']); l.new(t.outputs[0], r.inputs[0]); l.new(p.outputs[0], k1.inputs[0]); l.new(r.outputs[0], k1.inputs[1]); l.new(k1.outputs[0], k2.inputs[0]); l.new(oi.outputs['Alpha'], k2.inputs[1]); l.new(k2.outputs[0], b.inputs['Alpha']); return m
 
-def fogo(nome, raio, alto, escala, giro=0., forca=4.5, base=.85, topo=.25, atras=True, tons=None):
+def fogo(nome, raio, alto, escala, giro=0., forca=4.5, base=.85, topo=.25, atras=True, tons=None, pe=0.):
     """Fogo volumétrico: ruído que sobe, mais estreito em cima, branco no miolo e vermelho na borda.
     giro > 0 torce o ruído em volta do eixo (tornado). atras: só queima atrás do boneco, para não apagar a silhueta."""
     bpy.ops.mesh.primitive_cylinder_add(radius=1, depth=2, vertices=32); o = bpy.context.object; o.name = nome; o.scale = (raio, raio, alto / 2)
@@ -157,6 +157,7 @@ def fogo(nome, raio, alto, escala, giro=0., forca=4.5, base=.85, topo=.25, atras
     t = no(n, 'ShaderNodeTexNoise'); t.inputs['Detail'].default_value = 5; t.inputs['Roughness'].default_value = .6; t.inputs['Distortion'].default_value = .9; t.inputs['Scale'].default_value = 1; l.new(co.outputs[0], t.inputs['Vector'])
     z01 = M('MULTIPLY_ADD', Z, .5, .5); borda = M('SUBTRACT', M('SUBTRACT', base, M('MULTIPLY', z01, base - topo)), r)           # positivo dentro da chama
     val = M('ADD', M('MULTIPLY', borda, 1.5), M('MULTIPLY_ADD', t.outputs[0], 2.7, -1.45)); val = M('SUBTRACT', val, M('MULTIPLY', M('POWER', z01, 3), .9))
+    if pe: val = M('SUBTRACT', val, M('MULTIPLY', M('MAXIMUM', M('SUBTRACT', pe, z01), 0), 9.))      # some embaixo, para não mostrar o fundo reto no ar
     if atras: val = M('SUBTRACT', val, M('MULTIPLY', M('MAXIMUM', M('ADD', M('MULTIPLY', X, CX.outputs[0]), M('MULTIPLY', Y, CY.outputs[0])), 0), 5))
     rp = no(n, 'ShaderNodeValToRGB'); e = rp.color_ramp.elements; tons = tons or [(0, (.25, .004, .002)), (.25, (1, .05, .005)), (.55, (1, .26, .02)), (.85, (1, .75, .28))]
     e[0].position, e[0].color = tons[0][0], (*tons[0][1], 1); e[1].position, e[1].color = tons[-1][0], (*tons[-1][1], 1)

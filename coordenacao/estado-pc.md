@@ -30,7 +30,7 @@ Originais que já estão no Drive, dentro dessa pasta (não precisa pedir ao don
 - Leitura dos documentos e conferência do PC.
 
 ## Fazendo
-- **Stickman com barra de raiva** (prioridade do dono): luta v2 de 10 s entregue em `entrega/stickman/04_luta_com_musica.mp4` e `04_luta_so_efeitos.mp4`, esperando a avaliação. Comando: `bash ferramentas/stickman/prova2.sh`. Música: o arquivo no Drive é a versão **Ultra Slowed** (92 BPM, drop em 11,913 s), e não a Super Slowed. Depois: vídeo inteiro. Detalhes em `producoes/stickman_raiva/`.
+- **Stickman com barra de raiva** (prioridade do dono): luta v2 aprovada ("Gostei, mas o vídeo está muito curto"). Vídeo inteiro em `entrega/stickman/05_video_royalty_*.mp4` e `05_video_todo_*.mp4`, esperando a avaliação. Comando: `MUSICA=royalty bash ferramentas/stickman/video3.sh` (ou `MUSICA=todo`). O dono aceitou a TODO TERMINÓ Ultra Slowed e pediu o teste com a Royalty Funk (NCS). Detalhes em `producoes/stickman_raiva/`.
 
 ## Próximo (com o ok do usuário)
 1. Instalar as bibliotecas num ambiente separado, só deste projeto.

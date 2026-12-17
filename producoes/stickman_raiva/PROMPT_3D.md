@@ -74,9 +74,37 @@ Golpes sem peso, pés deslizando, membros atravessando corpos, câmera tremendo 
 ### Entrega em etapas
 1. Imagens paradas do bullying e do raio. **Feitas em 16/12. Avaliação do dono: "Os bonecos estão bons".** Gerador: `ferramentas/stickman/cena.py` (cabeçalho explica o uso; saída em `_trab/stickman/`, ~20 s por imagem na placa de vídeo, Blender 5.3, Eevee).
 2. Prova de 5,4 s em volta do drop (frames 240 a 401): último golpe, silêncio, raio, letreiro e três golpes com speed ramping, sincronizada com a música. **Feita em 16/12, avaliação do dono: "A luta precisa de mais ação".** Comando: `bash ferramentas/stickman/prova.sh` (música, render, impact frames e montagem).
-   Luta v2, de 10 s, refeita a partir de três referências (`desmontagens/luta_naruto.md`). **Esperando a avaliação do dono.** Comando: `bash ferramentas/stickman/prova2.sh`.
+   Luta v2, de 10 s, refeita a partir de três referências (`desmontagens/luta_naruto.md`). **Avaliação do dono (17/12): "Gostei, mas o vídeo está muito curto".** Comando: `bash ferramentas/stickman/prova2.sh`.
 3. Vídeo inteiro em versão simples (formas cinzas, sem efeitos), para aprovar luta e câmera.
 4. Vídeo final com luz, efeitos e som.
+
+   **Feito em 17/12 direto em versão final, por pedido do dono.** Comando: `bash ferramentas/stickman/video3.sh` (roteiro em `roteiro3.py`, cena em `luta3.py`, som em `efeitos3.py`).
+
+### Decisões do dono em 17/12
+- Duração de **30 a 50 segundos**.
+- Mais drama no menino apanhando: ele **pede desculpas** e o outro boneco **manda ajoelhar**.
+- Pode ficar a "TODO TERMINÓ" **Ultra Slowed**. Quer também **o teste com a música royalty**: "Royalty Funk", de LXNGVX e Maestro Chives (NCS), que ele pôs no Drive.
+
+### Linha do tempo do vídeo inteiro (vale esta, não a de cima)
+
+| Frames | O que acontece | Barra |
+|---|---|---|
+| 0–61 | O chefe soca o menino; mochila e livros voam | 5 → 18% |
+| 62–129 | No chão, dois chutes. "PARA... POR FAVOR..." | 36% |
+| 130–184 | Visto de cima, chorando: "DESCULPA! EU NÃO FIZ NADA!" | 42% |
+| 185–239 | O chefe visto de baixo: "AJOELHA." | 52% |
+| 240–344 | Ele ajoelha: "ME DESCULPA..." / "NÃO OUVI!" | 62% |
+| 345–377 | Testa no chão: "ME DESCULPA!!", e o chefe pisa na cabeça dele | 72% |
+| 378–449 | Mais dois golpes e o olhar muda | 100% |
+| **450** | **Drop: raio e "PODER LIBERADO"** | |
+| tempos 4–20 | Luta v2, igual | |
+| 20–28 | Teletransporte: um inimigo por tempo | |
+| 28–38 | "PEGUEM ELE!"; pedras que voam; dois inimigos batidos um no outro | |
+| 38–50 | Segura o soco do chefe, sequência de socos, chute até a parede da escola | |
+| 50–64 | Gancho para o céu, esfera de energia, explosão no pátio | |
+| 64 em diante (pausa da música) | O menino diz "AJOELHA.", o chefe pede desculpas, "NUNCA MAIS.", e ele vai embora | 100 → 0% |
+
+1 tempo = 11,25 frames na royalty (drop em 48,17 s da música) e 9,7975 na TODO TERMINÓ (11,935 s). Nas duas, o trecho forte dura 64 tempos. Por isso a mesma coreografia serve para as duas. [sugestão] O final espelhado, as frases e o teletransporte são ideia minha.
 
 Cada etapa só começa depois da aprovação da anterior. Não gastar créditos.
 
