@@ -38,7 +38,7 @@ Ramo de trabalho dos dois: `claude/cool-cray-m6w62s`. Estado do projeto: `CLAUDE
 
 ## 5. O ciclo
 
-- **Ao começar:** buscar a versão nova do ramo e ler `CLAUDE.md`, este arquivo, o `estado` dos dois lados, as suas mensagens e as tarefas para você que não estão feitas.
+- **Ao começar:** conferir e corrigir o nome da própria sessão (seção 1 e regra 10 do `CLAUDE.md`); depois, buscar a versão nova do ramo e ler `CLAUDE.md`, este arquivo, o `estado` dos dois lados, as suas mensagens e as tarefas para você que não estão feitas.
 - **Durante:** uma coisa de cada vez; commits pequenos; antes de cada envio, juntar o que a outra mandou. Nunca forçar envio.
 - **Ao parar:** atualizar o seu `estado`, uma linha no `diario.md`, commit e envio.
 - **Conflito:** desfazer a junção, não forçar nada, deixar uma mensagem e avisar o usuário.

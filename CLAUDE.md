@@ -51,6 +51,12 @@ Antes de qualquer trabalho, leia este arquivo, a `Biblia_de_Producao_Audiovisual
    7. **Resposta ao dono:** o que ficou salvo e a mensagem pronta para colar na sessão nova.
    - Uma sessão nova começa lendo `CLAUDE.md`, a Bíblia e o `ESTADO_DO_PROJETO.md`. Ela reconstrói o que for preciso e confere, com um frame de teste lado a lado com o original, que o resultado continua no nível da última entrega antes de avançar.
 
+10. **Nome da sessão: fixo e padronizado.** "O nome das sessões precisa ser padronizado... preciso olhar e saber o que é a sessão e elas não podem mudar de nome com o tempo" [usuário, 17/12/2026].
+   - O nome é sempre **SHORTS 3D · PC** ou **SHORTS 3D · NUVEM**: projeto e lado, nunca a tarefa do momento.
+   - **Primeira ação de toda sessão nova, antes de ler o resto:** conferir o próprio nome e corrigir. O app dá um nome automático pela primeira mensagem, e ele está sempre errado. No PC: `set_session_title` com `session_id` "self".
+   - Enquanto a sessão estiver em uso, o nome não muda, mesmo que o assunto mude.
+   - A única troca permitida é na substituição: a sessão velha vira "ANTIGA · SHORTS 3D · PC (data)" antes de a nova receber o nome limpo. Nunca duas sessões com o mesmo nome.
+
 ## Duas sessões, um projeto
 
 Desde 16/12/2026 o projeto roda em duas sessões que conversam pelo repositório: **SHORTS 3D · PC** e **SHORTS 3D · NUVEM** ("Criar a sessão em ambiente local e na nuvem que conversem entre si" [usuário]). Ler o `COLABORACAO.md` no começo de toda sessão, logo depois deste arquivo.

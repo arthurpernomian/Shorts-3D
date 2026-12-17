@@ -12,3 +12,4 @@
 - 17/12/2026 (PC): segunda sessão do PC. Stickman REVENGE 07: barra de raiva inteira na abertura, resto igual à 06. O dono aprovou: vídeo 1 fechado.
 - 17/12/2026 (PC): o dono escolheu o Buffer para postar sozinho no TikTok e no YouTube. Programa pronto e testado sem internet; espera a conta e a chave dele.
 - 17/12/2026 (PC): vídeo 1 do stickman agendado pelo Buffer no TikTok @o_kubo11, 18:00. A conta era do KuBo e o dono vai trocar o nome.
+- 17/12/2026 (PC): nome da sessão corrigido para SHORTS 3D · PC e regra do nome fixo no `CLAUDE.md` (regra 10), a pedido do dono. Vale também para a NUVEM.
