@@ -264,7 +264,10 @@ def montar(I0, I1):
         for o, p in noite: o.location = p + V((JH['q'].x, JH['q'].y, max(0, JH['q'].z - 1))); o.keyframe_insert('location', frame=f)
         # barra
         nv = nivel(f); some = (1 - suave(DROP + 22, DROP + 27, f)) if f < EPI else suave(EPI + 176, EPI + 180, f); tm = sum(max(0, 1 - abs(f - k - 1) / 5) for k in GOLPES if k < DROP) + (suave(D0 + 40, D0 + 70, f) if f < DROP + 6 else 0); perto = min(1, max(.5, (cp - JH['cab']).length / 2.5))
-        chave(br, f, JH['cab'] + V((rng.uniform(-1, 1), 0, rng.uniform(-1, 1))) * .010 * tm + q @ V((0, H.rc + .05 + .08 * perto + .30 * (345 <= f < D0), .30 * perto)), q, (perto * max(.001, some),) * 3)
+        pb = JH['cab'] + V((rng.uniform(-1, 1), 0, rng.uniform(-1, 1))) * .010 * tm + q @ V((0, H.rc + .05 + .08 * perto + .30 * (345 <= f < D0), .30 * perto))
+        if f < 62:      # abertura: a barra fica inteira na tela, abaixo do balão do valentão
+            k = q.inverted() @ (pb - cp); u = -k.z * 18 / mm; lado = max(0, .535 * u - .31 * perto); k.x = max(-lado, min(lado, k.x)); k.y = min(k.y, .585 * u - .24 * perto); pb = cp + q @ k
+        chave(br, f, pb, q, (perto * max(.001, some),) * 3)
         for o in enche: chave(o, f, None, None, (max(.17, nv), 1, 1)); ver(o, f, nv > .012)
         cb = V((1, .50, .02)).lerp(V((1, .2, .01)), suave(.2, .7, nv)).lerp(V((1, .008, .012)), suave(.86, .97, nv)); kv(cor_barra, f, (*cb, 1))
         for v, L in txt.items():

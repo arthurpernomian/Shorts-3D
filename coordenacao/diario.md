@@ -9,3 +9,4 @@
 - 17/12/2026 (PC): o dono gostou da luta v2 e pediu 30 a 50 s, mais drama (desculpas, "ajoelha") e o teste com a música royalty. Vídeo inteiro feito nas duas músicas, com final espelhado.
 - 17/12/2026 (PC): stickman 06 com música e fala do valentão desde o frame 0, em três músicas (entrou a REVENGE 4.0). Passagem de sessão registrada em `estado-pc.md`.
 - 17/12/2026 (PC): o dono escolheu a REVENGE 4.0 para o vídeo 1 do stickman.
+- 17/12/2026 (PC): segunda sessão do PC. Stickman REVENGE 07: barra de raiva inteira na abertura, resto igual à 06. Esperando a avaliação do dono.

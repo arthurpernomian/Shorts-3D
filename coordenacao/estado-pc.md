@@ -1,6 +1,6 @@
 # Estado do lado PC
 
-Atualizado em 17/12/2026, na troca da primeira sessão SHORTS 3D · PC. Nada foi instalado e nenhum crédito foi gasto.
+Atualizado em 17/12/2026, na segunda sessão SHORTS 3D · PC. Nada foi instalado e nenhum crédito foi gasto.
 
 ## O que este PC tem
 
@@ -40,7 +40,10 @@ Originais que já estão no Drive, dentro dessa pasta (não precisa pedir ao don
 - Depois: "Termine suas tarefas e mude de sessão".
 
 ### O que foi entregue
-`entrega/stickman/06_video_<musica>_com_musica.mp4` e `_so_efeitos.mp4`, para `royalty`, `todo` e `revenge`. **O dono escolheu a REVENGE 4.0 em 17/12: "Pode ficar com a Revenge".** Versão que vale: `06_video_revenge_com_musica.mp4`. Ele não pediu mudança na imagem nem disse que já postou.
+**Versão que vale agora: `entrega/stickman/07_video_revenge_com_musica.mp4`** (também `_so_efeitos` e `07_celular_revenge.mp4`). É a 06 com a abertura corrigida: a barra de raiva aparece inteira, abaixo do balão (frames 0 a 61). Dos frames 62 em diante, imagem e som são idênticos aos da 06. 44,53 s. O dono começou a escrever a avaliação dos vídeos 06, mas ela chegou em branco; nenhuma avaliação da 07 ainda. Render em `_trab/stickman/luta3_revenge_07`.
+
+Entrega anterior:
+`entrega/stickman/06_video_<musica>_com_musica.mp4` e `_so_efeitos.mp4`, para `royalty`, `todo` e `revenge`. **O dono escolheu a REVENGE 4.0 em 17/12: "Pode ficar com a Revenge".** Versão da época: `06_video_revenge_com_musica.mp4`. Ele não pediu mudança na imagem nem disse que já postou.
 Conferidos: 1080x1920, 30 fps. Royalty 47,67 s e −8,5 LUFS; TODO TERMINÓ 44,57 s; REVENGE 44,53 s e −9,9 LUFS. REVENGE vista em 1 a cada 8 frames; nas outras, só a abertura mudou. Cópias leves para celular: `06_celular_<musica>.mp4`.
 
 ### Decisões em vigor
@@ -57,18 +60,18 @@ Conferidos: 1080x1920, 30 fps. Royalty 47,67 s e −8,5 LUFS; TODO TERMINÓ 44,5
 - **Músicas:** em `_videos/stickman/`. Se sumirem, copiar de `G:\Meu Drive\Canais\Shorts Histórias 3D\Músicas` como `royalty_funk.mp4`, `todo_termino.mp4` e `revenge.mp4`.
 - **Vídeo inteiro:** no Git Bash, na raiz, `MUSICA=revenge PARALELO=3 bash ferramentas/stickman/video3.sh` (cerca de 30 min por música).
 - **Só refazer um trecho:** `MUSICA=todo ESCALA=100 AMOSTRAS=40 SAIDA=_trab/stickman/luta3_todo bash ferramentas/stickman/trecho3.sh 0 61`. Início e fim têm de ser um par de `_trab/stickman/trechos_todo.txt`.
-- **Só remontar som e vídeo:** `SO_MONTAR=1 PREFIXO=entrega/stickman/06 MUSICA=todo bash ferramentas/stickman/video3.sh` (cerca de 2 min).
+- **Só remontar som e vídeo:** `SO_MONTAR=1 PREFIXO=entrega/stickman/07 MUSICA=revenge SAIDA=_trab/stickman/luta3_revenge_07 bash ferramentas/stickman/video3.sh` (cerca de 2 min).
 - **Mudou fala, golpe ou tempo:** o JSON `_trab/stickman/luta3_<musica>.json` precisa ser regravado antes de remontar. Basta renderizar 1 frame com `luta3.py`.
 - **Git:** o PC não tem autor configurado. Passar `GIT_AUTHOR_NAME=Claude GIT_AUTHOR_EMAIL=noreply@anthropic.com` e os `GIT_COMMITTER_*` iguais só no comando.
 - **Não editar `ferramentas/stickman/` com render em andamento**, e não fechar Blender que a sessão não abriu.
 
 ### O que ainda falta ou pode melhorar
 - Som conferido só por medição; nunca ouvido. Na TODO TERMINÓ há uma pausa de meio segundo aos 8,5 s do vídeo, que é da própria música.
-- No começo, o balão do valentão cobre parte da barra de raiva entre os frames 8 e 20.
+- Na royalty e na TODO, o balão ainda cobre a barra entre os frames 8 e 20. Corrigido no código e na REVENGE (07).
 - Na royalty e na TODO, no chute para o alto (frames 1040–1056 e 970–978), o céu vira uma faixa lilás lisa. Já corrigido no código; só aparece se esse trecho for renderizado de novo (a REVENGE já saiu corrigida).
 
 ### Próximos passos, em ordem
-1. Se o dono pedir ajustes, aplicar só na REVENGE. Ponto conhecido: o balão cobre parte da barra de raiva nos frames 8 a 20.
+1. Ler a avaliação do dono e aplicar os ajustes só na REVENGE, a partir da 07.
 2. Perguntar o que vem agora: segundo vídeo em 3D ou a versão 2D.
 3. Se for a 2D: versão 2D da mesma história (fim do `PROMPT_3D.md`).
 

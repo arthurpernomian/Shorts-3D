@@ -39,7 +39,7 @@ _T = np.concatenate([[0], np.cumsum(_v) / N])
 def tau(f): x = min(max(f, 0) * N, len(_T) - 2); i = int(x); return float(_T[i] + (_T[i + 1] - _T[i]) * (x - i))
 
 # ---------- falas: (início, fim, quem, texto, posição na tela (x, y de -1 a 1), tamanho) ----------
-FALAS = [(0, 33, 'chefe', 'ME DÁ|A MOCHILA!', (.0, .74), 1.2), (36, 61, 'chefe', 'FRACOTE!', (.16, .66), 1.35), (66, 122, 'menino', 'PARA...|POR FAVOR...', (.05, -.52), 1.), (134, 184, 'menino', 'DESCULPA!|EU NÃO FIZ NADA!', (-.02, -.55), 1.), (194, 239, 'chefe', 'AJOELHA.', (-.12, -.42), 1.5), (276, 314, 'menino', 'ME DESCULPA...', (-.05, -.55), 1.),
+FALAS = [(0, 33, 'chefe', 'ME DÁ|A MOCHILA!', (.0, .78), 1.05), (36, 61, 'chefe', 'FRACOTE!', (.16, .66), 1.35), (66, 122, 'menino', 'PARA...|POR FAVOR...', (.05, -.52), 1.), (134, 184, 'menino', 'DESCULPA!|EU NÃO FIZ NADA!', (-.02, -.55), 1.), (194, 239, 'chefe', 'AJOELHA.', (-.12, -.42), 1.5), (276, 314, 'menino', 'ME DESCULPA...', (-.05, -.55), 1.),
          (318, 344, 'chefe', 'NÃO OUVI!', (-.05, -.45), 1.3), (347, 377, 'menino', 'ME DESCULPA!!', (.0, -.50), 1.15), (h(28.7), h(30.3), 'chefe', 'PEGUEM ELE!', (0, -.42), 1.2),
          (EPI + 54, EPI + 98, 'heroi', 'AJOELHA.', (.0, -.46), 1.5), (EPI + 122, EPI + 170, 'chefe', 'DESCULPA!|ME DESCULPA!', (.0, -.50), 1.1), (EPI + 184, EPI + 224, 'heroi', 'NUNCA MAIS.', (.0, -.52), 1.25)]
 _niv = [(0, .05), (8, .05), (13, .18), (84, .18), (89, .27), (106, .27), (111, .36), (140, .36), (180, .42), (200, .42), (235, .52), (276, .52), (314, .62), (357, .62), (362, .72), (384, .72), (388, .80), (392, .80), (396, .90), (D0 + 36, .90), (D0 + 64, .99), (D0 + 67, 1.), (EPI + 178, 1.), (EPI + 222, 0.), (FIM + 9, 0.)]

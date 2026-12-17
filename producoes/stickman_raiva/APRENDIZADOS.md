@@ -38,3 +38,7 @@
 30. **Medir o compasso, não só o período mais forte.** Na REVENGE 4.0 o período medido (0,3275 s) era quase o da TODO TERMINÓ, mas o compasso é de 8 colcheias de 7,363 frames (122,2 BPM, drop em 24,135 s). Com tempos iguais, 2 em cada 3 golpes cairiam 2 a 3 frames fora. Solução: os tempos da luta caem nas colcheias 0, 1, 3, 4, 5, 7 (`frames_de`).
 31. **Tela lisa de uma cor = chave de câmera repetida.** Duas chaves no mesmo frame dão divisão por zero. Ao trocar de música, conferir se as chaves de cada câmera são crescentes e procurar frames lisos no vídeo pronto (desvio de cor quase zero).
 32. **Música sem pausa depois da luta:** pular para a parte calma dela num começo de compasso, logo depois da explosão (REVENGE: do compasso 11 para o 16).
+
+## Versão 07 (17/12): abertura da REVENGE
+33. **Elemento de tela preso ao personagem precisa de limite na tela.** A barra seguia a cabeça e, no soco, ia para trás do balão e para fora da borda. Agora a posição é limitada no espaço da câmera (`luta3.py`, bloco da barra, frames 0 a 61). Conferir balão e barra em tira de frames consecutivos.
+34. **Refazer só um trecho sem perder o antigo:** pasta nova com links dos frames que não mudam, mais o trecho novo. Custou cerca de 1 min de render.
