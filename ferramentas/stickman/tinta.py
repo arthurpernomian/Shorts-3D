@@ -39,7 +39,7 @@ class Tinta:
     def raio(s, pts, w, cor=(1, .03, .015), miolo=(1, .55, .25), halo=.30, preto=1.9, perto=0.):
         """Halo, contorno preto, cor e miolo. w por ponto: onde é fino sobra só o contorno preto."""
         s.fita(pts, [.015 + x * 5 for x in w], cor, halo, True, perto)
-        s.fita(pts, [.004 + x * preto for x in w], (.004, .001, .002), 1, False, perto + .004)
+        if preto: s.fita(pts, [.004 + x * preto for x in w], (.004, .001, .002), 1, False, perto + .004)
         s.fita(pts, w, cor, 1, False, perto + .008); s.fita(pts, [x * .38 for x in w], miolo, 1, False, perto + .012)
 
     def grava(s):
