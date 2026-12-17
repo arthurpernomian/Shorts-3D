@@ -240,10 +240,10 @@ def aura(b, alt):
     ms = [mat('aura1', (1, .02, .02), .5, 1.3, alfa=.22), mat('aura2', (1, .07, .03), .5, 1.4, alfa=.22)]
     c = V((b['quadril'].x, b['quadril'].y, 0))
     for i in range(34):
-        a = math.radians(R.uniform(-8, 188)); r0 = alt * R.uniform(.24, .40); H = alt * R.uniform(.5, 1.25); z0 = R.uniform(0, .45) * alt; pts = []
+        a = math.radians(R.uniform(-8, 188)); r0 = alt * R.uniform(.20, .34); H = alt * R.uniform(.55, 1.15); z0 = R.uniform(.02, .55) * alt; pts = []
         for k in range(7):
-            f = k / 6; w = a + .22 * math.sin(f * 6 + i); r = r0 * (1 - .55 * f) * (1 + .18 * math.sin(f * 9 + i)); pts.append(c + V((math.cos(w) * r, math.sin(w) * r, z0 + f * H)))
-        tubo(pts, .05 * alt, ms[i % 2], [.15, .9, 1, .75, .5, .25, .02], suave=True)
+            f = k / 6; w = a + .22 * math.sin(f * 6 + i); r = r0 * (.55 + 1.5 * f - 1.75 * f * f) * (1 + .18 * math.sin(f * 9 + i)); pts.append(c + V((math.cos(w) * r, math.sin(w) * r, z0 + f * H)))
+        tubo(pts, .05 * alt, ms[i % 2], [.05, .6, 1, .9, .6, .3, .02], suave=True)
 
 def faiscas(c, n, r, cor, forca=9):
     m = mat('faisca', cor, .5, forca)

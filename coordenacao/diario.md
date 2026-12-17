@@ -3,3 +3,4 @@
 - 16/12/2026 (NUVEM): primeira sessão do lado NUVEM. Leitura e conferência; caixa vazia. Pendentes os dois pedidos do PC (ESTADO com cachorro-quente e Zack; narração take 2 no Drive). Detalhes em `estado-nuvem.md`.
 - 16/12/2026 (PC): o dono pediu o teste de uma identidade nova, stickman de luta com barra de raiva e phonk, primeiro em 3D e depois em 2D. Prompt em `producoes/stickman_raiva/PROMPT_3D.md`, esperando a avaliação dele. Nada renderizado.
 - 16/12/2026 (PC): stickman, primeiro vídeo definido pelo dono: menino que sofre bullying, raio vermelho aos 100% de raiva, "PODER LIBERADO" e luta, com "TODO TERMINÓ (Super Slowed)". Duas imagens paradas prontas, esperando a avaliação dele. Falta o arquivo da música.
+- 16/12/2026 (PC): bonecos aprovados pelo dono. Prontos o phonk original (por código, sem créditos) e a prova animada de 5,4 s em volta do drop. Entregues ao dono, esperando a avaliação.

@@ -49,6 +49,7 @@ Crie um vídeo curto vertical de luta (9:16, 1080x1920, 30 fps, cerca de 24 s **
 - Tremor só no impacto. A qualquer momento dá para entender quem bate em quem e para onde vai.
 
 ### Música e som
+- **Duas músicas possíveis.** (1) "TODO TERMINÓ (Super Slowed)", do DJ Asul, comercial: falta o arquivo e a confirmação do direito de uso. (2) Phonk original do projeto, pedido pelo dono em 16/12 ("quero que faça uma versão do phonk da música royalt também"): sintetizado por `ferramentas/stickman/musica.py`, sem samples e sem a melodia da outra. 100 BPM, 1 batida = 18 frames, drop no frame 288 (9,6 s).
 - Marcar na música os frames das batidas e do drop **antes** de animar. Os golpes importantes caem nessas marcas.
 - Pouco antes do drop, a música some por cerca de meio segundo: só respiração e um zumbido grave.
 - Efeitos sonoros: passagem de ar, impacto grave, pedras, energia. Eles reforçam o phonk sem encobrir a batida.
@@ -71,8 +72,8 @@ Crie um vídeo curto vertical de luta (9:16, 1080x1920, 30 fps, cerca de 24 s **
 Golpes sem peso, pés deslizando, membros atravessando corpos, câmera tremendo o tempo todo, câmera lenta em todo golpe, efeitos cobrindo a ação, herói e inimigos parecidos.
 
 ### Entrega em etapas
-1. Imagens paradas do bullying e do raio. **Feitas em 16/12, esperando a avaliação do dono.** Gerador: `ferramentas/stickman/cena.py` (cabeçalho explica o uso; saída em `_trab/stickman/`, ~20 s por imagem na placa de vídeo, Blender 5.3, Eevee).
-2. Prova de 5 s em volta do drop: fim da surra, pausa, explosão e três golpes com speed ramping, sincronizada com a música.
+1. Imagens paradas do bullying e do raio. **Feitas em 16/12. Avaliação do dono: "Os bonecos estão bons".** Gerador: `ferramentas/stickman/cena.py` (cabeçalho explica o uso; saída em `_trab/stickman/`, ~20 s por imagem na placa de vídeo, Blender 5.3, Eevee).
+2. Prova de 5,4 s em volta do drop (frames 240 a 401): último golpe, silêncio, raio, letreiro e três golpes com speed ramping, sincronizada com a música. **Feita em 16/12, esperando a avaliação do dono.** Comando: `bash ferramentas/stickman/prova.sh` (música, render, impact frames e montagem).
 3. Vídeo inteiro em versão simples (formas cinzas, sem efeitos), para aprovar luta e câmera.
 4. Vídeo final com luz, efeitos e som.
 
