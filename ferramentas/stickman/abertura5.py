@@ -30,14 +30,14 @@ MOT = [dict(clip='02_jab', mapa=[(60, 0), (74, 13), (76, 15), (78, 15), (96, 33)
        dict(clip='05_gancho_baixo', mapa=[(117, 5), (124, 14.4), (125, 15), (126, 15), (131, 20)], ancora=('golpe', 3)),  # uppercut (câmera no punho)
        dict(clip='06_chute', mapa=[(128, 13), (133, 21.3), (134, 22), (136, 22), (152, 40)], ancora=('golpe', 4)),        # chute
        dict(clip='18_provoca', mapa=[(148, 0), (161, 20)], ancora=('segue',))]
-CON = [dict(clip='01_guarda', mapa=[(60, 10), (76, 26), (78, 26)], ancora=('fixa', .45, 0)),
+CON = [dict(clip='01_guarda', mapa=[(60, 10), (76, 26), (78, 26)], ancora=('fixa', -.45, 0)),
        dict(clip='24_leva_barriga_forte', mapa=[(78, 1), (79, 3), (90, 14), (100, 34)], ancora=('segue',)),
        dict(clip='01_guarda', mapa=[(95, 40), (103, 48)], ancora=('segue',)),
        dict(clip='08_leva_rosto', mapa=[(103, 0), (104, 3), (114, 9), (115, 9)], ancora=('segue',)),
        dict(clip='11_cambaleia', mapa=[(115, 3), (116, 6), (125, 14), (126, 14)], ancora=('segue',), raiz=(.25, 1)),
        dict(clip='10_leva_gancho', mapa=[(126, 2), (127, 4), (134, 11), (136, 11)], ancora=('segue',)),
        dict(clip='12_voa_para_tras', mapa=[(136, 1), (137, 3), (149, 15), (161, 30)], ancora=('segue',))]
-GIRO = dict(M=90., C=-90.)      # a Motivação olha para +x, a Constância para -x
+GIRO = dict(M=-90., C=90.)      # Motivação à direita (do lado do nome dela na barra), olhando para -x; Constância à esquerda, olhando para +x
 QUEM_APANHA = {i: 'C' for i in range(len(GOLPES))}
 
 class Ator:
@@ -99,7 +99,7 @@ def dano(at, Q, loc, g):
     imp = V((0, 0, 0))
     for G in GOLPES:
         d = g - (G['k'] + TRAVA[G['g']])
-        if -1 < d < 14: a = {1: 9, 2: 14, 3: 20}[G['g']] * math.exp(-max(0, d) / 3.2) * math.cos(max(0, d) * .55) * min(1, d + 1); imp += V((1, 0, 0)) * a * (-1 if G['alvo'].startswith('Spine') else 1)
+        if -1 < d < 14: a = {1: 9, 2: 14, 3: 20}[G['g']] * math.exp(-max(0, d) / 3.2) * math.cos(max(0, d) * .55) * min(1, d + 1); imp += V((-1, 0, 0)) * a * (-1 if G['alvo'].startswith('Spine') else 1)
     if imp.length < .1: return Q
     eixo = V((0, 0, 1)).cross(V((math.copysign(1, imp.x), 0, 0))).normalized(); ang = L(imp.length)
     for x, fr in (('Spine', .25), ('Spine2', .35), ('Neck', .4)):
@@ -111,13 +111,13 @@ def dano(at, Q, loc, g):
 def plano(f): return 'investida' if f < 96 else 'surra' if f < 119 else 'punho' if f < 128 else 'chute' if f < 140 else 'voa'
 def camera(f, JM, JC, MM, CC):
     meio = (JM['Hips'].translation + JC['Hips'].translation) / 2; nome = plano(f)
-    if nome == 'investida': u = (f - 66) / 29; return meio + V((-.15 + .1 * u, -3.05 + .35 * u, .52)), V((meio.x, meio.y, .98)), 27, 4 - 3 * u, None
-    if nome == 'surra': u = (f - 96) / 22; return meio + V((-1.05 + .25 * u, -1.95 + .1 * u, .42)), V((meio.x + .18, meio.y, 1.12)), 26, -6 + 4 * u, None
+    if nome == 'investida': u = (f - 66) / 29; return meio + V((.15 - .1 * u, -3.05 + .35 * u, .52)), V((meio.x, meio.y, .98)), 27, -4 + 3 * u, None
+    if nome == 'surra': u = (f - 96) / 22; return meio + V((1.05 - .25 * u, -1.95 + .1 * u, .42)), V((meio.x - .18, meio.y, 1.12)), 26, 6 - 4 * u, None
     if nome == 'punho':      # presa ao punho esquerdo da Motivação, olhando para o queixo da Constância
         Mh = JM['LeftHand']; p = Mh @ V((0, .06, 0)); alvo = CC.ponto(JC, 'Head'); fr_ = (alvo - p); fr_.z = 0; fr_.normalize(); lado = V((0, 0, 1)).cross(fr_)
         c_ = p + lado * .42 - fr_ * .30 + V((0, 0, .02)); return c_, p.lerp(alvo, .45), 20, 6, (p - c_).length
-    if nome == 'chute': u = (f - 128) / 11; return meio + V((.15, -3.4 - .3 * u, .30)), V((meio.x, meio.y, .82)), 22, -7, None
-    c = JC['Hips'].translation; u = (f - 140) / 21; return V((JM['Hips'].translation.x - 1.4, -2.6 - .2 * u, .55)), V((c.x * .8 + JM['Hips'].translation.x * .2, c.y, .7 + .1 * (1 - u))), 24, 5, None
+    if nome == 'chute': u = (f - 128) / 11; return meio + V((-.15, -3.4 - .3 * u, .30)), V((meio.x, meio.y, .82)), 22, 7, None
+    c = JC['Hips'].translation; u = (f - 140) / 21; return V((JM['Hips'].translation.x + 1.4, -2.6 - .2 * u, .55)), V((c.x * .8 + JM['Hips'].translation.x * .2, c.y, .7 + .1 * (1 - u))), 24, -5, None
 
 # ---------- efeitos ----------
 VERM = ((1, .07, .02), (.70, .01, .01), (1, .30, .06), (1.7, 1.2, .8))      # halo, borda, meio, miolo
@@ -210,9 +210,24 @@ def quadro(f, X):
     T.grava(); Aa.grava()
     s.frame_current = f; s.render.filepath = os.path.join(X['saida'], f'{f:05d}.png'); bpy.ops.render.render(write_still=True); print('FRAME', f, plano(f))
 
+JUNTAS = ['Hips', 'Spine', 'Spine2', 'Neck', 'Head', 'LeftArm', 'RightArm', 'LeftForeArm', 'RightForeArm', 'LeftHand', 'RightHand', 'LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg', 'LeftFoot', 'RightFoot', 'LeftToeBase', 'RightToeBase']
+def exportar(X, a=56, b=170):
+    """Juntas no mundo, frame a frame, das duas figuras (com o dano): base para passar a mesma luta aos stickmen (mixamo_stick.py).
+    Por junta: cabeça do osso; mais o topo da cabeça, o centro do punho e a ponta do pé."""
+    out = {}
+    for nome, at in (('M', X['M']), ('C', X['C'])):
+        F = []
+        for f in range(a, b + 1):
+            Q, l = at.pose(f); Q = dano(at, Q, l, f) if nome == 'C' else Q; M = at.fk(Q, l)
+            F.append([list(M[j].translation) for j in JUNTAS] + [list(M['Head'] @ V((0, at.comp['Head'], 0))), list(at.ponto(M, 'LeftHand')), list(at.ponto(M, 'RightHand')), list(M['LeftToeBase'] @ V((0, at.comp['LeftToeBase'], 0))), list(M['RightToeBase'] @ V((0, at.comp['RightToeBase'], 0)))])
+        out[nome] = np.array(F, np.float32)
+    arq = os.path.join(E.TRAB, 'juntas_abertura.npz'); np.savez(arq, inicio=a, nomes=np.array(JUNTAS + ['HeadTop', 'LeftFist', 'RightFist', 'LeftToeEnd', 'RightToeEnd']), **out); print('JUNTAS', arq)
+
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--inicio', type=int, default=A0); ap.add_argument('--fim', type=int, default=A1); ap.add_argument('--frames', default='')
+    ap = argparse.ArgumentParser(); ap.add_argument('--inicio', type=int, default=A0); ap.add_argument('--fim', type=int, default=A1); ap.add_argument('--frames', default=''); ap.add_argument('--juntas', action='store_true')
     ap.add_argument('--escala', type=int, default=100); ap.add_argument('--amostras', type=int, default=32); ap.add_argument('--saida', default=os.path.join(RAIZ, '_trab/manequim/abertura'))
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []); a.saida = os.path.abspath(a.saida); os.makedirs(a.saida, exist_ok=True)
-    X = montar(a.saida, a.amostras, a.escala); fr = [int(x) for x in a.frames.split(',')] if a.frames else range(a.inicio, a.fim + 1)
+    X = montar(a.saida, a.amostras, a.escala)
+    if a.juntas: exportar(X); sys.exit(0)
+    fr = [int(x) for x in a.frames.split(',')] if a.frames else range(a.inicio, a.fim + 1)
     for f in fr: quadro(f, X)

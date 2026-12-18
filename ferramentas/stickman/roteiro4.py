@@ -151,3 +151,20 @@ SEM_BARRA = ['olhos', 'punho', 'estouro', 'neg2', 'estouro2', 'estende', 'olhar'
 # a da Motivação começa cheia, gasta a cada troca e tem um último surto; a da Constância sobe igual em todo frame
 MOTIVACAO = [(0, 1.), (DROP, 1.), (_z['risco'], .88), (_z['troca'], .76), (_z['cima'], .68), (_z['gigante'], .60), (_z['choque2'], .44), (_p['furia'], .34), (_p['furia'] + 12, .34), (_p['furia'] + 17, 1.), (_z['furia'], .96), (_z['riscos2'], .62), (_z['corrida'], .56), (_z['corpo'], .38), (_z['marreta'], .24), (_z['levanta'], .18), (_z['frente'], .12), (_z['cometa'], .03), (_z['estouro2'], 0.), (FIM, 0.)]
 CONSTANCIA = [(0, .04), (_z['cometa'], 1.), (FIM, 1.)]
+
+# ---------- abertura com o movimento do Mixamo (vídeo 3, pedido do dono em 17/12: "coloque esses movimentos nos nossos bonecos também") ----------
+# MIXAMO=1 troca as poses feitas à mão dos planos investida, surra e voa pela mesma luta dos manequins (abertura5.py), convertida em mixamo_stick.py.
+import os as _os
+if _os.environ.get('MIXAMO') == '1':
+    import mixamo_stick as _MX
+    _GOL = (76, 103, 114, 125, 134)
+    _hum_m = lambda f: 'grito' if any(0 <= f - k < 4 for k in _GOL) else 'raiva'
+    _hum_c = lambda f: 'foco' if f < 76 else 'dor'
+    for _x in PLANOS:
+        if _x['nome'] in ('investida', 'surra', 'voa'):
+            _x['her'] = _MX.chaves('C', _x['a'], _x['b'], 1.52, _hum_c, _x['a']); _x['che'] = _MX.chaves('M', _x['a'], _x['b'], 1.70, _hum_m, _x['a'])
+            for _k in ('some_b', 'saltos', 'riscos', 'maos_b'): _x.pop(_k, None)
+    _q = {x['nome']: x for x in PLANOS}
+    _q['investida'].update(cam=perfil(3.2, .55, .95, 28, 12, 4), golpes=[(10, 'B', 'me', 3)])
+    _q['surra'].update(cam=perfil(3.1, .55, .98, 28, 22, -5), golpes=[(7, 'B', 'md', 1), (18, 'B', 'md', 2), (29, 'B', 'me', 2), (38, 'B', 'fd', 3)])
+    _q['voa'].update(cam=perfil(3.4, .50, .80, 24, 20, 4, (-.5, 0, 0)), fx=['vento'])
