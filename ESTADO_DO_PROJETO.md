@@ -2,7 +2,57 @@
 
 **Leia este arquivo logo depois do `CLAUDE.md` e da Bíblia, antes de qualquer trabalho.** Ele é reescrito no fim de cada sessão e diz onde o projeto parou, o que foi decidido e como continuar sem perder qualidade.
 
-Última atualização: 14/12/2026 · branch `claude/cool-cray-m6w62s` · último trabalho: recriação de "How Stitches Work" (Zack D Films), render completo.
+Última atualização: 17/12/2026, noite · branch `claude/cool-cray-m6w62s` · último trabalho: **stickman, vídeo 3 (manequins com movimento do Mixamo)**. A frente ativa é a seção 0; as seções 1 a 5 são das frentes anteriores (samurai, Zack), que estão paradas.
+
+---
+
+## 0. Stickman de luta: frente ativa (17/12)
+
+### Decisões em vigor
+| Decisão | Motivo (palavras do dono) | Onde está |
+|---|---|---|
+| Vídeo 3: bonecos **estilo manequim de vitrine**, brilhantes e musculosos, **Motivação vermelha** e **Constância branca** | "Faça os bonecos estilo manequim fern. Um vermelho e o outro branco." + foto de manequim de loja | `ferramentas/stickman/manequim.py` |
+| Cabeça lisa, **crânio humano** (não ovo comprido), encaixada no pescoço sem degrau; **cintura fina** | "Mude a cabeça dos bonecos. está num formato estraho. deixe a cintura deles mais fina" | `manequim.py` (`cabeca_ovo`, `cintura`) |
+| Rosto liso com **olhos que acendem** na cor de cada um quando o poder sobe | escolha do dono | `ferramentas/stickman/aura.py` (`olhos`; anima por `Emission` entrada 1) |
+| **Aura estilo Super Saiyajin** na cor de cada um: vermelha e branca prateada, chamas em pontas e raios finos, **sem contorno preto** nos raios | "A aura tem que ser estilo goku super sayjin" | `aura.py`, `tinta.py` (`raio(..., preto=0)`) |
+| Movimento **capturado de pessoas (Mixamo)**, não pose a pose | "O movimento dos bonecos ainda está duro e não parece muito humano" | `_videos/mixamo/` (31 FBX); `producoes/stickman_raiva/GUIA_MIXAMO.md` |
+| **Dano de corpo inteiro** em cada golpe (cabeça e tronco para trás, passo para não cair, joelho cede, instante parado, tremor, poeira e onda de choque) | "eu preciso que os bonecos sintam o dano" | a fazer |
+| **Câmera presa ao punho** de quem bate nos golpes maiores, mostrando o ponto do impacto | "quero que a camera as vezes pareça estar na mão dos bonecos mostrando o lugar do impacto do soco" | a fazer |
+| Trecho a refazer primeiro: **abertura da luta** (socos da Motivação na Constância e a Constância voando), que o dono achou "tosca e simples" | gravação dele: `_videos/stickman/gravacao_dono_1954.mp4` | a fazer |
+| História do vídeo 2 continua: "Um é a constância e o outro a motivação. No começo a motivação começa ganhando, mas depois a constância vence." | dono | `ferramentas/stickman/roteiro4.py` |
+| TikTok sempre na **melhor qualidade**: envio direto pelo TikTok Studio (não pelo Buffer até testar), 2K com cópia 1080p, nunca deixar vídeo tocando no navegador do app | "Meu vídeo no tiktok tem que estar na melhor qualidade possivel" | memória `qualidade-tiktok.md`; `producoes/stickman_raiva/SEO.md` |
+
+### Estado
+- **Vídeo 1** (REVENGE 4.0, versão 07): postado pelo Buffer no TikTok em 17/12, 18:00, conta `@animated_stickerboy`. O TikTok só serve 540p a 825 kb/s (última leitura: 18:55, 30 visualizações). A checagem `qualidade_tiktok.py --espera` rodava nesta sessão e **morre com ela**: refazer na sessão nova se o dono quiser. O arquivo certo para repostar à mão está em `entrega/stickman/VIDEO1_PARA_TIKTOK_1080x1920.mp4`.
+- **Vídeo 2** (Motivação x Constância): entregue em 2K e 1080p (`entrega/stickman/09_*`), com capa e texto. Ainda não está postado; aguarda o dono postar pelo TikTok Studio.
+- **Vídeo 3** (manequins):
+  - manequim pronto (corpo CC0, cabeça nova, cintura fina, brilho com verniz), olhos e aura prontos;
+  - últimas imagens enviadas: `entrega/stickman/10_manequins_teste.jpg` e `11_manequins_cabeca_cintura.jpg`. Ainda sem avaliação do dono sobre a 11;
+  - Mixamo: 31 arquivos baixados e conferidos (o mesmo esqueleto de 65 ossos, 30 fps);
+  - **o que falta:** encaixar o esqueleto no manequim, transferir as animações e montar a abertura. Nada disso foi feito ainda.
+
+### Fora do git e como reconstruir
+| Item | Onde | Como refazer | Tempo |
+|---|---|---|---|
+| Corpos CC0 do Blender Studio | `_videos/base_corpos/x/human-base-meshes-bundle-v1.4.1/` | baixar `https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip` (50,6 MB, CC0, já autorizado) e extrair com Python `zipfile` em `_videos/base_corpos/x/` | 1 min |
+| Manequim | `_trab/manequim/manequim.blend` | `"/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --disable-autoexec -P ferramentas/stickman/manequim.py -- --teste` (grava o .blend e 4 vistas `teste0..3.png`) | 20 s |
+| Teste com aura e olhos | `_trab/manequim/aura.png`, `aura2.png` | mesmo Blender com `-P ferramentas/stickman/teste_aura.py` (precisa do manequim.blend) | 10 s |
+| Mixamo (Y Bot + 30 animações) | `_videos/mixamo/*.fbx` | precisa do login do dono no navegador do app (mixamo.com); passo a passo e lista de ids em `GUIA_MIXAMO.md`. **Pedir ao dono para entrar** | 15 min |
+| Vídeos 1 e 2 e entregas | `entrega/stickman/`, `_trab/stickman/` | `bash ferramentas/stickman/video4.sh` (ESCALA=133.3333 para 2K); ver o cabeçalho | ~1 h em 2K |
+
+### Próximos passos (em ordem)
+1. **Encaixar o esqueleto Mixamo no manequim.** O pacote de corpos não traz esqueleto pronto; só o modelo do esqueleto ósseo, sem ossos de animação. Plano:
+   - medir as juntas na malha do manequim (fatias em z: ombro, cotovelo, punho, quadril, joelho, tornozelo). O script `medir.py` estava pronto na pasta temporária, mas é fácil refazer: o manequim está em pose A, com braços a ~45°, frente para -y;
+   - copiar a armação do `ybot.fbx` e mover a cabeça de cada osso para a junta medida, mantendo nomes e hierarquia;
+   - pesos automáticos, mais a cabeça-ovo presa ao osso `mixamorig:Head`.
+2. **Transferir as animações por rotação no mundo com desvio de repouso:** por osso, `R_alvo(f) = R_origem(f) · (R_origem_repouso⁻¹ · R_alvo_repouso)`, gravado frame a frame em ordem de hierarquia. O quadril anda na escala da altura (manequim 1,69 m; Y Bot ~1,8 m). Isso resolve a diferença de pose T (Y Bot) para pose A (manequim). Testar com `03_direto.fbx` e `08_leva_rosto.fbx` lado a lado com o Y Bot.
+3. **Abertura da luta**, em 2K e com o mesmo tempo da gravação do dono (seção "surra" e "voa" do `roteiro4.py`):
+   - golpes: `23_combo`, `03_direto`, `04_gancho_lado`, `05_gancho_baixo`, `07_voadora`;
+   - reações: `08`, `09`, `24`, `25`, `11`/`26`, `10`, `12_voa_para_tras`, `27_derrubado`, `13_levanta`;
+   - por cima do Mixamo: um instante parado no impacto, tremor de câmera, poeira, onda de choque, olhos acendendo e aura crescendo;
+   - câmera no punho (filha do osso `mixamorig:RightHand`) em 1 ou 2 golpes.
+4. Provar a abertura lado a lado com a versão antiga e mandar ao dono **antes** de refazer o resto.
+5. Depois da aprovação, refazer o vídeo inteiro com os manequins.
 
 ---
 

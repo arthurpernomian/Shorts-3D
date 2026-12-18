@@ -52,3 +52,11 @@
 40. **Faixa de velocidade é desenho na tela**, e não objeto que anda: cabeça chega em 2 frames e a cauda some em 5.
 41. **Tempos:** 207 frames em 1080x1920, 40 amostras, 3 processos: cerca de 4 min.
 42. **Ainda fraco:** o herói some atrás da faísca nos 2 primeiros frames do choque; a fumaça do final cobre o vilão caído; a prova não tem cabelo nem roupa, que na referência ajudam muito a mostrar velocidade (aqui, só o cachecol).
+
+## Vídeo 3: manequins (17/12)
+43. **Cabeça de manequim é peça separada, não malha remendada.** Projetar, apagar por dentro ou refazer a malha por voxel falhou: o corpo do pacote não é fechado. Funciona assim: apagar a cabeça original, fechar o buraco, afunilar o topo do pescoço (só os 9 cm de cima) e encaixar um crânio por cima. O crânio sai de uma esfera deformada: cheio atrás e em cima, com o queixo estreito e à frente. Tamanho de gente: cerca de 15 x 19 x 22 cm.
+44. **Conferir a cabeça de lado e de perto.** De frente o ovo parecia certo; de lado aparecia o degrau do pescoço na nuca. Toda mudança de cabeça ou pescoço passa pelas 4 vistas do `manequim.py --teste`.
+45. **Cintura:** aperto suave em x e em y (y com metade da força) em volta de z = 0,98 m, com uma máscara em x que deixa os braços de fora. Sem a máscara, o aperto deformaria os braços, que passam nessa altura na pose A.
+46. **Comentário no meio da linha engole código.** Duas vezes um `#` inserido antes do fim da linha desligou código (a projeção da cabeça e a luz dos olhos). Comentário vai depois de todo o código da linha.
+47. **Mixamo sem 30 cliques:** com o dono logado no navegador do app, os mesmos pedidos que o site faz (exportar e depois acompanhar) devolvem um link de 5 minutos, e o curl baixa direto na pasta. O Mixamo bloqueia com erro 429 se os pedidos forem seguidos; um a cada ~10 s funciona. A página não consegue buscar o arquivo direto nem mandar para um servidor local (o site bloqueia). Os links são longos: conferir o começo de cada arquivo (`Kaydara FBX Binary`).
+48. **O pacote de corpos do Blender Studio não tem esqueleto de animação.** O esqueleto vem do Mixamo (Y Bot, 65 ossos) e é encaixado nas juntas medidas na malha. Como o Y Bot está em pose T e o manequim em pose A, a transferência é por rotação no mundo, com o desvio de repouso de cada osso.
