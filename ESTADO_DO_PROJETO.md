@@ -29,7 +29,9 @@
   - manequim pronto (corpo CC0, cabeça nova, cintura fina, brilho com verniz), olhos e aura prontos;
   - últimas imagens enviadas: `entrega/stickman/10_manequins_teste.jpg` e `11_manequins_cabeca_cintura.jpg`. Ainda sem avaliação do dono sobre a 11;
   - Mixamo: 31 arquivos baixados e conferidos (o mesmo esqueleto de 65 ossos, 30 fps);
-  - **o que falta:** encaixar o esqueleto no manequim, transferir as animações e montar a abertura. Nada disso foi feito ainda.
+  - **feito em 17/12, noite:** esqueleto encaixado (`ferramentas/stickman/esqueleto.py` grava `_trab/manequim/manequim_rig.blend` e os 30 clipes em `_trab/manequim/clips/*.npz`), punhos de manequim (peça lisa presa ao osso da mão, como a cabeça), abertura montada (`abertura5.py`, acabamento `post5.py`).
+  - **teste em baixa enviado ao dono:** `entrega/stickman/12_abertura_manequins_TESTE_baixa_lado_a_lado.mp4` (antiga à esquerda, nova à direita). A versão em 2K estava renderizando em `_trab/manequim/alta/`; sai em `entrega/stickman/12_abertura_manequins_2K.mp4`. Ainda sem avaliação do dono.
+  - **pontos fracos que eu vi:** a câmera no punho (frames 119–127) fica confusa, com aura e estrela tapando a imagem; os pés da Motivação escorregam entre golpes (a âncora muda para o punho acertar o alvo); aura ainda é a de fitas chapadas.
 
 ### Fora do git e como reconstruir
 | Item | Onde | Como refazer | Tempo |
@@ -41,7 +43,7 @@
 | Vídeos 1 e 2 e entregas | `entrega/stickman/`, `_trab/stickman/` | `bash ferramentas/stickman/video4.sh` (ESCALA=133.3333 para 2K); ver o cabeçalho | ~1 h em 2K |
 
 ### Próximos passos (em ordem)
-1. **Encaixar o esqueleto Mixamo no manequim.** O pacote de corpos não traz esqueleto pronto; só o modelo do esqueleto ósseo, sem ossos de animação. Plano:
+1. ~~Encaixar o esqueleto~~ (feito). **Como ficou:** as juntas são medidas em fatias (`medir`); a orientação de repouso de cada osso é a do Y Bot girada pelo menor giro até a direção do osso do manequim, e a rotação do Y Bot no mundo é copiada direto (a fórmula com desvio de repouso abaixo estava errada para pose T → pose A). Pesos: o calor de ossos falha na malha original, então os pesos são calculados numa cópia por voxel 10x maior e passados à malha. Plano original: O pacote de corpos não traz esqueleto pronto; só o modelo do esqueleto ósseo, sem ossos de animação. Plano:
    - medir as juntas na malha do manequim (fatias em z: ombro, cotovelo, punho, quadril, joelho, tornozelo). O script `medir.py` estava pronto na pasta temporária, mas é fácil refazer: o manequim está em pose A, com braços a ~45°, frente para -y;
    - copiar a armação do `ybot.fbx` e mover a cabeça de cada osso para a junta medida, mantendo nomes e hierarquia;
    - pesos automáticos, mais a cabeça-ovo presa ao osso `mixamorig:Head`.
@@ -51,7 +53,7 @@
    - reações: `08`, `09`, `24`, `25`, `11`/`26`, `10`, `12_voa_para_tras`, `27_derrubado`, `13_levanta`;
    - por cima do Mixamo: um instante parado no impacto, tremor de câmera, poeira, onda de choque, olhos acendendo e aura crescendo;
    - câmera no punho (filha do osso `mixamorig:RightHand`) em 1 ou 2 golpes.
-4. Provar a abertura lado a lado com a versão antiga e mandar ao dono **antes** de refazer o resto.
+4. (Feito em baixa; a 2K estava em render.) Provar a abertura lado a lado com a versão antiga e mandar ao dono **antes** de refazer o resto.
 5. Depois da aprovação, refazer o vídeo inteiro com os manequins.
 
 ---

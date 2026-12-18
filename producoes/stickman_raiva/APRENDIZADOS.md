@@ -60,3 +60,9 @@
 46. **Comentário no meio da linha engole código.** Duas vezes um `#` inserido antes do fim da linha desligou código (a projeção da cabeça e a luz dos olhos). Comentário vai depois de todo o código da linha.
 47. **Mixamo sem 30 cliques:** com o dono logado no navegador do app, os mesmos pedidos que o site faz (exportar e depois acompanhar) devolvem um link de 5 minutos, e o curl baixa direto na pasta. O Mixamo bloqueia com erro 429 se os pedidos forem seguidos; um a cada ~10 s funciona. A página não consegue buscar o arquivo direto nem mandar para um servidor local (o site bloqueia). Os links são longos: conferir o começo de cada arquivo (`Kaydara FBX Binary`).
 48. **O pacote de corpos do Blender Studio não tem esqueleto de animação.** O esqueleto vem do Mixamo (Y Bot, 65 ossos) e é encaixado nas juntas medidas na malha. Como o Y Bot está em pose T e o manequim em pose A, a transferência é por rotação no mundo, com o desvio de repouso de cada osso.
+
+## Manequins com Mixamo (17/12/2026)
+- Transferir de pose T para pose A: não use `R_origem · R_origem_repouso⁻¹ · R_alvo_repouso` (ele leva o braço em pose A pelo mesmo giro, e o braço sai 45° errado). Faça o repouso de cada osso do alvo igual ao do Y Bot girado pelo menor giro até a direção do osso, e copie a rotação do Y Bot no mundo.
+- Pesos automáticos falham na malha CC0 (várias ilhas, escala pequena): calcule numa cópia fechada por voxel (1 cm), 10x maior, e passe com Data Transfer.
+- Dobrar os dedos na malha dá ganchos e pontas soltas; punho liso de manequim, peça separada presa ao osso da mão, resolve e combina com a cabeça-ovo.
+- Para o golpe acertar, a âncora de quem bate é calculada no frame do contato (punho no mundo → alvo menos o raio da cabeça). Meça a altura do punho no contato de cada clipe antes de escolher o alvo: o jab do Mixamo acerta o peito, o chute acerta a cabeça.
