@@ -128,7 +128,7 @@ def camera(f, X, JM, JC):
     if n == 'pouso': return perfil(3.6 - .5 * u, .7, .7, 26)
     if n == 'vencido': c = JM['Hips'].translation; return (c + V((-1.2, -1.3, .45)), c + V((0, 0, .55)), 28, 4, None)
     if n == 'estende': return perfil(2.4, .8, .9, 30)
-    if n == 'olhar': return close(M_, JM, (-.6, -.45, -.1), 40, 4)
+    if n == 'olhar': return close(M_, JM, (-.8, -.5, .2), 38, 4)
     return perfil(2.9 - .4 * u, .9, 1.15, 30, 0, 0)      # fim
 
 # ---------- poder por plano ----------
