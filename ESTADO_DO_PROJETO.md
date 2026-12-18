@@ -30,7 +30,8 @@
   - últimas imagens enviadas: `entrega/stickman/10_manequins_teste.jpg` e `11_manequins_cabeca_cintura.jpg`. Ainda sem avaliação do dono sobre a 11;
   - Mixamo: 31 arquivos baixados e conferidos (o mesmo esqueleto de 65 ossos, 30 fps);
   - **feito em 17/12, noite:** esqueleto encaixado (`ferramentas/stickman/esqueleto.py` grava `_trab/manequim/manequim_rig.blend` e os 30 clipes em `_trab/manequim/clips/*.npz`), punhos de manequim (peça lisa presa ao osso da mão, como a cabeça), abertura montada (`abertura5.py`, acabamento `post5.py`).
-  - **teste em baixa enviado ao dono:** `entrega/stickman/12_abertura_manequins_TESTE_baixa_lado_a_lado.mp4` (antiga à esquerda, nova à direita). A versão em 2K estava renderizando em `_trab/manequim/alta/`; sai em `entrega/stickman/12_abertura_manequins_2K.mp4`. Ainda sem avaliação do dono.
+  - **entregue ao dono (17/12, noite), em baixa e depois em 2K:** `entrega/stickman/12_abertura_manequins_2K(_lado_a_lado).mp4` e `13_abertura_stickman_mixamo_2K(_lado_a_lado).mp4`. Ainda sem avaliação do dono.
+  - **Decisões do dono nesta rodada:** "A motivação o texto está na direita e o boneco está na esquerda, inverta. Cada um do seu lado certo" → Motivação à direita, Constância à esquerda (`abertura5.py`, `GIRO`). "coloque esses movimentos nos nossos bonecos também" → a mesma luta nos stickmen do vídeo 2: `abertura5.py --juntas` grava `_trab/manequim/juntas_abertura.npz`, `mixamo_stick.py` converte em chaves do `corpo.py`, e `roteiro4.py` usa isso com `MIXAMO=1` (sem a variável, o vídeo 2 continua igual ao entregue).
   - **pontos fracos que eu vi:** a câmera no punho (frames 119–127) fica confusa, com aura e estrela tapando a imagem; os pés da Motivação escorregam entre golpes (a âncora muda para o punho acertar o alvo); aura ainda é a de fitas chapadas.
 
 ### Fora do git e como reconstruir
