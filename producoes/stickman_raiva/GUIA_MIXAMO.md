@@ -47,3 +47,9 @@ Quando terminar, é só avisar. Eu confiro os arquivos, monto os dois manequins 
 - "eu preciso que os bonecos sintam o dano": reação de corpo inteiro a cada golpe.
 - "quero que a camera as vezes pareça estar na mão dos bonecos mostrando o lugar do impacto do soco": câmera presa ao punho nos golpes maiores.
 - Trecho que ele achou simples: a abertura da luta (gravação de tela `_videos/stickman/gravacao_dono_1954.mp4`, 4 s): os socos da Motivação na Constância e a Constância voando.
+
+## Baixado em 17/12 (por mim, com o login do dono no navegador do app)
+- Os 22 da lista, mais 8 extras: 23_combo (Punch Combo), 24_leva_barriga_forte (Big Stomach Hit), 25_leva_cabeca_direita (Big Hit To Head, direita), 26_cambaleia_direita (Standing React Large From Right), 27_derrubado (Stunned), 28_chute_giro (Spinning Back Kick Advancing), 29_braco_raiva (Angry Gesture, punhos), 30_tropeca (Stumble Backwards).
+- Escolhas: 02 = Long Head Jab; 05 = Standing Left Uppercut; 06 = Mma Roundhouse Kick; 10 = Receiving A Big Uppercut; 11 = Standing React Large From Left; 13 = Getting Up From Being Knocked Down; 16 = Boxing Dodge Advance; 18 = Boxing Taunt; 20 = Yelling In Anger (não existe "Power Up" sem espada); 21 = Sitting On The Floor; 22 = Shaking Hands 2 (homem).
+- Conferido no Blender: os 31 abrem com o mesmo esqueleto de 65 ossos, 30 fps, sem malha (só o ybot.fbx tem malha).
+- Como baixar de novo sem clicar um por um: na aba do Mixamo logada, os mesmos pedidos do site (`/api/v1/products/<id>` → `/api/v1/animations/export` → `/api/v1/characters/<id>/monitor`) devolvem um link de 5 minutos, baixado com curl. O Mixamo limita a frequência (erro 429): um pedido a cada ~10 s funciona. O site bloqueia buscar o arquivo direto pela página.
