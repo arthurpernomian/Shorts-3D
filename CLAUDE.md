@@ -48,7 +48,8 @@ Antes de qualquer trabalho, leia este arquivo, a `Biblia_de_Producao_Audiovisual
    4. **Retomada:** listo tudo o que fica fora do git (vídeos, frames, renders, ambiente) e os comandos exatos, já conferidos, para reconstruir cada item. Também anoto o tempo de cada etapa e o que precisa ser pedido ao dono.
    5. **Próximos passos:** escrevo em ordem, de modo que a próxima sessão comece sem perguntar nada que já foi respondido.
    6. **Git:** commit e push de tudo no branch de trabalho, e confirmação de que `git status` está limpo.
-   7. **Resposta ao dono:** o que ficou salvo e a mensagem pronta para colar na sessão nova.
+   7. **Resposta ao dono:** o que ficou salvo.
+   8. **Eu abro a sessão nova, sempre.** "Eu quero que você abra a nova sessão sempre. Não é para eu abrir. quando voce encerrar essa, já abre outra" [usuário, 17/12/2026]. Depois de renomear a velha para "ANTIGA · …", chamo `start_session` (contexto "fresh", mesma pasta, sem worktree) com a mensagem de retomada como instrução, e dou ao dono o link da sessão nova. A sessão nova se renomeia para o nome limpo na primeira ação.
    - Uma sessão nova começa lendo `CLAUDE.md`, a Bíblia e o `ESTADO_DO_PROJETO.md`. Ela reconstrói o que for preciso e confere, com um frame de teste lado a lado com o original, que o resultado continua no nível da última entrega antes de avançar.
 
 10. **Nome da sessão: fixo e padronizado.** "O nome das sessões precisa ser padronizado... preciso olhar e saber o que é a sessão e elas não podem mudar de nome com o tempo" [usuário, 17/12/2026].
